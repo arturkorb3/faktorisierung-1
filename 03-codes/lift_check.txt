@@ -1,0 +1,8 @@
+N 2407453 J 160 K 8 r 33 v 188 S 973 active 160
+  twice_P 2224 bits(E) 32603
+  verified divisor 1487
+{'distinct': 1, 'coarse': 0, 'capped': 1, 'basic': 0, 'extra': 1}
+J 100 total 1134
+   {'basic': 378, 'capped': 318, 'coarse': 0, 'distinct': 378, 'extra': 0, 'period': 756}
+J 180 total 1134
+   {'basic': 273, 'capped': 273, 'coarse': 273, 'distinct': 273, 'extra': 0, 'period': 861}

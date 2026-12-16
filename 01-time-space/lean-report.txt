@@ -1,0 +1,12 @@
+Lean (version 4.37.0, x86_64-w64-windows-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+Index.lean
+'ShortIndex.order_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortIndex.kernel_divides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortIndex.update_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortIndex.short_multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quotient.lean
+'TwoQuotients.prescribedPower' depends on axioms: [propext]
+'TwoQuotients.fromSquares' depends on axioms: [propext]
+typst 0.15.1 (9dfd3a08)
+Isolated Typst compilation passed.
+All requested checks passed. Only the stated Lean lemmas are formalized.

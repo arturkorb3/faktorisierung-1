@@ -1,0 +1,15 @@
+Lean (version 4.37.0, x86_64-w64-windows-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+Orbit.lean
+'Orbit.orbit_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.adaptive_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Radical.lean
+'Radical.select_sublist' does not depend on any axioms
+'Radical.select_kills' depends on axioms: [propext, Quot.sound]
+'Radical.common_length' depends on axioms: [propext]
+'Radical.selected_last' depends on axioms: [propext, Quot.sound]
+'Radical.common_cover' depends on axioms: [propext, Quot.sound]
+'Radical.radical_selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+typst 0.15.1 (9dfd3a08)
+Isolated Typst compilation passed.
+All requested checks passed. Only the stated Lean lemmas are formalized.

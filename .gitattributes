@@ -1,0 +1,4 @@
+# Preserve the exact bytes used for each published SHA-256 manifest.
+* -text
+*.pdf binary
+*.zip binary

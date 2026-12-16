@@ -1,0 +1,13 @@
+Lean (version 4.37.0, x86_64-w64-windows-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+Cube.lean
+'CappedCube.potential_merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CappedCube.potential_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CappedCube.potential_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CappedCube.cube_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CappedCube.encode_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CappedCube.encode_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CappedCube.after_deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Finite examples reproduced.
+typst 0.15.1 (9dfd3a08)
+Isolated Typst compilation passed.
+All requested checks passed. Only the stated Lean lemmas are formalized.
