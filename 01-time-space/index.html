@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deterministic integer factorization in two-thirds time and one-third space</title>
+<meta name="description" content="Proposed deterministic integer factorization in L[2/3, O(1)] time and L[1/3, O(1)] space using two number fields and a short common exponent.">
+<link rel="canonical" href="https://arturkorb3.github.io/faktorisierung-1/01-time-space/">
+<link rel="sitemap" type="application/xml" href="https://arturkorb3.github.io/faktorisierung-1/sitemap.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Faktorisierung 1">
+<meta property="og:title" content="Deterministic integer factorization in two-thirds time and one-third space">
+<meta property="og:description" content="Proposed deterministic integer factorization in L[2/3, O(1)] time and L[1/3, O(1)] space using two number fields and a short common exponent.">
+<meta property="og:url" content="https://arturkorb3.github.io/faktorisierung-1/01-time-space/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Deterministic integer factorization in two-thirds time and one-third space">
+<meta name="twitter:description" content="Proposed deterministic integer factorization in L[2/3, O(1)] time and L[1/3, O(1)] space using two number fields and a short common exponent.">
+<link rel="alternate" type="application/pdf" title="Preprint I · PDF" href="https://arturkorb3.github.io/faktorisierung-1/01-time-space/time-space.pdf">
+<meta name="citation_title" content="Deterministic integer factorization in two-thirds time and one-third space">
+<meta name="citation_publication_date" content="2026/12/16">
+<meta name="citation_language" content="en">
+<meta name="citation_abstract_html_url" content="https://arturkorb3.github.io/faktorisierung-1/01-time-space/">
+<meta name="citation_pdf_url" content="https://arturkorb3.github.io/faktorisierung-1/01-time-space/time-space.pdf">
+<meta name="DC.contributor" content="Korb, Artur">
+<meta name="DC.title" content="Deterministic integer factorization in two-thirds time and one-third space">
+<meta name="DC.date" content="2026-12-16">
+<meta name="DC.type" content="Text">
+<meta name="DC.language" content="en">
+<meta name="DC.identifier" content="https://arturkorb3.github.io/faktorisierung-1/01-time-space/">
+<meta name="DC.subject" content="Integer factorization">
+<meta name="DC.subject" content="Deterministic algorithms">
+<meta name="DC.subject" content="Computational number theory">
+<meta name="DC.subject" content="Subexponential time">
+<meta name="DC.subject" content="Space complexity">
+<meta name="DC.subject" content="Large sieve">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "@id": "https://arturkorb3.github.io/faktorisierung-1/01-time-space/#preprint",
+  "url": "https://arturkorb3.github.io/faktorisierung-1/01-time-space/",
+  "mainEntityOfPage": "https://arturkorb3.github.io/faktorisierung-1/01-time-space/",
+  "headline": "Deterministic integer factorization in two-thirds time and one-third space",
+  "name": "Deterministic integer factorization in two-thirds time and one-third space",
+  "description": "Proposed deterministic integer factorization in L[2/3, O(1)] time and L[1/3, O(1)] space using two number fields and a short common exponent.",
+  "abstract": "We propose a deterministic proper-divisor algorithm using exp(O(n^(2/3)(log n)^(1/3))) bit operations and exp(O(n^(1/3)(log n)^(2/3))) work bits on an n-bit composite. The construction prescribes two rational values in auxiliary fields. Their ratio isolates a chosen base. A local order test limits the number of costly updates and yields a short, explicitly written multiple of every prime predecessor. We give the analytic estimates for the search, including the effect of conditioning on root rows. The argument uses classical zero-free regions and a large sieve, with a possibly ineffective onset. It is an unrefereed mathematical draft. Only the finite statements identified at the end have a companion Lean proof.",
+  "keywords": [
+    "Integer factorization",
+    "Deterministic algorithms",
+    "Computational number theory",
+    "Subexponential time",
+    "Space complexity",
+    "Large sieve"
+  ],
+  "contributor": {
+    "@type": "Person",
+    "name": "Artur Korb",
+    "alternateName": "arturkorb3",
+    "url": "https://github.com/arturkorb3"
+  },
+  "version": "1.0",
+  "inLanguage": "en",
+  "creativeWorkStatus": "Preprint",
+  "datePublished": "2026-12-16",
+  "numberOfPages": 24,
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "isPartOf": {
+    "@type": "CollectionPage",
+    "url": "https://arturkorb3.github.io/faktorisierung-1/",
+    "name": "Deterministic integer factorization"
+  },
+  "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://arturkorb3.github.io/faktorisierung-1/01-time-space/time-space.pdf",
+    "encodingFormat": "application/pdf"
+  }
+}
+</script>
+<link rel="stylesheet" href="../site.css">
+</head>
+<body class="paper">
+<header>
+<div><a href="../">← All preprints</a><span>Preprint I · v1.0 · 24 pages</span></div>
+<h1>Deterministic integer factorization in two-thirds time and one-third space</h1>
+<p class="byline">Project curator · <a href="https://github.com/arturkorb3">arturkorb3 (Artur Korb)</a></p>
+<time datetime="2026-12-16">16 December 2026</time>
+<nav aria-label="Read and download">
+<a class="pdf" href="time-space.pdf">Read PDF</a>
+<a href="../packages/Preprint-I.zip" download>Full package ↓</a>
+<a href="paper.typ" download>Typst source</a>
+<a href="#checks">Lean checks</a>
+</nav>
+</header>
+<main>
+<section>
+<h2>Abstract</h2>
+<p class="abstract">We propose a deterministic proper-divisor algorithm using exp(O(n<sup>2/3</sup>(log n)<sup>1/3</sup>)) bit operations and exp(O(n<sup>1/3</sup>(log n)<sup>2/3</sup>)) work bits on an n-bit composite. The construction prescribes two rational values in auxiliary fields. Their ratio isolates a chosen base. A local order test limits the number of costly updates and yields a short, explicitly written multiple of every prime predecessor. We give the analytic estimates for the search, including the effect of conditioning on root rows. The argument uses classical zero-free regions and a large sieve, with a possibly ineffective onset. It is an unrefereed mathematical draft. Only the finite statements identified at the end have a companion Lean proof.</p>
+<p class="terms">Integer factorization · Deterministic algorithms · Computational number theory · Subexponential time · Space complexity · Large sieve</p>
+</section>
+<section>
+<h2>Scope and assumptions</h2>
+<p>The argument uses classical analytic inputs with a potentially ineffective threshold. It makes no claim to a record, a leading constant or a practical algorithm. In particular the first admissible degree in the conservative schedule already requires at least 7 × 10²² input bits.</p>
+<p class="scope">AI-assisted working draft. This preprint has not undergone peer review.</p>
+</section>
+<section>
+<h2>Reading guide</h2>
+<p>Sections 1 and 2 give the proof map and the update algorithm. Sections 3 and 4 explain the two prescribed values. Sections 5 through 10 supply the existence proof for a successful trial. Section 11 proves the independent splitting lemma. Section 12 gives the simultaneous cost and the limitation of the positive moment argument.</p>
+<p class="scope"><strong>For reviewers.</strong> Check the uniformity of the distribution estimate in Section 10, its use after conditioning in Sections 7 and 8, and the conversion from rank to an exact certificate in Section 4.</p>
+</section>
+<section id="checks">
+<h2>What Lean verifies</h2>
+<p>Quotient.lean composes two modular certificates. Index.lean checks the finite order test, kernel growth and factorial saturation given the local data. The construction of the certificates, analytic estimates, rank argument and final splitter are outside Lean.</p>
+<nav aria-label="Verification files"><a href="Index.lean" download>Index.lean</a>
+<a href="Quotient.lean" download>Quotient.lean</a>
+<a href="lean-report.txt">Check report</a>
+<a href="verify.py" download>Verify script</a>
+<a href="https://github.com/arturkorb3/faktorisierung-1/tree/master/01-time-space">Reproduction guide</a></nav>
+</section>
+<section>
+<h2>Reference</h2>
+<p class="citation"><cite>Deterministic integer factorization in two-thirds time and one-third space</cite>. Faktorisierung 1, preprint I, version 1.0, 16 December 2026. Project curator · Artur Korb. <a href="https://arturkorb3.github.io/faktorisierung-1/01-time-space/">https://arturkorb3.github.io/faktorisierung-1/01-time-space/</a></p>
+</section>
+</main>
+<footer><div><p>Manuscript · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+<nav aria-label="Research resources"><a href="../">All four preprints</a><a href="https://github.com/arturkorb3/faktorisierung-1">GitHub repository</a>
+<a href="https://github.com/arturkorb3/faktorisierung-1/issues">Corrections</a><a href="SHA256SUMS">Checksums for the package</a></nav></div></footer>
+</body></html>
