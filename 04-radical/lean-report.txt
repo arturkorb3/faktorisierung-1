@@ -1,15 +1,36 @@
+One-sided radical covers for deterministic factor extraction
 Lean (version 4.37.0, x86_64-w64-windows-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
-Orbit.lean
-'Orbit.orbit_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Orbit.adaptive_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Orbit.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
-Radical.lean
+PASS Radical.lean
+PASS Orbit.lean
+PASS Scalar.lean
+PASS Transfer.lean
+PASS TwoPrimary.lean
 'Radical.select_sublist' does not depend on any axioms
 'Radical.select_kills' depends on axioms: [propext, Quot.sound]
 'Radical.common_length' depends on axioms: [propext]
 'Radical.selected_last' depends on axioms: [propext, Quot.sound]
 'Radical.common_cover' depends on axioms: [propext, Quot.sound]
 'Radical.radical_selection' depends on axioms: [propext, Classical.choice, Quot.sound]
-typst 0.15.1 (9dfd3a08)
-Isolated Typst compilation passed.
-All requested checks passed. Only the stated Lean lemmas are formalized.
+'Orbit.orbit_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.adaptive_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScalarCover.power_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScalarCover.selected_useful' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScalarCover.scalar_selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScalarCover.partner_annihilator' depends on axioms: [propext, Quot.sound]
+'ScalarCover.weight_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScalarCover.common_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPrimary.two_to_four' does not depend on any axioms
+'TwoPrimary.descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPrimary.four_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPrimary.two_primary_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPrimary.binary_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPrimary.obstruction_from_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS axiom checks for 21 declarations
+Lean export: 9104189 bytes, SHA-256 1dcb66cd029afcfdab7851324cc8b193df961ad620e96b93fa66ec78fa432788
+PASS leanchecker (proof.ndjson) | Lean default kernel accepts the solution
+PASS leanchecker-paranoid (proof.ndjson) | Lean default kernel accepts the solution
+PASS con-ron (proof.ndjson) | con-ron: accepted 2170 declarations (--verified)
+PASS con-leche (proof.ndjson) | con-leche: accepted 2170 declarations (--verified)
+PASS nanoda_bin (proof.ndjson) | exit 0
+All requested checks passed.

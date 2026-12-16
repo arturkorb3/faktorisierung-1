@@ -1,0 +1,43 @@
+{
+  "title": "One-sided radical covers for deterministic factor extraction",
+  "reference": "https://arturkorb3.github.io/faktorisierung-1/04-radical/radical.pdf",
+  "pdf_sha256": "18f1e3b64671b864fd022def61b0c3d3b6fa804e13afc968962ee82ddadd1f46",
+  "modules": [
+    "Radical",
+    "Orbit",
+    "Scalar",
+    "Transfer",
+    "TwoPrimary"
+  ],
+  "declarations": [
+    "Radical.select_sublist",
+    "Radical.select_kills",
+    "Radical.common_length",
+    "Radical.selected_last",
+    "Radical.common_cover",
+    "Radical.radical_selection",
+    "Orbit.orbit_budget",
+    "Orbit.adaptive_budget",
+    "Orbit.cutoff",
+    "ScalarCover.power_cover",
+    "ScalarCover.selected_useful",
+    "ScalarCover.scalar_selection",
+    "ScalarCover.partner_annihilator",
+    "ScalarCover.weight_bound",
+    "ScalarCover.common_transfer",
+    "TwoPrimary.two_to_four",
+    "TwoPrimary.descent",
+    "TwoPrimary.four_fixed",
+    "TwoPrimary.two_primary_obstruction",
+    "TwoPrimary.binary_cutoff",
+    "TwoPrimary.obstruction_from_quotient"
+  ],
+  "focus": [
+    "ScalarCover.scalar_selection",
+    "ScalarCover.common_transfer",
+    "Orbit.adaptive_budget",
+    "Orbit.cutoff",
+    "TwoPrimary.two_primary_obstruction",
+    "TwoPrimary.obstruction_from_quotient"
+  ]
+}

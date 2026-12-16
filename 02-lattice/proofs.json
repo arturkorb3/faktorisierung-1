@@ -1,0 +1,40 @@
+{
+  "title": "A sharp height threshold for robust generation of smooth relation lattices",
+  "reference": "https://arturkorb3.github.io/faktorisierung-1/02-lattice/lattice.pdf",
+  "pdf_sha256": "bd46789fdbc9ce3b18bae2370a075ab191d40703af6c799104d97a95b5bc3e20",
+  "modules": [
+    "Lattice",
+    "Kernel",
+    "Mixing"
+  ],
+  "declarations": [
+    "SmoothRelations.continuation",
+    "SmoothRelations.all_relations",
+    "SmoothKernel.good_edge",
+    "SmoothKernel.words",
+    "SmoothKernel.kernel_equality",
+    "SmoothKernel.four_plans_kernel",
+    "SmoothKernel.four_plans_full",
+    "SmoothKernel.lower_obstruction",
+    "SmoothKernel.robust_transfer",
+    "SmoothMixing.plan_cover",
+    "SmoothMixing.translation_cover",
+    "SmoothMixing.kernel_from_moments",
+    "SmoothMixing.cauchy",
+    "SmoothMixing.markov",
+    "SmoothMixing.union_bound",
+    "SmoothMixing.simultaneous",
+    "SmoothMixing.exclusion_estimate",
+    "SmoothMixing.rich_from_moments",
+    "SmoothMixing.translation_estimate"
+  ],
+  "focus": [
+    "SmoothMixing.kernel_from_moments",
+    "SmoothKernel.lower_obstruction",
+    "SmoothKernel.robust_transfer",
+    "SmoothKernel.four_plans_kernel",
+    "SmoothKernel.kernel_equality",
+    "SmoothMixing.rich_from_moments",
+    "SmoothMixing.translation_estimate"
+  ]
+}

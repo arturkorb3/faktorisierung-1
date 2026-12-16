@@ -1,0 +1,85 @@
+CappedCertificate.capped_rank {n m : Nat} (E : CappedCertificate.Edges n m) (neg : CappedCertificate.Obs E → Bool)
+  (C : List (CappedCertificate.Obs E → Rat)) (c : Fin m → Nat) (K : Nat)
+  (degrees : ∀ (j : Fin n) (v : Fin m), CappedCertificate.degree (E j) v ≤ c v) :
+  4 * CappedCertificate.score E K ≤
+    4 * ((RationalRank.rank C + CappedCertificate.gain E neg C) * K) +
+      CappedCube.potential (CappedCertificate.ceilLog (2 * K)) (2 * CappedCube.total m c)
+CappedCertificate.capped_rank_bipartite {n m : Nat} (E : CappedCertificate.Edges n m)
+  (neg : CappedCertificate.Obs E → Bool) (C : List (CappedCertificate.Obs E → Rat)) (c : Fin m → Nat) (K : Nat)
+  (degrees : ∀ (j : Fin n) (v : Fin m), CappedCertificate.degree (E j) v ≤ c v) (side : Fin m → Bool)
+  (different : ∀ (j : Fin n) (e : Fin m × Fin m), e ∈ E j → side e.fst ≠ side e.snd) :
+  2 * CappedCertificate.score E K ≤
+    2 * ((RationalRank.rank C + CappedCertificate.gain E neg C) * K) +
+      CappedCube.potential (CappedCertificate.ceilLog K) (CappedCube.total m c)
+RationalRank.rank_minimum {ι : Type} (s : List (ι → Rat)) :
+  (∃ t, t ⊆ s ∧ (∀ (z : ι → Rat), z ∈ s → RationalRank.Span t z) ∧ t.length = RationalRank.rank s) ∧
+    ∀ (t : List (ι → Rat)), (∀ (z : ι → Rat), z ∈ s → RationalRank.Span t z) → RationalRank.rank s ≤ t.length
+CappedCertificate.ceilLog_spec (k t : Nat) : CappedCertificate.ceilLog k ≤ t ↔ k ≤ 2 ^ t
+CappedCertificate.capped_rank_refined {n m : Nat} (E : CappedCertificate.Edges n m)
+  (neg : CappedCertificate.Obs E → Bool) (C : List (CappedCertificate.Obs E → Rat)) (c : Fin m → Nat) (K : Nat)
+  (degrees : ∀ (j : Fin n) (v : Fin m), CappedCertificate.degree (E j) v ≤ c v) :
+  4 * CappedCertificate.score E K ≤
+    4 *
+        ((RationalRank.charge (CappedCertificate.auxCols E) C (CappedCertificate.colorCols E neg) +
+            CappedCertificate.gain E neg C) *
+          K) +
+      CappedCube.potential (CappedCertificate.ceilLog (2 * K)) (2 * CappedCube.total m c)
+CappedCertificate.lift_rank {m n : Nat} {l : Fin n → List (CappedCertificate.LiftRow m)} {N U : Nat} {w : Fin n → Nat}
+  {p : Fin m → Nat} (good : CappedCertificate.GoodLifts l N U w p)
+  (C : List (CappedCertificate.Obs (CappedCertificate.liftEdges l) → Rat)) (K r : Nat) (size : C.length ≤ r) :
+  (4 * CappedCube.total n fun j => min (l j).length K) ≤
+    4 * ((r + CappedCertificate.gain (CappedCertificate.liftEdges l) (fun x => false) C) * K) +
+      CappedCube.potential (CappedCertificate.ceilLog (2 * K))
+        (2 * CappedCube.total m fun v => CappedCertificate.blocks U (p v))
+CappedCertificate.score_forces_gain {n m : Nat} (E : CappedCertificate.Edges n m) (neg : CappedCertificate.Obs E → Bool)
+  (C : List (CappedCertificate.Obs E → Rat)) (c : Fin m → Nat) (K r d : Nat)
+  (degrees : ∀ (j : Fin n) (v : Fin m), CappedCertificate.degree (E j) v ≤ c v) (hr : RationalRank.rank C ≤ r)
+  (excess :
+    4 * ((r + d) * K) + CappedCube.potential (CappedCertificate.ceilLog (2 * K)) (2 * CappedCube.total m c) <
+      4 * CappedCertificate.score E K) :
+  d < CappedCertificate.gain E neg C
+RankMinor.small_witness {ι : Type} (T : List (ι → Int)) (a : ι → Int) (H : Nat)
+  (bound : ∀ (i : ι), (List.map (fun c => (c i).natAbs) T).sum ≤ H)
+  (fresh : ¬RationalRank.Span (List.map RankMinor.lift T) (RankMinor.lift a)) :
+  ∃ z,
+    z.length = RationalRank.rank (List.map RankMinor.lift T) + 1 ∧
+      (∀ (p : ι × Int), p ∈ z → p.snd.natAbs ≤ H ^ RationalRank.rank (List.map RankMinor.lift T)) ∧
+        (∀ (b : ι → Int), b ∈ T → RankMinor.dot z b = 0) ∧ RankMinor.dot z a ≠ 0
+RankMinor.signed_exponent {ι : Type} {n : Nat} (color : ι → Fin n) (neg : ι → Bool) (L M : Nat) (z : List (ι × Int))
+  (small : ∀ (p : ι × Int), p ∈ z → p.snd.natAbs ≤ M) (space : z.length * M < L)
+  (nonzero : ∃ a, a ∈ RankMinor.digits color neg ∧ RankMinor.dot z a ≠ 0) :
+  RankMinor.dot z (RankMinor.exponent color neg L) ≠ 0 ∧
+    (RankMinor.dot z (RankMinor.exponent color neg L)).natAbs < L ^ (n + 1)
+RankMinor.exponent_extraction {ι : Type} {n N : Nat} (T : List (ι → Int)) (color : ι → Fin n) (neg : ι → Bool)
+  (L H R a : Nat) (hN : 1 < N) (g : OrderCertificate.UnitMod N) (bs : List (OrderCertificate.UnitMod N))
+  (cop : a.Coprime N)
+  (obs :
+    OrderCertificate.Observations T (RankMinor.exponent color neg L) (OrderCertificate.UnitMod.fromCoprime a hN cop) g
+      bs)
+  (constant : RationalRank.Span (List.map RankMinor.lift T) fun x => 1)
+  (rk : RationalRank.rank (List.map RankMinor.lift T) ≤ R)
+  (bound : ∀ (i : ι), (List.map (fun b => (b i).natAbs) T).sum ≤ H) (hm : 2 ≤ H) (space : 2 * (R + 1) * H ^ (R + 1) < L)
+  (gain :
+    RationalRank.rank (List.map RankMinor.lift T) <
+      RationalRank.rank (List.map RankMinor.lift T ++ List.map RankMinor.lift (RankMinor.digits color neg))) :
+  ∃ z, RankMinor.Certificate T color neg L H R a N z
+CappedCertificate.lift_order {n m : Nat} {l : Fin n → List (CappedCertificate.LiftRow m)} {N U : Nat} {w : Fin n → Nat}
+  {p : Fin m → Nat} (good : CappedCertificate.GoodLifts l N U w p)
+  (C : List (CappedCertificate.Obs (CappedCertificate.liftEdges l) → Int)) (K r L H a : Nat) (size : C.length ≤ r)
+  (hN : 1 < N) (cop : a.Coprime N) (g : OrderCertificate.UnitMod N) (bs : List (OrderCertificate.UnitMod N))
+  (obs :
+    OrderCertificate.Observations (CappedCertificate.table (CappedCertificate.liftEdges l) C)
+      (RankMinor.exponent CappedCertificate.Obs.color (fun x => false) L)
+      (OrderCertificate.UnitMod.fromCoprime a hN cop) g bs)
+  (bd :
+    ∀ (i : CappedCertificate.Obs (CappedCertificate.liftEdges l)),
+      (List.map (fun b => (b i).natAbs) (CappedCertificate.table (CappedCertificate.liftEdges l) C)).sum ≤ H)
+  (hm : 2 ≤ H) (space : 2 * (m + r + 1) * H ^ (m + r + 1) < L)
+  (excess :
+    4 * (r * K) +
+        CappedCube.potential (CappedCertificate.ceilLog (2 * K))
+          (2 * CappedCube.total m fun v => CappedCertificate.blocks U (p v)) <
+      4 * CappedCube.total n fun j => min (l j).length K) :
+  ∃ z,
+    RankMinor.Certificate (CappedCertificate.table (CappedCertificate.liftEdges l) C) CappedCertificate.Obs.color
+      (fun x => false) L H (m + r) a N z

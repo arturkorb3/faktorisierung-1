@@ -88,7 +88,7 @@
 <a class="pdf" href="time-space.pdf">Read PDF</a>
 <a href="../packages/Preprint-I.zip" download>Full package ↓</a>
 <a href="paper.typ" download>Typst source</a>
-<a href="#checks">Lean checks</a>
+<a href="#checks">Lean 1.2</a>
 </nav>
 </header>
 <main>
@@ -108,13 +108,22 @@
 <p class="scope"><strong>For reviewers.</strong> Check the uniformity of the distribution estimate in Section 10, its use after conditioning in Sections 7 and 8, and the conversion from rank to an exact certificate in Section 4.</p>
 </section>
 <section id="checks">
-<h2>What Lean verifies</h2>
-<p>Quotient.lean composes two modular certificates. Index.lean checks the finite order test, kernel growth and factorial saturation given the local data. The construction of the certificates, analytic estimates, rank argument and final splitter are outside Lean.</p>
-<nav aria-label="Verification files"><a href="Index.lean" download>Index.lean</a>
+<p class="label">Lean supplement 1.2 · 4 modules · 20 axiom checks</p>
+<h2>Finite update and common multiple</h2>
+<p>Sections 2.1–2.2 now include the first proper gcd, the update bound, the prime-product count and a single multiple of every prime predecessor after a successful pass. Lean also bounds the size of that multiple given bounds on the input certificates.</p>
+<p><strong>Still open in Lean.</strong> The generation of those certificates, the analytic estimates, the final split and the simultaneous bit-time and workspace theorem still require formal proofs.</p>
+<nav aria-label="Verification files"><a class="pdf" href="../packages/Preprint-I-Lean-1.2.zip" download>Lean proofs ↓</a>
+<a href="statements.txt">Exact statements</a><a href="lean-report.txt">Audit log</a>
+<a href="proof.ndjson.gz" download>Proof export</a></nav>
+<details><summary>Lean sources and reproduction</summary>
+<p>With the full Lean 4.37.0 toolchain and Python 3.10+, run <code>python verify.py --full</code> in the unzipped package. The check rebuilds from source and verifies the exported terms. The supplement extends the scope given in the original PDF.</p>
+<nav aria-label="Lean sources"><a href="Index.lean" download>Index.lean</a>
 <a href="Quotient.lean" download>Quotient.lean</a>
-<a href="lean-report.txt">Check report</a>
-<a href="verify.py" download>Verify script</a>
-<a href="https://github.com/arturkorb3/faktorisierung-1/tree/master/01-time-space">Reproduction guide</a></nav>
+<a href="Update.lean" download>Update.lean</a>
+<a href="Products.lean" download>Products.lean</a></nav>
+<nav aria-label="Verification instructions"><a href="verify.py" download>Verification script</a>
+<a href="proofs.json">Manifest</a><a href="https://github.com/arturkorb3/faktorisierung-1/tree/master/01-time-space">Reproduction guide</a></nav>
+</details>
 </section>
 <section>
 <h2>Reference</h2>

@@ -1,12 +1,34 @@
+Deterministic integer factorization in two-thirds time and one-third space
 Lean (version 4.37.0, x86_64-w64-windows-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
-Index.lean
+PASS Index.lean
+PASS Quotient.lean
+PASS Update.lean
+PASS Products.lean
 'ShortIndex.order_test' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ShortIndex.kernel_divides' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ShortIndex.update_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ShortIndex.short_multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
-Quotient.lean
 'TwoQuotients.prescribedPower' depends on axioms: [propext]
 'TwoQuotients.fromSquares' depends on axioms: [propext]
-typst 0.15.1 (9dfd3a08)
-Isolated Typst compilation passed.
-All requested checks passed. Only the stated Lean lemmas are formalized.
+'OrderUpdate.fermat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderUpdate.first_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderUpdate.first_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderUpdate.failed_scan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderUpdate.scan_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductCount.fiber_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductCount.product_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductCount.Monic.roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductCount.kernel_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductCount.power_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductCount.dyadic_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductCount.parameter_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductCount.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductCount.after_pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS axiom checks for 20 declarations
+Lean export: 11482658 bytes, SHA-256 dc5d6f79e3dda77652c3e5abd2fbd4de5ee69c3bc1a6637b4a49c8f7e46ac2d3
+PASS leanchecker (proof.ndjson) | Lean default kernel accepts the solution
+PASS leanchecker-paranoid (proof.ndjson) | Lean default kernel accepts the solution
+PASS con-ron (proof.ndjson) | con-ron: accepted 2573 declarations (--verified)
+PASS con-leche (proof.ndjson) | con-leche: accepted 2573 declarations (--verified)
+PASS nanoda_bin (proof.ndjson) | exit 0
+All requested checks passed.

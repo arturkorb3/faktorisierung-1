@@ -86,7 +86,7 @@
 <a class="pdf" href="lattice.pdf">Read PDF</a>
 <a href="../packages/Preprint-II.zip" download>Full package ↓</a>
 <a href="paper.typ" download>Typst source</a>
-<a href="#checks">Lean checks</a>
+<a href="#checks">Lean 1.2</a>
 </nav>
 </header>
 <main>
@@ -106,12 +106,21 @@
 <p class="scope"><strong>For reviewers.</strong> Check the two-prime completion in Lemma 4, the simultaneous exclusion estimate in Lemma 5 and the coprimality of the four representation plans in Section 4.</p>
 </section>
 <section id="checks">
-<h2>What Lean verifies</h2>
-<p>Lattice.lean checks translated path counting, telescoping and continuation given short representatives and the local identity budget. The analytic estimates and the construction of the representatives are mathematical arguments in the paper.</p>
-<nav aria-label="Verification files"><a href="Lattice.lean" download>Lattice.lean</a>
-<a href="lean-report.txt">Check report</a>
-<a href="verify.py" download>Verify script</a>
-<a href="https://github.com/arturkorb3/faktorisierung-1/tree/master/02-lattice">Reproduction guide</a></nav>
+<p class="label">Lean supplement 1.2 · 3 modules · 19 axiom checks</p>
+<h2>Integer kernel from moment bounds</h2>
+<p>The finite proof transfers explicit bounds on the masses and their deviations, with short paths, to both integer kernel equalities. It also constructs the deleted residue set for the lower obstruction.</p>
+<p><strong>Still open in Lean.</strong> The actual prime products, Fourier estimates, availability of short paths and the sharp asymptotic threshold remain outside the checked proof.</p>
+<nav aria-label="Verification files"><a class="pdf" href="../packages/Preprint-II-Lean-1.2.zip" download>Lean proofs ↓</a>
+<a href="statements.txt">Exact statements</a><a href="lean-report.txt">Audit log</a>
+<a href="proof.ndjson.gz" download>Proof export</a></nav>
+<details><summary>Lean sources and reproduction</summary>
+<p>With the full Lean 4.37.0 toolchain and Python 3.10+, run <code>python verify.py --full</code> in the unzipped package. The check rebuilds from source and verifies the exported terms. The supplement extends the scope given in the original PDF.</p>
+<nav aria-label="Lean sources"><a href="Lattice.lean" download>Lattice.lean</a>
+<a href="Kernel.lean" download>Kernel.lean</a>
+<a href="Mixing.lean" download>Mixing.lean</a></nav>
+<nav aria-label="Verification instructions"><a href="verify.py" download>Verification script</a>
+<a href="proofs.json">Manifest</a><a href="https://github.com/arturkorb3/faktorisierung-1/tree/master/02-lattice">Reproduction guide</a></nav>
+</details>
 </section>
 <section>
 <h2>Reference</h2>

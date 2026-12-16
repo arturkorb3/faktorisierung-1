@@ -1,7 +1,32 @@
+A sharp height threshold for robust generation of smooth relation lattices
 Lean (version 4.37.0, x86_64-w64-windows-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
-Lattice.lean
+PASS Lattice.lean
+PASS Kernel.lean
+PASS Mixing.lean
 'SmoothRelations.continuation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SmoothRelations.all_relations' depends on axioms: [propext, Classical.choice, Quot.sound]
-typst 0.15.1 (9dfd3a08)
-Isolated Typst compilation passed.
-All requested checks passed. Only the stated Lean lemmas are formalized.
+'SmoothKernel.good_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmoothKernel.words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmoothKernel.kernel_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmoothKernel.four_plans_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmoothKernel.four_plans_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmoothKernel.lower_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmoothKernel.robust_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmoothMixing.plan_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmoothMixing.translation_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmoothMixing.kernel_from_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmoothMixing.cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmoothMixing.markov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmoothMixing.union_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmoothMixing.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmoothMixing.exclusion_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmoothMixing.rich_from_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmoothMixing.translation_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS axiom checks for 19 declarations
+Lean export: 10415654 bytes, SHA-256 d3fdfd890fd5f0a5f3821236f402ef8d089adb4faab20d3ebf574bed13392e4a
+PASS leanchecker (proof.ndjson) | Lean default kernel accepts the solution
+PASS leanchecker-paranoid (proof.ndjson) | Lean default kernel accepts the solution
+PASS con-ron (proof.ndjson) | con-ron: accepted 2232 declarations (--verified)
+PASS con-leche (proof.ndjson) | con-leche: accepted 2232 declarations (--verified)
+PASS nanoda_bin (proof.ndjson) | exit 0
+All requested checks passed.

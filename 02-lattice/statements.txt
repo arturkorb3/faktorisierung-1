@@ -1,0 +1,93 @@
+SmoothMixing.kernel_from_moments {P G : Type} [DecidableEq P] [Mul G] [DecidableEq G] (E : SmoothKernel.Setting P G)
+  {A : Type} (name : A → P) (plan : SmoothKernel.Plans E) (main aux : List P → Prop)
+  (disjoint : ∀ (x w : List P), main x → aux w → SmoothKernel.apart x w) (sample : List G) (distinct : sample.Nodup)
+  (exhaust : ∀ (g : G), g ∈ sample) (xerr yerr₀ yerr₁ threshold werr : Nat)
+  (xPlan : SmoothMixing.PlanBounds E sample plan.mainLength plan.mainHeight 1 xerr main)
+  (yPlan₀ : SmoothMixing.PlanBounds E sample E.k E.bound (3 * (E.k + 1)) yerr₀ fun x => True)
+  (yPlan₁ : SmoothMixing.PlanBounds E sample (E.k + 1) E.bound (3 * (E.k + 1)) yerr₁ fun x => True)
+  (wPlan : SmoothMixing.TranslationBounds E sample plan.extraLength plan.extraHeight threshold werr aux)
+  (omega : List G) (distinctΩ : omega.Nodup) (allowed : ∀ (g : G), g ∈ omega → E.allowed g)
+  (density : threshold + yerr₀ + yerr₁ ≤ omega.length) (n : Nat) (hn : 1 ≤ n) (paths : G → List A)
+  (reach : ∀ (g : G), E.eval (SmoothKernel.vec (List.map name (paths g))) = g) (short : ∀ (g : G), (paths g).length ≤ n)
+  (height : ∀ (a : A), E.size (name a) * (plan.mainHeight * plan.extraHeight) ≤ E.bound)
+  (room : 3 * n * (2 * xerr + 2 * werr) < sample.length) (requested : List A) (x : SmoothKernel.Vec P)
+  (hx : SmoothKernel.Supported name requested x) :
+  (SmoothKernel.Generated E x ↔ E.eval x = E.unit) ∧ (SmoothKernel.Full E E.allowed x ↔ E.eval x = E.unit)
+SmoothKernel.lower_obstruction {P A G : Type} [DecidableEq P] [Mul G] (E : SmoothKernel.Setting P G) (name : A → P)
+  [DecidableEq G] (all : List G) (nd : all.Nodup) (exhaust : ∀ (g : G), g ∈ all) (requested : List A) (a : A)
+  (ha : a ∈ requested) (classOf : Nat → G)
+  (compat : ∀ (w : List P), E.eval (SmoothKernel.vec w) = classOf (SmoothKernel.height E w)) (catalogue : List Nat)
+  (covers : ∀ (w : List P), E.size (name a) * SmoothKernel.height E w ≤ E.bound → SmoothKernel.height E w ∈ catalogue) :
+  ∃ survivors,
+    survivors.Nodup ∧
+      survivors ⊆ all ∧
+        all.length ≤ survivors.length + catalogue.length ∧
+          (∀ (x : SmoothKernel.Vec P), SmoothKernel.Full E (fun g => g ∈ survivors) x → x.coord (name a) = 0) ∧
+            ∃ x,
+              SmoothKernel.Supported name requested x ∧
+                E.eval x = E.unit ∧ ¬SmoothKernel.Full E (fun g => g ∈ survivors) x
+SmoothKernel.robust_transfer {P A G : Type} [DecidableEq P] [Mul G] (E : SmoothKernel.Setting P G) (name : A → P)
+  [DecidableEq G] (plan : SmoothKernel.Plans E) (main aux : List P → Prop)
+  (disjoint : ∀ (x w : List P), main x → aux w → SmoothKernel.apart x w) (xs ys₀ ys₁ : List G)
+  (x_plan :
+    ∀ (g : G),
+      ¬g ∈ xs →
+        ∀ (exclude : List P),
+          exclude.length ≤ 1 →
+            ∃ x, SmoothKernel.Rep E g plan.mainLength plan.mainHeight x ∧ main x ∧ SmoothKernel.apart x exclude)
+  (y₀ : ∀ (g : G), ¬g ∈ ys₀ → SmoothKernel.Rich E g E.k) (y₁ : ∀ (g : G), ¬g ∈ ys₁ → SmoothKernel.Rich E g (E.k + 1))
+  (threshold werr : Nat)
+  (translation :
+    ∀ (target : List G),
+      target.Nodup →
+        threshold ≤ target.length →
+          ∃ ws,
+            (∀ (l : List P), l.length ≤ 1 → (ws l).length ≤ werr) ∧
+              ∀ (g : G) (exclude : List P),
+                ¬g ∈ ws exclude →
+                  exclude.length ≤ 1 →
+                    ∃ v w,
+                      SmoothKernel.Rep E v plan.extraLength plan.extraHeight w ∧
+                        aux w ∧ SmoothKernel.apart w exclude ∧ g * v ∈ target)
+  (omega : List G) (distinctΩ : omega.Nodup) (allowed : ∀ (g : G), g ∈ omega → E.allowed g)
+  (density : threshold + ys₀.length + ys₁.length ≤ omega.length) (sample : List G) (distinct : sample.Nodup) (n : Nat)
+  (hn : 1 ≤ n) (paths : G → List A) (reach : ∀ (g : G), E.eval (SmoothKernel.vec (List.map name (paths g))) = g)
+  (short : ∀ (g : G), (paths g).length ≤ n)
+  (height : ∀ (a : A), E.size (name a) * (plan.mainHeight * plan.extraHeight) ≤ E.bound)
+  (room : 3 * n * (2 * xs.length + 2 * werr) < sample.length) (requested : List A) (x : SmoothKernel.Vec P)
+  (hx : SmoothKernel.Supported name requested x) :
+  (SmoothKernel.Generated E x ↔ E.eval x = E.unit) ∧ (SmoothKernel.Full E E.allowed x ↔ E.eval x = E.unit)
+SmoothKernel.four_plans_kernel {P A G : Type} [DecidableEq P] [Mul G] (E : SmoothKernel.Setting P G) (name : A → P)
+  [DecidableEq G] {plan : SmoothKernel.Plans E} {main aux : List P → Prop} {xs : List G} {ws : List P → List G}
+  {werr : Nat} (h : SmoothKernel.Covers E plan main aux xs ws werr) (sample : List G) (distinct : sample.Nodup)
+  (n : Nat) (hn : 1 ≤ n) (paths : G → List A)
+  (reach : ∀ (g : G), E.eval (SmoothKernel.vec (List.map name (paths g))) = g) (short : ∀ (g : G), (paths g).length ≤ n)
+  (height : ∀ (a : A), E.size (name a) * (plan.mainHeight * plan.extraHeight) ≤ E.bound)
+  (room : 3 * n * (2 * xs.length + 2 * werr) < sample.length) (requested : List A) (x : SmoothKernel.Vec P)
+  (hx : SmoothKernel.Supported name requested x) : SmoothKernel.Generated E x ↔ E.eval x = E.unit
+SmoothKernel.kernel_equality {P A G : Type} [DecidableEq P] [Mul G] (E : SmoothKernel.Setting P G) (name : A → P)
+  {P₀ : SmoothKernel.Plans E} {X : G → List P} {sample : List G} {n b : Nat} {bad : G → A → Nat} {paths : G → List A}
+  (h : SmoothKernel.Input E name P₀ X sample n b bad paths) (requested : List A) (x : SmoothKernel.Vec P)
+  (hx : SmoothKernel.Supported name requested x) : SmoothKernel.Generated E x ↔ E.eval x = E.unit
+SmoothMixing.rich_from_moments {P G : Type} [DecidableEq P] [Mul G] (E : SmoothKernel.Setting P G) (l : Nat)
+  (alphabet : List P) (nd : alphabet.Nodup) (sample : List G) (exhaust : ∀ (g : G), g ∈ sample) (mean : P → Nat)
+  (b c r : Nat) (room : 3 * (E.k + 1) ≤ r) (F : G → SmoothMixing.Fiber P)
+  (support : ∀ (g : G) (a : List P × Nat), a ∈ F g → a.fst ⊆ alphabet)
+  (valid : ∀ (g : G) (a : List P × Nat), a ∈ F g → 0 < a.snd → SmoothKernel.Rep E g l E.bound a.fst)
+  (small : ∀ (p : P), mean p ≤ b) :
+  ∃ bad,
+    bad.Sublist sample ∧
+      bad.length * (c - r * b) ^ 2 ≤
+          2 *
+            ((SmoothMixing.sumOn sample fun g => (c - SmoothMixing.mass (F g)) ^ 2) +
+              r * SmoothMixing.sumOn sample fun g => SmoothMixing.varLetters alphabet mean (F g)) ∧
+        ∀ (g : G), ¬g ∈ bad → SmoothKernel.Rich E g l
+SmoothMixing.translation_estimate {P G : Type} [DecidableEq P] [Mul G] [DecidableEq G] (E : SmoothKernel.Setting P G)
+  (target sample : List G) (distinct : sample.Nodup) (exhaust : ∀ (g : G), g ∈ sample) (F : SmoothMixing.Fiber P)
+  (c : Nat) (keep : List P → Bool) :
+  ∃ bad,
+    bad.Sublist sample ∧
+      bad.length * c ^ 2 ≤
+          (SmoothMixing.sumOn sample fun g => (c - SmoothMixing.mass (SmoothMixing.translated E target F g)) ^ 2) +
+            2 * c * (target.length * SmoothMixing.loss keep F) ∧
+        ∀ (g : G), ¬g ∈ bad → ∃ a, a ∈ F ∧ 0 < a.snd ∧ keep a.fst = true ∧ g * E.eval (SmoothKernel.vec a.fst) ∈ target

@@ -88,7 +88,7 @@
 <a class="pdf" href="radical.pdf">Read PDF</a>
 <a href="../packages/Preprint-IV.zip" download>Full package ↓</a>
 <a href="paper.typ" download>Typst source</a>
-<a href="#checks">Lean checks</a>
+<a href="#checks">Lean 1.2</a>
 </nav>
 </header>
 <main>
@@ -108,13 +108,23 @@
 <p class="scope"><strong>For reviewers.</strong> Check the transfer to a single partner component, the fiber bound of Lemma 8, and the construction of the odd-prime witnesses in Section 7.</p>
 </section>
 <section id="checks">
-<h2>What Lean verifies</h2>
-<p>Radical.lean checks the recursive selector under its marker assumptions. Orbit.lean verifies the counting and stopping inequalities given the degree bounds and witnesses. The algebraic transfer, geometric arguments and analytic estimates are outside Lean.</p>
-<nav aria-label="Verification files"><a href="Orbit.lean" download>Orbit.lean</a>
-<a href="Radical.lean" download>Radical.lean</a>
-<a href="lean-report.txt">Check report</a>
-<a href="verify.py" download>Verify script</a>
-<a href="https://github.com/arturkorb3/faktorisierung-1/tree/master/04-radical">Reproduction guide</a></nav>
+<p class="label">Lean supplement 1.2 · 5 modules · 21 axiom checks</p>
+<h2>Selection and two-primary descent</h2>
+<p>Lean verifies the common selection from radical coverage and the common annihilator given matching traces. It also proves the two-primary descent in Section 7.2 and the orbit budget under their stated hypotheses.</p>
+<p><strong>Still open in Lean.</strong> The arithmetic and geometry that supply the traces and witnesses, the prime estimates and the full cost theorems remain outside the checked proof.</p>
+<nav aria-label="Verification files"><a class="pdf" href="../packages/Preprint-IV-Lean-1.2.zip" download>Lean proofs ↓</a>
+<a href="statements.txt">Exact statements</a><a href="lean-report.txt">Audit log</a>
+<a href="proof.ndjson.gz" download>Proof export</a></nav>
+<details><summary>Lean sources and reproduction</summary>
+<p>With the full Lean 4.37.0 toolchain and Python 3.10+, run <code>python verify.py --full</code> in the unzipped package. The check rebuilds from source and verifies the exported terms. The supplement extends the scope given in the original PDF.</p>
+<nav aria-label="Lean sources"><a href="Radical.lean" download>Radical.lean</a>
+<a href="Orbit.lean" download>Orbit.lean</a>
+<a href="Scalar.lean" download>Scalar.lean</a>
+<a href="Transfer.lean" download>Transfer.lean</a>
+<a href="TwoPrimary.lean" download>TwoPrimary.lean</a></nav>
+<nav aria-label="Verification instructions"><a href="verify.py" download>Verification script</a>
+<a href="proofs.json">Manifest</a><a href="https://github.com/arturkorb3/faktorisierung-1/tree/master/04-radical">Reproduction guide</a></nav>
+</details>
 </section>
 <section>
 <h2>Reference</h2>

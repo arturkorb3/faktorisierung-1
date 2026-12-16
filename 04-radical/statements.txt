@@ -1,0 +1,42 @@
+ScalarCover.scalar_selection {α ι : Type} [Add α] [Zero α] (A : ScalarCover.Action α) [DecidableEq α] (h E : Nat)
+  (V : ι → Nat) (tree : Radical.Plan ι) (positive : 0 < h) (size : h < 2 ^ E) (annihilator : ∀ (x : α), A.sm h x = 0)
+  (cover : ∀ (p : Nat), ScalarCover.IsPrime p → p ∣ h → p ∣ ScalarCover.weight V tree.items) :
+  ∃ commonList,
+    commonList.Sublist tree.items ∧
+      commonList.length < E ∧
+        ∀ (x : α),
+          have l := Radical.select (ScalarCover.act A fun i => V i ^ E) 0 tree x;
+          l.Sublist commonList ∧
+            ScalarCover.weight V l ∣ ScalarCover.weight V commonList ∧ A.sm (ScalarCover.weight V l ^ E) x = 0
+ScalarCover.common_transfer {ι α β : Type} [Add α] [Zero α] [DecidableEq α] [Add β] [Zero β] [DecidableEq β]
+  (A : ScalarCover.Action α) (B : ScalarCover.Action β) (h E W : Nat) (V : ι → Nat) (tree : Radical.Plan ι)
+  (positive : 0 < h) (size : h < 2 ^ E) (annihilator : ∀ (x : α), A.sm h x = 0)
+  (cover : ∀ (p : Nat), ScalarCover.IsPrime p → p ∣ h → p ∣ ScalarCover.weight V tree.items)
+  (bits : ∀ (i : ι), i ∈ tree.items → V i ≤ 2 ^ W) :
+  ∃ commonList,
+    commonList.Sublist tree.items ∧
+      commonList.length < E ∧
+        ScalarCover.weight V commonList ≤ 2 ^ (E * W) ∧
+          ∀ (x : α) (y : β),
+            Radical.run (ScalarCover.act B fun i => V i ^ E) tree.items y = 0 →
+              Radical.select (ScalarCover.act B fun i => V i ^ E) 0 tree y =
+                  Radical.select (ScalarCover.act A fun i => V i ^ E) 0 tree x →
+                B.sm (ScalarCover.weight V commonList ^ E) y = 0
+Orbit.adaptive_budget (d : Nat) (ps : List Orbit.Packet) (k m : Nat) (hk : 0 < k)
+  (valid : ∀ (p : Orbit.Packet), p ∈ ps → Orbit.Valid d p)
+  (hits : Orbit.Witnesses (Orbit.stages k m) (Orbit.spectrum ps)) :
+  m ≤ d * ps.length ∧ 2 ^ (m * m) ≤ (List.map Orbit.Packet.base ps).prod ^ d
+Orbit.cutoff (d : Nat) (ps : List Orbit.Packet) (k m S : Nat) (hk : 0 < k)
+  (valid : ∀ (p : Orbit.Packet), p ∈ ps → Orbit.Valid d p) (size : (List.map Orbit.Packet.base ps).prod ≤ 2 ^ S)
+  (past : d * S < (Orbit.stages k m).sum) : ¬Orbit.Witnesses (Orbit.stages k m) (Orbit.spectrum ps)
+TwoPrimary.two_primary_obstruction {A : Type} [Add A] (R : TwoPrimary.Laws A) [Zero A] {e : Nat}
+  (torsion : TwoPrimary.Killed e A) {F : A → A} (af : TwoPrimary.Additive F) {b k : Nat} (hk : b + 2 ≤ k)
+  (unipotent : TwoPrimary.Near 1 (TwoPrimary.square F b)) (period : ∀ (x : A), TwoPrimary.square F (k + 1) x = x)
+  (x : A) : TwoPrimary.dbl 2 (TwoPrimary.square F (k - 1) x) = TwoPrimary.dbl 2 x
+TwoPrimary.obstruction_from_quotient {A : Type} [Add A] (R : TwoPrimary.Laws A) [Zero A] {V : Type} [Add V] [Zero V]
+  (B : TwoPrimary.Elementary V) {e : Nat} (torsion : TwoPrimary.Killed e A) {F : A → A} (af : TwoPrimary.Additive F)
+  {d b k : Nat} (hk : b + 2 ≤ k) (q : A → V) (onto : ∀ (v : V), ∃ x, q x = v)
+  (same : ∀ (x y : A), q x = q y → ∃ z, x = y + TwoPrimary.dbl 1 z) (f : V → V) (linear : TwoPrimary.Additive f)
+  (inter : ∀ (x : A), q (F x) = f (q x)) (small : ∀ (l : List V), l.Nodup → l.length ≤ 2 ^ d) (dim : d ≤ 2 ^ b)
+  (period : ∀ (x : A), TwoPrimary.square F (k + 1) x = x) (x : A) :
+  TwoPrimary.dbl 2 (TwoPrimary.square F (k - 1) x) = TwoPrimary.dbl 2 x

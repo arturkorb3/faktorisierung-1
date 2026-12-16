@@ -88,7 +88,7 @@
 <a class="pdf" href="codes.pdf">Read PDF</a>
 <a href="../packages/Preprint-III.zip" download>Full package ↓</a>
 <a href="paper.typ" download>Typst source</a>
-<a href="#checks">Lean checks</a>
+<a href="#checks">Lean 1.2</a>
 </nav>
 </header>
 <main>
@@ -108,14 +108,33 @@
 <p class="scope"><strong>For reviewers.</strong> Compare the cap with both the uncapped estimate and the active-color test. Section 8.1 exhibits a case where only the capped inequality certifies a positive gain.</p>
 </section>
 <section id="checks">
-<h2>What Lean verifies</h2>
-<p>Cube.lean checks the weighted cube estimate, floor-parity encoding and the final finite inequality under explicit counting assumptions. It omits the rational rank reduction, the arithmetic applications and the coding bounds.</p>
-<nav aria-label="Verification files"><a href="Cube.lean" download>Cube.lean</a>
-<a href="lift_check.py" download>Python check</a>
-<a href="lift_check.txt">Results</a>
-<a href="lean-report.txt">Check report</a>
-<a href="verify.py" download>Verify script</a>
-<a href="https://github.com/arturkorb3/faktorisierung-1/tree/master/03-codes">Reproduction guide</a></nav>
+<p class="label">Lean supplement 1.2 · 14 modules · 45 axiom checks</p>
+<h2>Theorem 1 and order certificates</h2>
+<p>Lean proves Theorem 1 for general and bipartite graphs, the refined charge, and the rank estimate (10). From valid lift records, their modular equations, norm bounds and strict excess, it obtains a bounded integer dependence and a positive E with aᴱ ≡ 1 (mod N).</p>
+<p><strong>Still open in Lean.</strong> The polynomial bit-time claim, the construction and frequency of the records, and the coding, entropy and other analytic results still require formal proofs.</p>
+<nav aria-label="Verification files"><a class="pdf" href="../packages/Preprint-III-Lean-1.2.zip" download>Lean proofs ↓</a>
+<a href="statements.txt">Exact statements</a><a href="lean-report.txt">Audit log</a>
+<a href="proof.ndjson.gz" download>Proof export</a></nav>
+<details><summary>Lean sources and reproduction</summary>
+<p>With the full Lean 4.37.0 toolchain and Python 3.10+, run <code>python verify.py --full</code> in the unzipped package. The check rebuilds from source and verifies the exported terms. The supplement extends the scope given in the original PDF.</p>
+<nav aria-label="Lean sources"><a href="Cube.lean" download>Cube.lean</a>
+<a href="Rank.lean" download>Rank.lean</a>
+<a href="Data.lean" download>Data.lean</a>
+<a href="Graph.lean" download>Graph.lean</a>
+<a href="Labels.lean" download>Labels.lean</a>
+<a href="TheoremOne.lean" download>TheoremOne.lean</a>
+<a href="Refined.lean" download>Refined.lean</a>
+<a href="Lifts.lean" download>Lifts.lean</a>
+<a href="Minor.lean" download>Minor.lean</a>
+<a href="Witness.lean" download>Witness.lean</a>
+<a href="Digits.lean" download>Digits.lean</a>
+<a href="Arithmetic.lean" download>Arithmetic.lean</a>
+<a href="Extraction.lean" download>Extraction.lean</a>
+<a href="LiftCertificate.lean" download>LiftCertificate.lean</a></nav>
+<nav aria-label="Verification instructions"><a href="verify.py" download>Verification script</a>
+<a href="proofs.json">Manifest</a><a href="https://github.com/arturkorb3/faktorisierung-1/tree/master/03-codes">Reproduction guide</a></nav>
+<p class="scope">Numerical checks · <a href="lift_check.py" download>Python program</a> · <a href="lift_check.txt">Expected output</a></p>
+</details>
 </section>
 <section>
 <h2>Reference</h2>

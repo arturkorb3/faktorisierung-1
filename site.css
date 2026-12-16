@@ -48,3 +48,8 @@ header .collection-nav{margin:-.6rem 0 2.2rem}
 .paper footer p{margin:0}
 nav a{overflow-wrap:anywhere}
 @media print{.paper section{break-inside:avoid}.paper .citation a{color:inherit}}
+
+#checks code,footer code{overflow-wrap:anywhere;font-size:.95em}
+#checks details{border-left:2px solid var(--line);padding-left:1rem}
+#checks>nav{margin-bottom:1.45rem}
+#checks>p.label{margin-bottom:.55rem}

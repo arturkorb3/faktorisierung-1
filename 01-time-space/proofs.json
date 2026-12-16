@@ -1,0 +1,43 @@
+{
+  "title": "Deterministic integer factorization in two-thirds time and one-third space",
+  "reference": "https://arturkorb3.github.io/faktorisierung-1/01-time-space/time-space.pdf",
+  "pdf_sha256": "3b03a3aa4ca08fd1f9f2a8e2e1143c87348ac3e28a85b1a0210ffbd0b5dd46ac",
+  "modules": [
+    "Index",
+    "Quotient",
+    "Update",
+    "Products"
+  ],
+  "declarations": [
+    "ShortIndex.order_test",
+    "ShortIndex.kernel_divides",
+    "ShortIndex.update_bound",
+    "ShortIndex.short_multiple",
+    "TwoQuotients.prescribedPower",
+    "TwoQuotients.fromSquares",
+    "OrderUpdate.fermat",
+    "OrderUpdate.first_split",
+    "OrderUpdate.first_index",
+    "OrderUpdate.failed_scan",
+    "OrderUpdate.scan_bound",
+    "ProductCount.fiber_bound",
+    "ProductCount.product_count",
+    "ProductCount.Monic.roots",
+    "ProductCount.kernel_bound",
+    "ProductCount.power_count",
+    "ProductCount.dyadic_choice",
+    "ProductCount.parameter_spec",
+    "ProductCount.simultaneous",
+    "ProductCount.after_pass"
+  ],
+  "focus": [
+    "ProductCount.after_pass",
+    "ProductCount.simultaneous",
+    "ProductCount.power_count",
+    "OrderUpdate.first_index",
+    "OrderUpdate.failed_scan",
+    "OrderUpdate.scan_bound",
+    "ShortIndex.short_multiple",
+    "TwoQuotients.fromSquares"
+  ]
+}

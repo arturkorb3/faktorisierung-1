@@ -1,0 +1,33 @@
+ProductCount.after_pass {N Z n J F L b : Nat} {xs : List (Nat × Nat)} (large : 1 < N) (composite : ¬OrderUpdate.Prime N)
+  (size : N < 2 ^ n) (zbig : 128 ≤ Z) (jbig : N ≤ Z ^ J) (trial : ∀ (p : Nat), OrderUpdate.Prime p → p ∣ N → Z < p)
+  (run : ProductCount.Pass N Z ((N * (N - 1)) ^ n) (ProductCount.letters Z) xs F)
+  (bits : ∀ (u : Nat × Nat), u ∈ xs → u.snd ≤ 2 ^ L) (cutoff : ProductCount.D Z J ≤ 2 ^ b) :
+  Z ^ (2 * xs.length) < N ∧
+    0 < ShortIndex.fac (ProductCount.D Z J) * F ∧
+      ShortIndex.fac (ProductCount.D Z J) * F ≤ 2 ^ (b * ProductCount.D Z J + 2 * n * n + L * xs.length) ∧
+        ∀ (p : Nat), OrderUpdate.Prime p → p ∣ N → p - 1 ∣ ShortIndex.fac (ProductCount.D Z J) * F
+ProductCount.simultaneous {N Z J E : Nat} (positive : 0 < N) (zbig : 128 ≤ Z) (jbig : N ≤ Z ^ J)
+  (trial : ∀ (p : Nat), OrderUpdate.Prime p → p ∣ N → Z < p)
+  (cert : ∀ (a : Nat), OrderUpdate.Prime a → 5 ≤ a → a ≤ Z → a ^ E % N = 1) (p : Nat) :
+  OrderUpdate.Prime p → p ∣ N → p - 1 ∣ ShortIndex.fac (2 * (2 * ProductCount.parameter Z * J) ^ J) * E
+ProductCount.power_count {p v E : Nat} (prime : OrderUpdate.Prime p) (j : Nat) (size : 2 * v ^ j ≤ p) {l : List Nat}
+  (hl : l.Nodup) (all : ∀ (a : Nat), a ∈ l → OrderUpdate.Prime a ∧ a ≤ v ∧ a ^ E % p = 1) :
+  l.length ^ j ≤ ShortIndex.fac j * E.gcd (p - 1)
+OrderUpdate.first_index {N E j n t : Nat} (large : 1 < N) (size : N < 2 ^ n) (positive : 0 < E)
+  (sat : (N * (N - 1)) ^ n ∣ E) (cop : N.gcd t = 1) (changed : t ^ E % N ≠ 1) (pos : 0 < j)
+  (hit : 1 < OrderUpdate.test N t E j) (first : ∀ (i : Nat), 0 < i → i < j → OrderUpdate.test N t E i ≤ 1) :
+  OrderUpdate.proper N (OrderUpdate.test N t E j) ∧
+    (∃ p, OrderUpdate.Prime p ∧ p ∣ N ∧ ∀ (i : Nat), (t ^ E % N) ^ i % p = 1 ↔ j ∣ i) ∧
+      ∀ (q : Nat), OrderUpdate.Prime q → q ∣ N → ∀ (i : Nat), 0 < i → (t ^ E % N) ^ i % q = 1 → j ≤ i
+OrderUpdate.failed_scan {N E n t p Z : Nat} (large : 1 < N) (size : N < 2 ^ n) (positive : 0 < E)
+  (sat : (N * (N - 1)) ^ n ∣ E) (cop : N.gcd t = 1) (changed : t ^ E % N ≠ 1)
+  (fail : ∀ (i : Nat), 0 < i → i ≤ Z → ¬OrderUpdate.proper N (OrderUpdate.test N t E i)) (prime : OrderUpdate.Prime p)
+  (dv : p ∣ N) : ∃ h, Z < h ∧ h ∣ p - 1 ∧ ∀ (j : Nat), (t ^ E % N) ^ j % p = 1 ↔ h ∣ j
+OrderUpdate.scan_bound {N n Z : Nat} {xs : List (Nat × Nat)} (large : 1 < N) (composite : ¬OrderUpdate.Prime N)
+  (size : N < 2 ^ n) (scan : OrderUpdate.Scan N Z ((N * (N - 1)) ^ n) xs) : Z ^ (2 * xs.length) < N
+ShortIndex.short_multiple (m H E C j J t : Nat) (hm : 0 < m) (hH : 0 < H) (hC : 0 < C) (hJ : 0 < J) (hj : j ≤ J)
+  (subgroup : H ∣ m) (annihilates : H ∣ E) (cutoff : m + 1 ≤ 2 * (2 * C) ^ j * t ^ j)
+  (products : t ^ j ≤ ShortIndex.fac j * H) : m ∣ ShortIndex.fac (2 * (2 * C * J) ^ J) * E
+TwoQuotients.fromSquares (N m m' t e f : Nat) (he : 0 < e) (hf : 0 < f) (inv : m * m' % N = 1 % N)
+  (first : ((t * m - 1) ^ e) ^ 2 % N = (m ^ e) ^ 2 % N) (second : ((t * m - 1) ^ f) ^ 2 % N = ((t * m) ^ f) ^ 2 % N) :
+  0 < e * 2 * (f * 2) ∧ t ^ (e * 2 * (f * 2)) % N = 1 % N

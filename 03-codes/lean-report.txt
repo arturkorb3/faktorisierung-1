@@ -1,5 +1,19 @@
+Rank certificates for modular relations via capped cubes and local decoding
 Lean (version 4.37.0, x86_64-w64-windows-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
-Cube.lean
+PASS Cube.lean
+PASS Rank.lean
+PASS Data.lean
+PASS Graph.lean
+PASS Labels.lean
+PASS TheoremOne.lean
+PASS Refined.lean
+PASS Lifts.lean
+PASS Minor.lean
+PASS Witness.lean
+PASS Digits.lean
+PASS Arithmetic.lean
+PASS Extraction.lean
+PASS LiftCertificate.lean
 'CappedCube.potential_merge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CappedCube.potential_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CappedCube.potential_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -7,7 +21,49 @@ Cube.lean
 'CappedCube.encode_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CappedCube.encode_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CappedCube.after_deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
-Finite examples reproduced.
-typst 0.15.1 (9dfd3a08)
-Isolated Typst compilation passed.
-All requested checks passed. Only the stated Lean lemmas are formalized.
+'RationalRank.Span.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RationalRank.Independent.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RationalRank.rank_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RationalRank.select_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RationalRank.select_colors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CappedCertificate.deletion_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CappedCertificate.ceilLog_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CappedCube.graph_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CappedCube.bipartite_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CappedCertificate.surviving_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CappedCertificate.labelled_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CappedCertificate.capped_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CappedCertificate.capped_rank_bipartite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CappedCertificate.score_forces_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RationalRank.submodular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RationalRank.charge_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CappedCertificate.capped_rank_refined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CappedCertificate.blocks_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CappedCertificate.lift_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CappedCertificate.lift_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankMinor.det_repeat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankMinor.det_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankMinor.cofactors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankMinor.rank_fresh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankMinor.dot_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankMinor.extend_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankMinor.pivot_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankMinor.small_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankMinor.pack_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankMinor.signed_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderCertificate.UnitMod.ext_val' depends on axioms: [propext]
+'OrderCertificate.signed_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderCertificate.order_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderCertificate.inverse_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderCertificate.certificate_of_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankMinor.exponent_extraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CappedCertificate.constant_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CappedCertificate.lift_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS axiom checks for 45 declarations
+Lean export: 17527898 bytes, SHA-256 bf009512acbac8952bf02df85eb1bc7c2473cce75e527e3b6b25eb24a26c0fd0
+PASS leanchecker (proof.ndjson) | Lean default kernel accepts the solution
+PASS leanchecker-paranoid (proof.ndjson) | Lean default kernel accepts the solution
+PASS con-ron (proof.ndjson) | con-ron: accepted 3633 declarations (--verified)
+PASS con-leche (proof.ndjson) | con-leche: accepted 3633 declarations (--verified)
+PASS nanoda_bin (proof.ndjson) | exit 0
+All requested checks passed.
