@@ -1,0 +1,37 @@
+Deterministic half-scale integer factorization for almost all composites: the L[1/2, 2] bound, Frobenius rigidity, and the l-th trace threshold
+Lean (version 4.37.0, x86_64-w64-windows-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+PASS FrobeniusBarrier.lean
+PASS MixedCovariance.lean
+PASS TraceDecomposition.lean
+PASS HalfScaleSplit.lean
+'FrobeniusBarrier.exception_constant_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrobeniusBarrier.frobenius_rigidity_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrobeniusBarrier.frobenius_rigidity_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrobeniusBarrier.trace_threshold_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrobeniusBarrier.trace_threshold_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrobeniusBarrier.ap_height_optimal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedCovariance.weighted_cauchy_schwarz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedCovariance.matrix_schur_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedCovariance.constant_kernel_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedCovariance.full_rank_from_covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceDecomposition.trace4_decomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceDecomposition.diag4_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceDecomposition.starR_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceDecomposition.starS_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceDecomposition.trace4_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceDecomposition.cycle4_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfScaleSplit.proper_gcd_of_split_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfScaleSplit.two_adic_descent_splits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfScaleSplit.mul_cong_mod' depends on axioms: [propext]
+'HalfScaleSplit.pow_cong_mod' depends on axioms: [propext]
+'HalfScaleSplit.cancel_unit_mod' depends on axioms: [propext]
+PASS axiom checks for 21 declarations
+Lean export: 7105567 bytes, SHA-256 d9c529fe85868acee7400209d8509f946fc8b0329938cc6788f25b61fa946ec1
+PASS leanchecker (proof.ndjson) | Lean default kernel accepts the solution
+PASS leanchecker-paranoid (proof.ndjson) | Lean default kernel accepts the solution
+PASS con-ron (proof.ndjson) | con-ron: accepted 1945 declarations (--verified)
+PASS con-leche (proof.ndjson) | con-leche: accepted 1945 declarations (--verified)
+PASS nanoda_bin (proof.ndjson) | exit 0
+PASS halfscale_check.py (reproducible spectral & end-to-end checks)
+PASS isolated manuscript build with typst 0.15.1 (9dfd3a08)
+All requested checks passed.

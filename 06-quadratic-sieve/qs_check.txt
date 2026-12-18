@@ -1,0 +1,20 @@
+== Check 1: Three-class root-kernel signature (Theorem 2 / QS-1 & PB-2) ==
+  Prime 1 mod 8             : rows=55, dim_kerE=0, dim_kerEt=1, Delta=0, witnesses=0/8
+  Prime 5 mod 8             : rows=16, dim_kerE=0, dim_kerEt=1, Delta=0, witnesses=0/6
+  Blum 1019*1031            : rows=70, dim_kerE=1, dim_kerEt=1, Delta=1, witnesses=8/8
+  Semiprime (1,1) 1009*1033 : rows=42, dim_kerE=1, dim_kerEt=2, Delta=0, witnesses=0/7
+== Check 2: Symmetric sieve public genus/pseudo-square decoder (Theorem 3) ==
+  Blum N=36089 (151*239): full rank on 10 primes -> 100% pseudo-square & Cl(-4N)^2 match (6 primes 1 mod 4).
+  Blum N=42781 (179*239): full rank on 12 primes -> 100% pseudo-square & Cl(-4N)^2 match (7 primes 1 mod 4).
+  Blum N=44173 (163*271): full rank on 9 primes -> 100% pseudo-square & Cl(-4N)^2 match (5 primes 1 mod 4).
+  Prime P=1000033: E_sym c = 1_- unsolvable -> extracted sqrt(-1) = 649529 mod 1000033.
+  Prime P=1000037: E_sym c = 1_- unsolvable -> extracted sqrt(-1) = 679137 mod 1000037.
+== Check 3: One-row word repair (Thm 4a) & multiplier flip (Thm 4b) ==
+  Blum N=42781 (rows=10, d=9, nu=2, Delta=0): 1-word (3*17) -> factor 239; 1-mult (k=7) -> factor 239.
+  Blum N=36089 (rows=10, d=9, nu=2, Delta=0): 1-word (5*11) -> factor 239; 1-mult (k=23) -> factor 239.
+  Blum N=44173 (rows=9, d=8, nu=2, Delta=0): 1-word (3*23) -> factor 163; 1-mult (k=13) -> factor 271.
+  Prime countercheck P=36097: 27 rows across k=1 and all 11 multipliers 100% annihilated by sigma_P.
+== Check 4: Sieve threshold constants (Theorem 1) & Gauss-Redei parity ==
+  sqrt(2/3)=0.816497, lam_*=5/(2*sqrt(6))=1.020621, b_*=sqrt(3/8)=0.612372, W1=3/(2*sqrt(2))=1.060660
+  Gauss-Redei product (-p/q)(-q/p) = -1 verified on all Blum test pairs.
+All end-to-end quadratic-sieve checks passed.

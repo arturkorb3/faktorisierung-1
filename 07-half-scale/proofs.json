@@ -1,0 +1,48 @@
+{
+  "title": "Deterministic half-scale integer factorization for almost all composites: the L[1/2, 2] bound, Frobenius rigidity, and the l-th trace threshold",
+  "reference": "https://arturkorb3.github.io/faktorisierung-1/07-half-scale/half-scale.pdf",
+  "pdf_sha256": "9e4721195333a1894fb8b6565cb6980b7fc1508a8682ed3fb72aacd8a3e4cb23",
+  "modules": [
+    "FrobeniusBarrier",
+    "MixedCovariance",
+    "TraceDecomposition",
+    "HalfScaleSplit"
+  ],
+  "declarations": [
+    "FrobeniusBarrier.exception_constant_identity",
+    "FrobeniusBarrier.frobenius_rigidity_identity",
+    "FrobeniusBarrier.frobenius_rigidity_bound",
+    "FrobeniusBarrier.trace_threshold_identity",
+    "FrobeniusBarrier.trace_threshold_bound",
+    "FrobeniusBarrier.ap_height_optimal_bound",
+    "MixedCovariance.weighted_cauchy_schwarz",
+    "MixedCovariance.matrix_schur_bound",
+    "MixedCovariance.constant_kernel_zero",
+    "MixedCovariance.full_rank_from_covariance",
+    "TraceDecomposition.trace4_decomp",
+    "TraceDecomposition.diag4_nonneg",
+    "TraceDecomposition.starR_nonneg",
+    "TraceDecomposition.starS_nonneg",
+    "TraceDecomposition.trace4_nonneg",
+    "TraceDecomposition.cycle4_lower_bound",
+    "HalfScaleSplit.proper_gcd_of_split_residue",
+    "HalfScaleSplit.two_adic_descent_splits",
+    "HalfScaleSplit.mul_cong_mod",
+    "HalfScaleSplit.pow_cong_mod",
+    "HalfScaleSplit.cancel_unit_mod"
+  ],
+  "focus": [
+    "FrobeniusBarrier.exception_constant_identity",
+    "FrobeniusBarrier.frobenius_rigidity_bound",
+    "FrobeniusBarrier.trace_threshold_bound",
+    "FrobeniusBarrier.ap_height_optimal_bound",
+    "MixedCovariance.weighted_cauchy_schwarz",
+    "MixedCovariance.matrix_schur_bound",
+    "MixedCovariance.full_rank_from_covariance",
+    "TraceDecomposition.trace4_decomp",
+    "TraceDecomposition.trace4_nonneg",
+    "TraceDecomposition.cycle4_lower_bound",
+    "HalfScaleSplit.two_adic_descent_splits",
+    "HalfScaleSplit.cancel_unit_mod"
+  ]
+}

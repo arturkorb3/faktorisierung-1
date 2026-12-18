@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unconditional smooth relation counts, exact kernel dimension, and the three-class splitting obstruction for the deterministic quadratic sieve</title>
+<meta name="description" content="Unconditional circle-method smooth relation counts, exact F_2 kernel dimension, and the algebraic three-class root-kernel splitting obstruction for the quadratic sieve, with 26 Lean 4.37.0 checks.">
+<link rel="canonical" href="https://arturkorb3.github.io/faktorisierung-1/06-quadratic-sieve/">
+<link rel="sitemap" type="application/xml" href="https://arturkorb3.github.io/faktorisierung-1/sitemap.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Faktorisierung 1">
+<meta property="og:title" content="Unconditional smooth relation counts, exact kernel dimension, and the three-class splitting obstruction for the deterministic quadratic sieve">
+<meta property="og:url" content="https://arturkorb3.github.io/faktorisierung-1/06-quadratic-sieve/">
+<meta name="twitter:card" content="summary">
+<link rel="alternate" type="application/pdf" title="Preprint VI · PDF" href="https://arturkorb3.github.io/faktorisierung-1/06-quadratic-sieve/quadratic-sieve.pdf">
+<meta name="citation_title" content="Unconditional smooth relation counts, exact kernel dimension, and the three-class splitting obstruction for the deterministic quadratic sieve">
+<meta name="citation_publication_date" content="2026/12/18">
+<meta name="citation_language" content="en">
+<meta name="citation_abstract_html_url" content="https://arturkorb3.github.io/faktorisierung-1/06-quadratic-sieve/">
+<meta name="citation_pdf_url" content="https://arturkorb3.github.io/faktorisierung-1/06-quadratic-sieve/quadratic-sieve.pdf">
+<meta name="DC.contributor" content="Korb, Artur">
+<meta name="DC.date" content="2026-12-18">
+<meta name="DC.language" content="en">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "@id": "https://arturkorb3.github.io/faktorisierung-1/06-quadratic-sieve/#preprint",
+  "url": "https://arturkorb3.github.io/faktorisierung-1/06-quadratic-sieve/",
+  "headline": "Unconditional smooth relation counts, exact kernel dimension, and the three-class splitting obstruction for the deterministic quadratic sieve",
+  "contributor": {
+    "@type": "Person",
+    "name": "Artur Korb",
+    "alternateName": "arturkorb3",
+    "url": "https://github.com/arturkorb3"
+  },
+  "version": "1.0",
+  "inLanguage": "en",
+  "datePublished": "2026-12-18",
+  "numberOfPages": 10,
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://arturkorb3.github.io/faktorisierung-1/06-quadratic-sieve/quadratic-sieve.pdf",
+    "encodingFormat": "application/pdf"
+  }
+}
+</script>
+<link rel="stylesheet" href="../site.css">
+</head>
+<body class="paper">
+<header>
+<div><a href="../">← All preprints</a><span>Preprint VI · v1.0 · 10 pages</span></div>
+<h1>Unconditional smooth relation counts, exact kernel dimension, and the three-class splitting obstruction for the deterministic quadratic sieve</h1>
+<p class="byline">Project curator · <a href="https://github.com/arturkorb3">arturkorb3 (Artur Korb)</a></p>
+<time datetime="2026-12-18">18 December 2026</time>
+<nav aria-label="Read and download">
+<a class="pdf" href="quadratic-sieve.pdf">Read PDF</a>
+<a href="../packages/Preprint-VI.zip" download>Full package ↓</a>
+<a href="paper.typ" download>Typst source</a>
+<a href="#checks">Lean 1.0</a>
+</nav>
+</header>
+<main>
+<section>
+<h2>Abstract</h2>
+<p class="abstract">We establish two unconditional (GRH-free) theories for the deterministic quadratic sieve on balanced semiprimes: (1) a parity-filtered two-block circle method proving the leading logarithmic smooth-row count, absence of square dependencies below λ &lt; √(2/3), exact asymptotic F<sub>2</sub>-kernel dimension (λ + √(λ<sup>2</sup> − 1))/2 above λ<sub>*</sub> = 5/(2√6), and deterministic relation generation in exp((3/(2√2) + ε)S); and (2) an exact root-branch right-kernel characterization of splitting uncovering a three-class algebraic signature (Scholz reciprocity on primes P ≡ 1 mod 4, real-valued order-4 product on (1,1)-semiprimes, Gauss–Rédei odd class number on Blum semiprimes), a symmetric-sieve public pseudo-square and Cl(−4N)<sup>2</sup> decoder, two one-row splitting repairs for saturated failed Blum tables, and odd-periodic exclusion of large fixed sign libraries.</p>
+<p class="terms">Quadratic sieve · Integer factorization · Circle method · Scholz reciprocity · Gauss–Rédei parity · Root right-kernel</p>
+</section>
+<section id="checks">
+<p class="label">Lean supplement 1.0 · 4 modules · 26 axiom checks</p>
+<h2>Root-kernel equivalence, Scholz barrier, one-row repair and sieve thresholds</h2>
+<p>Four standalone Lean 4.37.0 (<code>Std</code>-only) modules certify 26 declarations replayed by <code>leanchecker</code>, <code>leanchecker-paranoid</code>, <code>con-ron</code>, <code>con-leche</code>, and <code>nanoda_bin</code>, complemented by the end-to-end Python verification script <code>qs_check.py</code>.</p>
+<nav aria-label="Verification files"><a class="pdf" href="../packages/Preprint-VI-Lean-1.0.zip" download>Lean proofs ↓</a>
+<a href="statements.txt">Exact statements</a><a href="lean-report.txt">Audit log</a>
+<a href="proof.ndjson.gz" download>Proof export</a></nav>
+<details><summary>Lean sources and reproduction</summary>
+<p>With Lean 4.37.0 and Python 3.10+, run <code>python verify.py --full</code> in the unzipped package.</p>
+<nav aria-label="Lean sources"><a href="RootKernel.lean" download>RootKernel.lean</a>
+<a href="ScholzBarrier.lean" download>ScholzBarrier.lean</a>
+<a href="OneRowRepair.lean" download>OneRowRepair.lean</a>
+<a href="SieveThresholds.lean" download>SieveThresholds.lean</a></nav>
+<nav aria-label="Verification instructions"><a href="verify.py" download>Verification script</a>
+<a href="qs_check.py" download>End-to-end checks</a>
+<a href="proofs.json">Manifest</a></nav>
+</details>
+</section>
+<section>
+<h2>Reference</h2>
+<p class="citation"><cite>Unconditional smooth relation counts, exact kernel dimension, and the three-class splitting obstruction for the deterministic quadratic sieve</cite>. Faktorisierung 1, preprint VI, version 1.0, 18 December 2026. Project curator · Artur Korb. <a href="https://arturkorb3.github.io/faktorisierung-1/06-quadratic-sieve/">https://arturkorb3.github.io/faktorisierung-1/06-quadratic-sieve/</a></p>
+</section>
+</main>
+<footer><div><p>Manuscript · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+<nav aria-label="Research resources"><a href="../">All preprints</a><a href="https://github.com/arturkorb3/faktorisierung-1">GitHub repository</a>
+<a href="https://github.com/arturkorb3/faktorisierung-1/issues">Corrections</a><a href="SHA256SUMS">Checksums for the package</a></nav></div></footer>
+</body></html>

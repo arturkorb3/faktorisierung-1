@@ -1,0 +1,34 @@
+== Check 1: Exact rational Paley-Zygmund & dyadic box bit-fixing ==
+Rational grid: 4811 points checked, 1105 with Psi>0, 100% pass.
+  box= 20/256 (alpha=0.078): E_box=+0.3429, E_cube=+0.0268 -> leaf=  0 (inB=True, Z0=3.0, Q=0.0005, Psi=+1.9335)
+  box= 65/256 (alpha=0.254): E_box=+0.3675, E_cube=+0.0933 -> leaf= 36 (inB=True, Z0=3.0, Q=0.0000, Psi=+1.9375)
+  box=131/256 (alpha=0.512): E_box=+0.3494, E_cube=+0.1788 -> leaf= 36 (inB=True, Z0=3.0, Q=0.0000, Psi=+1.9375)
+  box=256/256 (alpha=1.000): E_box=+0.3429, E_cube=+0.3429 -> leaf= 36 (inB=True, Z0=3.0, Q=0.0000, Psi=+1.9375)
+== Check 2: Effective Siegel-zero band-phase gap & Euler bound ==
+Euler bound: prod_{p>3}(1+4/p^2)=1.417273 < prod_{m>=5}=2.359156 < 3 < 4 = C_0'.
+  alpha=14.0: min_gap/(Lam/alpha^2) = 7.7381 (> 0.2000 proved) at theta=3.2416
+  alpha=16.0: min_gap/(Lam/alpha^2) = 7.4298 (> 0.2000 proved) at theta=3.2416
+  alpha=20.0: min_gap/(Lam/alpha^2) = 6.7426 (> 0.2000 proved) at theta=3.2416
+  alpha=28.0: min_gap/(Lam/alpha^2) = 5.7960 (> 0.2000 proved) at theta=3.2416
+  r/d=3950.0: lower-tail saving= 26.67*d (>25d), upper-tail saving=3238.70*d (>1800d)
+  r/d=4130.0: lower-tail saving= 50.70*d (>25d), upper-tail saving=2973.08*d (>1800d)
+  r/d=4500.0: lower-tail saving=120.40*d (>25d), upper-tail saving=2485.08*d (>1800d)
+  r/d=4700.0: lower-tail saving=168.20*d (>25d), upper-tail saving=2250.23*d (>1800d)
+== Check 3: 80-digit Decimal half-integer Taylor recurrence for psi(y) ==
+  x= 1.3: psi(x)=3.615413e-1, exact DDE rel_err = 1.61e-54 (< 1e-40)
+  x= 2.3: psi(x)=7.345268e-2, exact DDE rel_err = 5.62e-56 (< 1e-40)
+  x= 3.7: psi(x)=1.817371e-3, exact DDE rel_err = 1.41e-57 (< 1e-40)
+  x= 6.2: psi(x)=9.832519e-7, exact DDE rel_err = 9.32e-62 (< 1e-40)
+  x= 9.8: psi(x)=2.509003e-12, exact DDE rel_err = 2.60e-66 (< 1e-40)
+  x=11.4: psi(x)=4.756770e-15, exact DDE rel_err = 1.44e-68 (< 1e-40)
+== Check 4: Structural sharpness & contraction barriers ==
+  G(12, 2) = 1.2632929985 < 19/15 = 1.2666666667 < 4/3 = 1.3333333333
+  s-way FFT blowup verified for s = 3, 4, 8, 16, 32 (min ratio = 1.4196 at s=3).
+  lam= 1000: best=1.3162 at (r_b,r_g,u)=(1, 2, 10) >= proved LB=1.2876
+  lam= 8000: best=0.9170 at (r_b,r_g,u)=(3, 6, 26) >= proved LB=0.9104
+  lam=64000: best=0.6449 at (r_b,r_g,u)=(5, 10, 128) >= proved LB=0.6438
+  kappa=1.00: log-log exponent = +0.166667
+  kappa=0.50: log-log exponent = +0.083333
+  kappa=0.25: log-log exponent = +0.000000
+  kappa=0.00: log-log exponent = -0.166667
+All finite and high-precision checks passed.

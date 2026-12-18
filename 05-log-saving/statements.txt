@@ -1,0 +1,35 @@
+PaleyZygmund.psi_certificate (C D Z Q : Int) (hC : 0 < C) (hD : 0 < D) (hZ : 0 ≤ Z) (hQ : 0 ≤ Q)
+  (hpsi : 0 < PaleyZygmund.psiNum C D Z Q) : D < 2 * Z ∧ Z < 4 * C * D ∧ 2 * Q < D
+PaleyZygmund.box_mean_lower (C D E1 E2 E3 : Int) (xs : List (Int × Int)) (hC : 0 < C) (hD : 0 < D)
+  (h1 : ↑xs.length * D - E1 ≤ (List.map Prod.fst xs).sum)
+  (h2 : (List.map (fun p => p.fst * p.fst) xs).sum ≤ C * ↑xs.length * D * D + E2)
+  (h3 : (List.map Prod.snd xs).sum ≤ E3) :
+  C * ↑xs.length * D * D - 4 * C * D * E1 - E2 - 8 * C * C * D * E3 ≤
+    (List.map (fun p => PaleyZygmund.psiNum C D p.fst p.snd) xs).sum
+PaleyZygmund.BTree.greedy_true_leaf_bound {k : Nat} (t a : PaleyZygmund.BTree k) (eps : Int) (h : t.Approx a eps) :
+  t.sum - 2 * 2 ^ k * eps ≤ 2 ^ k * t.evalPath a.greedyPath
+PaleyZygmund.BTree.greedy_certifies_positive {k : Nat} (t a : PaleyZygmund.BTree k) (eps : Int) (h : t.Approx a eps)
+  (hmargin : 2 * 2 ^ k * eps < t.sum) : 0 < t.evalPath a.greedyPath
+ErrorTransfer.row_mass_from_q (M mu y : Int) (hy : 0 < y) (hmu : 2 * mu ≤ 5 * y)
+  (hq : 8 * ((M - mu) * (M - mu)) < y * y) : M < 3 * y
+ErrorTransfer.cauchy_schwarz_list (ps : List (Int × Int)) :
+  ErrorTransfer.dot ps * ErrorTransfer.dot ps ≤ ErrorTransfer.sq1 ps * ErrorTransfer.sq2 ps
+ErrorTransfer.diag_l1_from_l2 (ps : List (Int × Int)) (M_tot E_diag : Int) (hM : ErrorTransfer.sq1 ps ≤ M_tot)
+  (hE : ErrorTransfer.sq2 ps ≤ E_diag) (hE_nn : 0 ≤ E_diag) :
+  ErrorTransfer.dot ps * ErrorTransfer.dot ps ≤ M_tot * E_diag
+SiegelPhase.sqrt_phase_bound (a : Nat) (ha : 4 ≤ a) : 4 * a ^ 6 < (a ^ 2 - 1) ^ 2 * (4 * a ^ 2 + 9)
+SiegelPhase.euler_product_lt_three (n : Nat) : SiegelPhase.eulerNum 5 n < 3 * SiegelPhase.eulerDen 5 n
+SiegelPhase.landau_page_sum_bound (xs : List Nat) (R E_star : Nat)
+  (h_one :
+    ∃ badIdx,
+      (∀ (i : Nat) (hi : i < xs.length), i ≠ badIdx → xs[i] ≤ R) ∧ ∀ (hb : badIdx < xs.length), xs[badIdx] ≤ E_star) :
+  xs.sum ≤ xs.length * R + E_star
+BarrierBounds.all_depth_series_lt_four_thirds (d : Nat) :
+  (BarrierBounds.chSeries d).lt { num := 4, den := 3, hden := ⋯ }
+BarrierBounds.s_way_fft_blowup (s : Nat) (hs : 3 ≤ s) : s ^ 4 < 2 ^ (s * s)
+BarrierBounds.BinTree.kraft_eq (t : BarrierBounds.BinTree) (D : Nat) (hD : t.height ≤ D) :
+  BarrierBounds.BinTree.kraftNum D t = 2 ^ D
+BarrierBounds.binary_tree_sharpness (D X Y rho r_b r_g u c lam : Int) (hX : 0 ≤ X) (hY : 0 ≤ Y) (hrho : 0 < rho)
+  (hu : 0 < u) (hc : 0 < c) (hlam : 0 < lam) (h1 : rho ≤ r_b) (h2 : 2 * rho ≤ r_g) (h3 : u * r_g ≤ c * lam)
+  (hX_rep : D * D ≤ X * X * rho) (hY_rep : D * D * (r_b * r_b) ≤ Y * Y * u * rho) :
+  729 * D ^ 6 ≤ 8 * c * lam * (X + Y) ^ 6

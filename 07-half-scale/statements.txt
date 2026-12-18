@@ -1,0 +1,26 @@
+FrobeniusBarrier.exception_constant_identity (A C T D : Int) (hT_pos : 0 < T) (ht : T * T + 2 * A * D * T = 4 * D * D)
+  (hc : C * T = 4 * D * D) : C * C = 2 * A * D * C + 4 * D * D ∧ 4 * D * D - T * T = 2 * A * D * T
+FrobeniusBarrier.frobenius_rigidity_bound (e D : Int) : 8 * e * D ≤ (2 * D + e) * (2 * D + e)
+FrobeniusBarrier.trace_threshold_bound (s a : Int) : 4 * a * (s - a) ≤ s * s
+FrobeniusBarrier.ap_height_optimal_bound (a b D : Int) :
+  8 * (a * D) * (b * b) ≤ (2 * (b * b) + a * D) * (2 * (b * b) + a * D)
+MixedCovariance.weighted_cauchy_schwarz (ts : List (Int × Int × Int)) (hw : MixedCovariance.AllNonneg ts) :
+  MixedCovariance.wDot ts * MixedCovariance.wDot ts ≤ MixedCovariance.wSq1 ts * MixedCovariance.wSq2 ts
+MixedCovariance.matrix_schur_bound (ts : List (Int × Int × Int)) (U V Z2 Y2 : Int) (hw : MixedCovariance.AllNonneg ts)
+  (hV_nn : 0 ≤ V) (hY2_nn : 0 ≤ Y2) (hrow : MixedCovariance.wSq1 ts ≤ U * Z2)
+  (hcol : MixedCovariance.wSq2 ts ≤ V * Y2) : MixedCovariance.wDot ts * MixedCovariance.wDot ts ≤ U * V * (Z2 * Y2)
+MixedCovariance.full_rank_from_covariance (r k c Q0 normSq : Int) (hne : r ≠ k) (hmean : r * c = k * c) (hker : Q0 = 0)
+  (hpos : normSq ≤ Q0) (hnn : 0 ≤ normSq) : c = 0 ∧ normSq = 0
+TraceDecomposition.trace4_decomp (I : List Nat) (M : Nat → Nat → Int) :
+  TraceDecomposition.trace4 I M =
+    TraceDecomposition.diag4 I M + TraceDecomposition.starR I M + TraceDecomposition.starS I M +
+      TraceDecomposition.cycle4 I M
+TraceDecomposition.trace4_nonneg (I : List Nat) (M : Nat → Nat → Int) : 0 ≤ TraceDecomposition.trace4 I M
+TraceDecomposition.cycle4_lower_bound (I : List Nat) (M : Nat → Nat → Int) :
+  -(TraceDecomposition.diag4 I M + TraceDecomposition.starR I M + TraceDecomposition.starS I M) ≤
+    TraceDecomposition.cycle4 I M
+HalfScaleSplit.two_adic_descent_splits (p q a E0 t : Nat) (hp : 1 < p) (hq : 1 < q)
+  (hx_pos : 1 ≤ a ^ (2 ^ t * E0) % (p * q)) (hp1 : a ^ (2 ^ t * E0) % p = 1) (hq1 : a ^ (2 ^ t * E0) % q ≠ 1) :
+  1 < (a ^ (2 ^ t * E0) % (p * q) - 1).gcd (p * q) ∧ (a ^ (2 ^ t * E0) % (p * q) - 1).gcd (p * q) < p * q
+HalfScaleSplit.cancel_unit_mod (N r D U U' : Nat) (hinv : U * U' % N = 1 % N) (hrel : r ^ D * U % N = U % N) :
+  r ^ D % N = 1 % N

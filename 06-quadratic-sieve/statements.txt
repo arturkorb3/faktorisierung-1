@@ -1,0 +1,70 @@
+RootKernel.root_kernel_equiv (isSplit : List Bool) (Et : List (List Bool)) (u y : List Bool)
+  (hrows : ∀ (r : List Bool), r ∈ Et → r.length = RootKernel.splitLen isSplit)
+  (hu_len : u.length = RootKernel.splitLen isSplit) (hu_sol : RootKernel.matVec2 Et u = y)
+  (hu_diff : RootKernel.branchDiff isSplit u = List.replicate (RootKernel.numSplit isSplit) true) :
+  (∃ s, s.length = isSplit.length ∧ RootKernel.matVec2 (List.map (RootKernel.collapseRow isSplit) Et) s = y) ↔
+    ∃ w,
+      w.length = RootKernel.splitLen isSplit ∧
+        RootKernel.matVec2 Et w = List.replicate Et.length false ∧
+          RootKernel.branchDiff isSplit w = List.replicate (RootKernel.numSplit isSplit) true
+RootKernel.zero_diff_kernel_forces_split (isSplit : List Bool) (Et : List (List Bool)) (u y : List Bool)
+  (hrows : ∀ (r : List Bool), r ∈ Et → r.length = RootKernel.splitLen isSplit)
+  (hu_len : u.length = RootKernel.splitLen isSplit) (hu_sol : RootKernel.matVec2 Et u = y)
+  (hu_diff : RootKernel.branchDiff isSplit u = List.replicate (RootKernel.numSplit isSplit) true)
+  (hpos : 0 < RootKernel.numSplit isSplit)
+  (hker_zero :
+    ∀ (w : List Bool),
+      w.length = RootKernel.splitLen isSplit →
+        RootKernel.matVec2 Et w = List.replicate Et.length false →
+          RootKernel.branchDiff isSplit w = List.replicate (RootKernel.numSplit isSplit) false) :
+  ¬∃ s, s.length = isSplit.length ∧ RootKernel.matVec2 (List.map (RootKernel.collapseRow isSplit) Et) s = y
+RootKernel.single_prime_witness_forces_split (isSplit : List Bool) (Et : List (List Bool)) (u y lam : List Bool)
+  (hrows : ∀ (r : List Bool), r ∈ Et → r.length = RootKernel.splitLen isSplit)
+  (hu_len : u.length = RootKernel.splitLen isSplit) (hu_sol : RootKernel.matVec2 Et u = y)
+  (hu_diff : RootKernel.branchDiff isSplit u = List.replicate (RootKernel.numSplit isSplit) true)
+  (hwitness :
+    ∀ (w : List Bool),
+      w.length = RootKernel.splitLen isSplit →
+        RootKernel.branchDiff isSplit w = List.replicate (RootKernel.numSplit isSplit) true →
+          RootKernel.dot2 (RootKernel.rowComb (RootKernel.splitLen isSplit) Et lam) w = true) :
+  ¬∃ s, s.length = isSplit.length ∧ RootKernel.matVec2 (List.map (RootKernel.collapseRow isSplit) Et) s = y
+ScholzBarrier.prime_barrier_pb2 (E : List (List Bool)) (sigmaP y : List Bool) (hlen : E.length = y.length)
+  (hmatch : ∀ (i : Nat) (h1 : i < E.length) (h2 : i < y.length), RootKernel.dot2 E[i] sigmaP = y[i]) :
+  RootKernel.matVec2 E sigmaP = y
+ScholzBarrier.one_one_product_is_real (a b : Nat) (hpar : a % 2 = b % 2) : (a + b) % 4 = 0 ∨ (a + b) % 4 = 2
+ScholzBarrier.redei_blum_obstruction (leg_pq leg_qp : Bool) (hrec : (leg_pq ^^ leg_qp) = true) :
+  have leg_negp_q := true ^^ leg_pq;
+  have leg_negq_p := true ^^ leg_qp;
+  (leg_negp_q ^^ leg_negq_p) = true ∧ ¬(leg_negp_q = false ∧ leg_negq_p = false)
+ScholzBarrier.symmetric_unique_solution (E_sym : List (List Bool)) (rhs c1 c2 : List Bool) (d : Nat)
+  (hc1 : c1.length = d) (hc2 : c2.length = d) (hs1 : RootKernel.matVec2 E_sym c1 = rhs)
+  (hs2 : RootKernel.matVec2 E_sym c2 = rhs)
+  (htriv :
+    ∀ (z : List Bool),
+      z.length = d → RootKernel.matVec2 E_sym z = List.replicate E_sym.length false → z = List.replicate d false) :
+  c1 = c2
+ScholzBarrier.symmetric_fredholm_unsolvable (E_sym : List (List Bool)) (rhs lam : List Bool) (d : Nat)
+  (hrows : ∀ (r : List Bool), r ∈ E_sym → r.length = d) (hlam_len : lam.length = E_sym.length)
+  (hker : RootKernel.rowComb d E_sym lam = List.replicate d false) (hodd : RootKernel.dot2 lam rhs = true) :
+  ¬∃ c, RootKernel.matVec2 E_sym c = rhs
+OneRowRepair.one_row_kills_coset (E : List (List Bool)) (y s cp v : List Bool) (b : Bool)
+  (hs_len : s.length = cp.length)
+  (hsat : ∀ (x : List Bool), RootKernel.matVec2 E x = y → x = s ∨ x = RootKernel.xorVec s cp)
+  (hcp : RootKernel.dot2 v cp = false) (hflip : RootKernel.dot2 v s ≠ b) : ¬∃ x, RootKernel.matVec2 (v :: E) x = b :: y
+OneRowRepair.one_word_row_splits (E : List (List Bool)) (y s cp v : List Bool) (target : Bool)
+  (hs_len : s.length = cp.length) (hv_len : v.length = s.length)
+  (hsat : ∀ (x : List Bool), RootKernel.matVec2 E x = y → x = s ∨ x = RootKernel.xorVec s cp)
+  (hsupp : OneRowRepair.supportedOnHalf target v s) (heven : OneRowRepair.weightParity v = false)
+  (hcp : RootKernel.dot2 v cp = false) : ¬∃ x, RootKernel.matVec2 (v :: E) x = true :: y
+OneRowRepair.prime_zero_repair_density (target : Bool) (v sigmaP : List Bool) (hlen : v.length = sigmaP.length)
+  (hsupp : OneRowRepair.supportedOnHalf target v sigmaP) (heven : OneRowRepair.weightParity v = false) :
+  RootKernel.dot2 v sigmaP ≠ true
+SieveThresholds.relation_excess_min_one (b D : Int) : 4 * (b * D) ≤ 4 * (b * b) + D * D
+SieveThresholds.lambda_star_exact_meeting (b L D : Int) (hb : 8 * (b * b) = 3 * (D * D))
+  (hL : 8 * (b * L) = 5 * (D * D)) :
+  24 * (L * L) * (b * b) = 25 * (D * D) * (b * b) ∧ 4 * b * (3 * L - 2 * b) - 3 * (D * D) = 4 * (b * b)
+SieveThresholds.algorithm_constant_w1 (b D : Int) (hb : 8 * (b * b) = D * D) :
+  have L := 3 * b;
+  8 * (L * L) = 9 * (D * D) ∧ 4 * b * (L - b) = D * D
+SieveThresholds.proper_divisor_from_split (p q d : Nat) (hp : 1 < p) (hq : 1 < q) (hdvd_p : p ∣ d) (hndvd_q : ¬q ∣ d) :
+  1 < d.gcd (p * q) ∧ d.gcd (p * q) < p * q

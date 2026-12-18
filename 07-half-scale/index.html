@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deterministic half-scale integer factorization for almost all composites: the L[1/2, 2] bound, Frobenius rigidity, and the l-th trace threshold</title>
+<meta name="description" content="Deterministic L_N[1/2, 2] proper-divisor factorization for almost all composites under Dirichlet GRH, Frobenius rigidity, the l-th trace threshold toward sqrt(3) and sqrt(2), and 21 Lean 4.37.0 checks.">
+<link rel="canonical" href="https://arturkorb3.github.io/faktorisierung-1/07-half-scale/">
+<link rel="sitemap" type="application/xml" href="https://arturkorb3.github.io/faktorisierung-1/sitemap.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Faktorisierung 1">
+<meta property="og:title" content="Deterministic half-scale integer factorization for almost all composites: the L[1/2, 2] bound, Frobenius rigidity, and the l-th trace threshold">
+<meta property="og:url" content="https://arturkorb3.github.io/faktorisierung-1/07-half-scale/">
+<meta name="twitter:card" content="summary">
+<link rel="alternate" type="application/pdf" title="Preprint VII · PDF" href="https://arturkorb3.github.io/faktorisierung-1/07-half-scale/half-scale.pdf">
+<meta name="citation_title" content="Deterministic half-scale integer factorization for almost all composites: the L[1/2, 2] bound, Frobenius rigidity, and the l-th trace threshold">
+<meta name="citation_publication_date" content="2026/12/18">
+<meta name="citation_language" content="en">
+<meta name="citation_abstract_html_url" content="https://arturkorb3.github.io/faktorisierung-1/07-half-scale/">
+<meta name="citation_pdf_url" content="https://arturkorb3.github.io/faktorisierung-1/07-half-scale/half-scale.pdf">
+<meta name="DC.contributor" content="Korb, Artur">
+<meta name="DC.date" content="2026-12-18">
+<meta name="DC.language" content="en">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "@id": "https://arturkorb3.github.io/faktorisierung-1/07-half-scale/#preprint",
+  "url": "https://arturkorb3.github.io/faktorisierung-1/07-half-scale/",
+  "headline": "Deterministic half-scale integer factorization for almost all composites: the L[1/2, 2] bound, Frobenius rigidity, and the l-th trace threshold",
+  "contributor": {
+    "@type": "Person",
+    "name": "Artur Korb",
+    "alternateName": "arturkorb3",
+    "url": "https://github.com/arturkorb3"
+  },
+  "version": "1.0",
+  "inLanguage": "en",
+  "datePublished": "2026-12-18",
+  "numberOfPages": 8,
+  "encodingFormat": "application/pdf",
+  "associatedMedia": {
+    "@type": "MediaObject",
+    "contentUrl": "https://arturkorb3.github.io/faktorisierung-1/07-half-scale/half-scale.pdf",
+    "encodingFormat": "application/pdf"
+  }
+}
+</script>
+<link rel="stylesheet" href="../site.css">
+</head>
+<body class="paper">
+<header>
+<div><a href="../">← All preprints</a><span>Preprint VII · v1.0 · 8 pages</span></div>
+<h1>Deterministic half-scale integer factorization for almost all composites: the L<sub>N</sub>[1/2, 2] bound, Frobenius rigidity, and the ℓ-th trace threshold</h1>
+<p class="byline">Project curator · <a href="https://github.com/arturkorb3">arturkorb3 (Artur Korb)</a></p>
+<time datetime="2026-12-18">18 December 2026</time>
+<nav aria-label="Read and download">
+<a class="pdf" href="half-scale.pdf">Read PDF</a>
+<a href="../packages/Preprint-VII.zip" download>Full package ↓</a>
+<a href="paper.typ" download>Typst source</a>
+<a href="#checks">Lean 1.0</a>
+</nav>
+</header>
+<main>
+<section>
+<h2>Abstract</h2>
+<p class="abstract">We establish a deterministic half-scale proper-divisor framework for almost all composite integers using shifted prime-band relations x − y = 2N (y = q<sub>1</sub>q<sub>2</sub>q<sub>3</sub>q<sub>4</sub>, x = p<sub>1</sub>⋯p<sub>k</sub>), achieving L<sub>N</sub>[1/2, A + √(A<sup>2</sup> + 4)] bit time (L<sub>N</sub>[1/2, 2] at A = 0) under the Dirichlet critical-line theorem. We prove Frobenius rigidity C(η) = (2 + η)/√(2η) ≥ 2 under continuous smooth free factors, derive the ℓ-th trace threshold C<sub>ℓ</sub> = √(2(1 + 1/ℓ)) → √2 (reaching √3 at ℓ = 2, r = 3) together with an exact 4-cycle decomposition, and delimit the GRH-free smooth-AP level z<sup>5/8 − ε</sup> (constant 4/√5 vs. polylogarithmic union-bound obstruction).</p>
+<p class="terms">Integer factorization · Deterministic half-scale · Dirichlet GRH · Frobenius rigidity · Trace method · Smooth numbers in APs</p>
+</section>
+<section id="checks">
+<p class="label">Lean supplement 1.0 · 4 modules · 21 axiom checks</p>
+<h2>Frobenius rigidity, weighted Cauchy–Schwarz, 4-cycle trace and 2-primary descent</h2>
+<p>Four standalone Lean 4.37.0 (<code>Std</code>-only) modules certify 21 declarations replayed by <code>leanchecker</code>, <code>leanchecker-paranoid</code>, <code>con-ron</code>, <code>con-leche</code>, and <code>nanoda_bin</code>, complemented by <code>halfscale_check.py</code>.</p>
+<nav aria-label="Verification files"><a class="pdf" href="../packages/Preprint-VII-Lean-1.0.zip" download>Lean proofs ↓</a>
+<a href="statements.txt">Exact statements</a><a href="lean-report.txt">Audit log</a>
+<a href="proof.ndjson.gz" download>Proof export</a></nav>
+<details><summary>Lean sources and reproduction</summary>
+<p>With Lean 4.37.0 and Python 3.10+, run <code>python verify.py --full</code> in the unzipped package.</p>
+<nav aria-label="Lean sources"><a href="FrobeniusBarrier.lean" download>FrobeniusBarrier.lean</a>
+<a href="MixedCovariance.lean" download>MixedCovariance.lean</a>
+<a href="TraceDecomposition.lean" download>TraceDecomposition.lean</a>
+<a href="HalfScaleSplit.lean" download>HalfScaleSplit.lean</a></nav>
+<nav aria-label="Verification instructions"><a href="verify.py" download>Verification script</a>
+<a href="halfscale_check.py" download>Spectral &amp; finite checks</a>
+<a href="proofs.json">Manifest</a></nav>
+</details>
+</section>
+<section>
+<h2>Reference</h2>
+<p class="citation"><cite>Deterministic half-scale integer factorization for almost all composites: the L[1/2, 2] bound, Frobenius rigidity, and the l-th trace threshold</cite>. Faktorisierung 1, preprint VII, version 1.0, 18 December 2026. Project curator · Artur Korb. <a href="https://arturkorb3.github.io/faktorisierung-1/07-half-scale/">https://arturkorb3.github.io/faktorisierung-1/07-half-scale/</a></p>
+</section>
+</main>
+<footer><div><p>Manuscript · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+<nav aria-label="Research resources"><a href="../">All preprints</a><a href="https://github.com/arturkorb3/faktorisierung-1">GitHub repository</a>
+<a href="https://github.com/arturkorb3/faktorisierung-1/issues">Corrections</a><a href="SHA256SUMS">Checksums for the package</a></nav></div></footer>
+</body></html>

@@ -1,0 +1,45 @@
+Effective unconditional deterministic integer factorization in exp(O((log N)^(2/3)(log log N)^(1/6))) time and L[1/3] space
+Lean (version 4.37.0, x86_64-w64-windows-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+PASS PaleyZygmund.lean
+PASS ErrorTransfer.lean
+PASS SiegelPhase.lean
+PASS BarrierBounds.lean
+'PaleyZygmund.psi_pos_implies_z_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaleyZygmund.psi_pos_implies_z_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaleyZygmund.psi_pos_implies_q_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaleyZygmund.psi_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaleyZygmund.sum_psiNum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaleyZygmund.box_mean_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaleyZygmund.maskBox_pos_iff' depends on axioms: [propext]
+'PaleyZygmund.BTree.greedy_ge_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaleyZygmund.BTree.approx_sum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaleyZygmund.BTree.greedy_true_leaf_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaleyZygmund.BTree.greedy_certifies_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErrorTransfer.sq_sub_le_two_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErrorTransfer.row_mass_from_q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErrorTransfer.cauchy_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErrorTransfer.cauchy_schwarz_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErrorTransfer.diag_l1_from_l2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErrorTransfer.post_deletion_gram_scaled' depends on axioms: [propext, Classical.choice]
+'SiegelPhase.sqrt_phase_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SiegelPhase.band_gap_algebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SiegelPhase.fac_ge_sub_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SiegelPhase.euler_tail_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SiegelPhase.euler_product_lt_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SiegelPhase.landau_page_sum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BarrierBounds.chSeries_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BarrierBounds.all_depth_series_lt_four_thirds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BarrierBounds.s_way_fft_blowup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BarrierBounds.BinTree.kraft_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BarrierBounds.cubic_amgm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BarrierBounds.binary_tree_sharpness' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS axiom checks for 29 declarations
+Lean export: 10033497 bytes, SHA-256 8adde19445078b065dfc7b5d112ed3063d29680680585d751d24003e17acc2b2
+PASS leanchecker (proof.ndjson) | Lean default kernel accepts the solution
+PASS leanchecker-paranoid (proof.ndjson) | Lean default kernel accepts the solution
+PASS con-ron (proof.ndjson) | con-ron: accepted 2173 declarations (--verified)
+PASS con-leche (proof.ndjson) | con-leche: accepted 2173 declarations (--verified)
+PASS nanoda_bin (proof.ndjson) | exit 0
+PASS numeric_check.py (reproducible finite & 80-digit checks)
+PASS isolated manuscript build with typst 0.15.1 (9dfd3a08)
+All requested checks passed.

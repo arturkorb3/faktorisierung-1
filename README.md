@@ -1,12 +1,12 @@
 # Deterministic integer factorization
 
-Four independent preprints · Working drafts v1.0 · 16 December 2026
+Seven independent preprints · Working drafts v1.0 · 18 December 2026
 
-Project curator · [arturkorb3 (Artur Korb)](https://github.com/arturkorb3) · AI-assisted mathematics. These drafts have not undergone peer review. No priority claim is made. Each paper contains its own definitions, arguments, qualifications and bibliography. The Lean supplement proves Theorem 1 of Paper III and selected results from all four papers. It does not certify every claim in these manuscripts.
+Project curator · [arturkorb3 (Artur Korb)](https://github.com/arturkorb3) · AI-assisted mathematics. These drafts have not undergone peer review. No priority claim is made. Each paper contains its own definitions, arguments, qualifications and bibliography. The Lean supplement proves Theorem 1 of Paper III and selected finite algebraic, combinatorial and threshold results across all seven papers. It does not certify every claim in these manuscripts.
 
-[Read on GitHub Pages](https://arturkorb3.github.io/faktorisierung-1/) · [Download all four preprints](https://arturkorb3.github.io/faktorisierung-1/packages/Semiprimen-Preprints.zip) · [Lean supplement 1.2](https://arturkorb3.github.io/faktorisierung-1/packages/Lean-Preprints-1.2.zip) · [SHA-256 checksums](SHA256SUMS)
+[Read on GitHub Pages](https://arturkorb3.github.io/faktorisierung-1/) · [Download all seven preprints](https://arturkorb3.github.io/faktorisierung-1/packages/Semiprimen-Preprints.zip) · [Lean supplement 1.3](https://arturkorb3.github.io/faktorisierung-1/packages/Lean-Preprints-1.3.zip) · [SHA-256 checksums](SHA256SUMS)
 
-Each package can be extracted and used by itself. The four manuscripts cover 58 pages. The 26 Lean modules use the standard library. The 105 axiom checks include supporting lemmas.
+Each package can be extracted and used by itself. The seven manuscripts cover 90 pages. The 38 Lean modules use only the standard library (`Std`). The 181 axiom checks include supporting lemmas.
 
 ## I · [Deterministic integer factorization in two-thirds time and one-third space](https://arturkorb3.github.io/faktorisierung-1/01-time-space/)
 
@@ -56,11 +56,47 @@ The curve bound of Theorem 1 uses the Chebotarev hypothesis C. The cyclic cases 
 
 **Still open in Lean.** The arithmetic and geometry that supply the traces and witnesses, the prime estimates and the full cost theorems remain outside the checked proof.
 
+## V · [Effective unconditional deterministic integer factorization in exp(O((log N)^(2/3)(log log N)^(1/6))) time and L[1/3] space](https://arturkorb3.github.io/faktorisierung-1/05-log-saving/)
+
+Combines the unconditional two-field time–space architecture of Paper I with Shunia's exact counting-network contraction (`2612.03218v1`) to achieve simultaneous worst-case bounds T(N) ≤ exp(O((ln N)^(2/3)(ln ln N)^(1/6))) and S(N) ≤ L[1/3, O(1)] with no GRH and no Siegel ineffectiveness, and establishes structural sharpness bounds for binary-tree and Cauchy–Hermite contractions.
+
+Theorem 1 assumes Shunia's exact counting theorem together with the classical effective inputs of Paper I. Corollary 1.2 removes Siegel ineffectiveness from Paper I via uniform Siegel-zero band-phase suppression with no external counting-network input.
+
+[PDF](https://arturkorb3.github.io/faktorisierung-1/05-log-saving/log-saving.pdf) · [Package](https://arturkorb3.github.io/faktorisierung-1/packages/Preprint-V.zip) · [Guide and reproduction](05-log-saving/README.md) · [Typst](05-log-saving/paper.typ) · [Lean 1.0](https://arturkorb3.github.io/faktorisierung-1/packages/Preprint-V-Lean-1.0.zip) · [Statements](05-log-saving/statements.txt) · [Audit](05-log-saving/lean-report.txt)
+
+**Checked in Lean.** Four modules (29 axiom checks) certify the pointwise Paley–Zygmund double implication, box-masked greedy bit-fixing induction, finite Gram error transfer and discrete Cauchy–Schwarz, the Siegel band-phase polynomial and universal Euler product C'₀ = 4, and the all-depth Cauchy–Hermite, Kraft, s²-FFT, and binary-tree sharpness bounds.
+
+**Still open in Lean.** Perron contour integration, Khale, Page, the large sieve, Paper I's analytic lemmas, Shunia's Theorem 2.1, and Turing-machine bit-cost accounting remain outside the checked proof.
+
+## VI · [Unconditional smooth relation counts, exact kernel dimension, and the three-class splitting obstruction for the deterministic quadratic sieve](https://arturkorb3.github.io/faktorisierung-1/06-quadratic-sieve/)
+
+Proves unconditional (GRH-free) circle-method smooth relation counts, the exact asymptotic F₂-kernel dimension above λ_* = 5/(2√6), deterministic relation generation at 3/(2√2) ≈ 1.061, and the root-branch right-kernel three-class signature separating primes P ≡ 1 mod 4 (Scholz reciprocity), (1,1)-semiprimes, and Blum semiprimes (Gauss–Rédei odd class number), along with a symmetric public pseudo-square decoder and two one-row splitting repairs.
+
+Theorems 1, 2, 3, 4(2) and 5 require no GRH; only the density estimate for word hits in Theorem 4(1) uses Dirichlet-GRH. Theorem 1(3) produces certified square congruences rather than guaranteed proper factors.
+
+[PDF](https://arturkorb3.github.io/faktorisierung-1/06-quadratic-sieve/quadratic-sieve.pdf) · [Package](https://arturkorb3.github.io/faktorisierung-1/packages/Preprint-VI.zip) · [Guide and reproduction](06-quadratic-sieve/README.md) · [Typst](06-quadratic-sieve/paper.typ) · [Lean 1.0](https://arturkorb3.github.io/faktorisierung-1/packages/Preprint-VI-Lean-1.0.zip) · [Statements](06-quadratic-sieve/statements.txt) · [Audit](06-quadratic-sieve/lean-report.txt)
+
+**Checked in Lean.** Four modules (26 axiom checks) certify root-kernel equivalence and the single-prime witness criterion, the extended multi-multiplier Prime Barrier PB-2, real-valuedness of Ψ = ψ_{p₁}ψ_{p₂}, Rédei parity, symmetric uniqueness and Fredholm alternative, one-row coset annihilation and prime zero-density impossibility, and all threshold identities of Theorem 1.
+
+**Still open in Lean.** The circle-method and large-sieve estimates of Theorems 1 and 5, quadratic reciprocity and genus theory over ℚ(√N), and the GRH word-density bound remain outside the checked proof.
+
+## VII · [Deterministic half-scale integer factorization for almost all composites: the L[1/2, 2] bound, Frobenius rigidity, and the l-th trace threshold](https://arturkorb3.github.io/faktorisierung-1/07-half-scale/)
+
+Deterministic half-scale proper-divisor factorization for almost all composites in L[1/2, A + √(A² + 4)] bit time (L[1/2, 2] at A = 0) under Dirichlet-GRH via shifted prime-band relations x − y = 2N, together with Frobenius rigidity C(η) ≥ 2, the ℓ-th trace threshold C_ℓ = √(2(1 + 1/ℓ)) → √2 (reaching √3 at ℓ = 2, r = 3) with exact 4-cycle decomposition, and the scope of GRH-free smooth-AP level z^(5/8 − ε).
+
+Theorem 1 assumes the Dirichlet critical-line theorem (externally Lean-verified in November 2026); Remark 1.2 notes an unconditional final split via Paper I. Theorems 2–4 analyze the exact barriers below constant 2 and for GRH-free smooth APs.
+
+[PDF](https://arturkorb3.github.io/faktorisierung-1/07-half-scale/half-scale.pdf) · [Package](https://arturkorb3.github.io/faktorisierung-1/packages/Preprint-VII.zip) · [Guide and reproduction](07-half-scale/README.md) · [Typst](07-half-scale/paper.typ) · [Lean 1.0](https://arturkorb3.github.io/faktorisierung-1/packages/Preprint-VII-Lean-1.0.zip) · [Statements](07-half-scale/statements.txt) · [Audit](07-half-scale/lean-report.txt)
+
+**Checked in Lean.** Four modules (21 axiom checks) certify the exception-time curve c(A) = A + √(A² + 4), Frobenius rigidity C(η) ≥ 2, ℓ-th trace and AP-height AM–GM thresholds, weighted Cauchy–Schwarz and full rational rank deduction from mixed covariance, the exact 4-class decomposition of Tr((MᵀM)²), and 2-primary order-descent splitting.
+
+**Still open in Lean.** The circle-method and Mellin–Plancherel estimates, the invocation of Dirichlet-GRH, the external smooth-AP theorem, and bit-cost accounting remain outside the checked proof.
+
 ## Verification
 
 [Coverage by theorem](LEAN.md) · [Analytic inputs and GRH (German)](GRH.md)
 
-The PDFs and single-file Typst sources remain version 1.0. The Lean 1.2 supplement extends the scope described in those documents. Each package includes the statements and their assumptions, source, proof export, a check report and a hash list.
+The PDFs and single-file Typst sources are version 1.0. The Lean 1.3 supplement covers all seven preprints (I–IV retain Lean 1.2 byte-for-byte; V–VII add 12 standalone Lean 1.0 modules). Each package includes the statements and their assumptions, source, proof export, a check report and a hash list.
 
 With Python 3.10+ and the full Lean 4.37.0 toolchain installed, run the following in a paper folder.
 
@@ -68,7 +104,7 @@ With Python 3.10+ and the full Lean 4.37.0 toolchain installed, run the followin
 python verify.py --full
 ```
 
-Add `--typst typst` with Typst 0.15.1 to check that the paper compiles as well. The full verification replays proof terms with leanchecker, leanchecker-paranoid, con-ron, con-leche and nanoda. The optional experiments in Paper III are numerical checks. The analytic input conditions and the extent of the verified computations are documented individually.
+Add `--typst typst` with Typst 0.15.1 to check that the paper compiles as well. The full verification replays proof terms with leanchecker, leanchecker-paranoid, con-ron, con-leche and nanoda. The optional Python scripts in Papers III, V, VI and VII provide independent numerical sanity checks. The analytic input conditions and the extent of the verified computations are documented individually.
 
 ## About this collection
 

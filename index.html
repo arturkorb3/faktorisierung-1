@@ -1,36 +1,36 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Deterministic integer factorization · Four research preprints</title>
-<meta name="description" content="Four preprints curated by Artur Korb on deterministic integer factorization, smooth relation lattices, rank certificates and radical covers, with selected Lean proofs.">
+<title>Deterministic integer factorization · Seven research preprints</title>
+<meta name="description" content="Seven preprints curated by Artur Korb on deterministic integer factorization, effective logarithmic saving, the quadratic sieve, half-scale bounds, smooth relation lattices, rank certificates and radical covers, with Lean 4 proofs.">
 <link rel="canonical" href="https://arturkorb3.github.io/faktorisierung-1/">
 <link rel="sitemap" type="application/xml" href="https://arturkorb3.github.io/faktorisierung-1/sitemap.xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Faktorisierung 1">
-<meta property="og:title" content="Deterministic integer factorization · Four research preprints">
-<meta property="og:description" content="Four preprints curated by Artur Korb on deterministic integer factorization, smooth relation lattices, rank certificates and radical covers, with selected Lean proofs.">
+<meta property="og:title" content="Deterministic integer factorization · Seven research preprints">
+<meta property="og:description" content="Seven preprints curated by Artur Korb on deterministic integer factorization, effective logarithmic saving, the quadratic sieve, half-scale bounds, smooth relation lattices, rank certificates and radical covers, with Lean 4 proofs.">
 <meta property="og:url" content="https://arturkorb3.github.io/faktorisierung-1/">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Deterministic integer factorization · Four research preprints">
-<meta name="twitter:description" content="Four preprints curated by Artur Korb on deterministic integer factorization, smooth relation lattices, rank certificates and radical covers, with selected Lean proofs.">
+<meta name="twitter:title" content="Deterministic integer factorization · Seven research preprints">
+<meta name="twitter:description" content="Seven preprints curated by Artur Korb on deterministic integer factorization, effective logarithmic saving, the quadratic sieve, half-scale bounds, smooth relation lattices, rank certificates and radical covers, with Lean 4 proofs.">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
-  "name": "Deterministic integer factorization · Four research preprints",
+  "name": "Deterministic integer factorization · Seven research preprints",
   "url": "https://arturkorb3.github.io/faktorisierung-1/",
   "inLanguage": "en",
-  "description": "Four preprints curated by Artur Korb on deterministic integer factorization, smooth relation lattices, rank certificates and radical covers, with selected Lean proofs.",
+  "description": "Seven preprints curated by Artur Korb on deterministic integer factorization, effective logarithmic saving, the quadratic sieve, half-scale bounds, smooth relation lattices, rank certificates and radical covers, with Lean 4 proofs.",
   "contributor": {
     "@type": "Person",
     "name": "Artur Korb",
     "alternateName": "arturkorb3",
     "url": "https://github.com/arturkorb3"
   },
-  "datePublished": "2026-12-16",
+  "datePublished": "2026-12-18",
   "mainEntity": {
     "@type": "ItemList",
-    "numberOfItems": 4,
+    "numberOfItems": 7,
     "itemListElement": [
       {
         "@type": "ListItem",
@@ -55,6 +55,24 @@
         "position": 4,
         "name": "One-sided radical covers for deterministic factor extraction",
         "url": "https://arturkorb3.github.io/faktorisierung-1/04-radical/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 5,
+        "name": "Effective unconditional deterministic integer factorization in exp(O((log N)^(2/3)(log log N)^(1/6))) time and L[1/3] space",
+        "url": "https://arturkorb3.github.io/faktorisierung-1/05-log-saving/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 6,
+        "name": "Unconditional smooth relation counts, exact kernel dimension, and the three-class splitting obstruction for the deterministic quadratic sieve",
+        "url": "https://arturkorb3.github.io/faktorisierung-1/06-quadratic-sieve/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 7,
+        "name": "Deterministic half-scale integer factorization for almost all composites: the L[1/2, 2] bound, Frobenius rigidity, and the l-th trace threshold",
+        "url": "https://arturkorb3.github.io/faktorisierung-1/07-half-scale/"
       }
     ]
   }
@@ -62,13 +80,13 @@
 </script>
 <link rel="stylesheet" href="site.css">
 </head>
-<body><header><div><span>Faktorisierung 1 &nbsp; / &nbsp; Preprints</span><span>16 December 2026 &nbsp; · &nbsp; Papers 1.0 · Lean 1.2</span></div>
+<body><header><div><span>Faktorisierung 1 &nbsp; / &nbsp; Preprints</span><span>18 December 2026 &nbsp; · &nbsp; Papers 1.0 · Lean 1.3</span></div>
 <h1>Deterministic integer factorization</h1>
-<p>Four independent working papers curated by Artur Korb. Each includes its hypotheses, mathematical arguments and references. The Lean supplement proves Theorem 1 of Paper III and selected results in all four papers. All four drafts await independent review.</p>
+<p>Seven independent working papers curated by Artur Korb (90 pages, 38 Std-only Lean 4.37.0 modules, 181 axiom checks). Each includes its hypotheses, mathematical arguments and references. All drafts await independent peer review.</p>
 <nav class="collection-nav" aria-label="Collection">
-<a class="pdf" href="packages/Semiprimen-Preprints.zip" download>Download all four · ZIP</a>
+<a class="pdf" href="packages/Semiprimen-Preprints.zip" download>Download all seven · ZIP</a>
 <a href="https://github.com/arturkorb3/faktorisierung-1">GitHub repository</a>
-<a href="packages/Lean-Preprints-1.2.zip" download>Lean proofs · ZIP</a>
+<a href="packages/Lean-Preprints-1.3.zip" download>Lean proofs (1.3) · ZIP</a>
 <a href="#verification">How to verify</a>
 </nav></header>
 <main><article id="paper-I" aria-labelledby="paper-title-I">
@@ -134,9 +152,57 @@
    <nav aria-label="Proofs for preprint IV"><a href="04-radical/#checks">Proofs and scope</a><a href="04-radical/statements.txt">Exact statements</a>
    <a href="04-radical/lean-report.txt">Audit log</a><a href="packages/Preprint-IV-Lean-1.2.zip" download>Lean package ↓</a></nav></details>
    </div>
+   </article>
+<article id="paper-V" aria-labelledby="paper-title-V">
+   <div aria-hidden="true" class="num">V</div>
+   <div>
+   <p class="label">Effective time–space saving <span> / </span> 14 pages</p>
+   <h2 id="paper-title-V"><a href="05-log-saving/">Effective unconditional deterministic integer factorization in exp(O((log N)<sup>2/3</sup>(log log N)<sup>1/6</sup>)) time and L[1/3] space</a></h2>
+   <p>Combines Paper I with Shunia's exact counting-network contraction using effective Siegel-zero band-phase suppression and a box-masked quadratic Paley–Zygmund potential, removing both GRH and Siegel ineffectiveness while establishing contraction sharpness barriers.</p>
+   <p class="scope">Theorem 1 assumes Shunia's Theorem 2.1 together with the classical effective inputs of Paper I. Corollary 1.2 makes Paper I itself completely effective with no external counting-network input.</p>
+   <nav aria-label="Files for preprint V"><a class="pdf" href="05-log-saving/log-saving.pdf">Read PDF</a>
+   <a href="05-log-saving/">Abstract &amp; reference</a>
+   <a href="packages/Preprint-V.zip" download>Full package ↓</a><a href="05-log-saving/paper.typ" download>Typst source</a><a href="05-log-saving/#checks">Lean proofs</a></nav>
+   <details><summary>Lean 1.0 · 29 axiom checks</summary>
+   <p><strong>Paley–Zygmund, error transfer, Siegel band-phase algebra &amp; barriers</strong></p><p>Four Std-only modules certify the pointwise Paley–Zygmund double implication, dyadic greedy bit-fixing, finite Gram error transfer and discrete Cauchy–Schwarz, the Siegel band-phase polynomial and universal Euler bound C'₀ = 4, and the all-depth Cauchy–Hermite, Kraft, s²-FFT and binary-tree sharpness bounds.</p><p>Perron contour integration, Khale, Page, the large sieve, Paper I's analytic lemmas, Shunia's Theorem 2.1 and bit-cost accounting remain outside Lean.</p>
+   <nav aria-label="Proofs for preprint V"><a href="05-log-saving/#checks">Proofs and scope</a><a href="05-log-saving/statements.txt">Exact statements</a>
+   <a href="05-log-saving/lean-report.txt">Audit log</a><a href="packages/Preprint-V-Lean-1.0.zip" download>Lean package ↓</a></nav></details>
+   </div>
+   </article>
+<article id="paper-VI" aria-labelledby="paper-title-VI">
+   <div aria-hidden="true" class="num">VI</div>
+   <div>
+   <p class="label">Quadratic sieve theory <span> / </span> 10 pages</p>
+   <h2 id="paper-title-VI"><a href="06-quadratic-sieve/">Unconditional smooth relation counts, exact kernel dimension, and the three-class splitting obstruction for the deterministic quadratic sieve</a></h2>
+   <p>Proves unconditional (GRH-free) smooth relation counts, exact asymptotic F<sub>2</sub>-kernel dimension above λ<sub>*</sub> = 5/(2√6), deterministic relation generation at 3/(2√2) ≈ 1.061, and the root-branch right-kernel three-class signature with public pseudo-square decoding and one-row repairs.</p>
+   <p class="scope">Theorems 1, 2, 3, 4(2) and 5 require no GRH; only the word-hit density in Theorem 4(1) uses Dirichlet-GRH. Theorem 1(3) certifies nonempty square congruences rather than guaranteed proper factors.</p>
+   <nav aria-label="Files for preprint VI"><a class="pdf" href="06-quadratic-sieve/quadratic-sieve.pdf">Read PDF</a>
+   <a href="06-quadratic-sieve/">Abstract &amp; reference</a>
+   <a href="packages/Preprint-VI.zip" download>Full package ↓</a><a href="06-quadratic-sieve/paper.typ" download>Typst source</a><a href="06-quadratic-sieve/#checks">Lean proofs</a></nav>
+   <details><summary>Lean 1.0 · 26 axiom checks</summary>
+   <p><strong>Root-kernel equivalence, Scholz barrier, one-row repair &amp; thresholds</strong></p><p>Four Std-only modules certify root-kernel equivalence and the single-prime witness criterion, the extended multi-multiplier Prime Barrier PB-2, real-valuedness of Ψ = ψ<sub>p₁</sub>ψ<sub>p₂</sub>, Rédei parity, symmetric uniqueness/Fredholm, one-row coset annihilation and all threshold identities of Theorem 1.</p><p>The circle-method and large-sieve estimates, quadratic reciprocity and genus theory over ℚ(√N), and the GRH word-density bound remain outside Lean.</p>
+   <nav aria-label="Proofs for preprint VI"><a href="06-quadratic-sieve/#checks">Proofs and scope</a><a href="06-quadratic-sieve/statements.txt">Exact statements</a>
+   <a href="06-quadratic-sieve/lean-report.txt">Audit log</a><a href="packages/Preprint-VI-Lean-1.0.zip" download>Lean package ↓</a></nav></details>
+   </div>
+   </article>
+<article id="paper-VII" aria-labelledby="paper-title-VII">
+   <div aria-hidden="true" class="num">VII</div>
+   <div>
+   <p class="label">Half-scale proper divisors <span> / </span> 8 pages</p>
+   <h2 id="paper-title-VII"><a href="07-half-scale/">Deterministic half-scale integer factorization for almost all composites: the L[1/2, 2] bound, Frobenius rigidity, and the ℓ-th trace threshold</a></h2>
+   <p>Establishes deterministic proper-divisor factorization for almost all composites in L<sub>N</sub>[1/2, A + √(A<sup>2</sup> + 4)] bit time (L<sub>N</sub>[1/2, 2] at A = 0) via x − y = 2N under Dirichlet-GRH, proves Frobenius rigidity C(η) ≥ 2, derives the ℓ-th trace threshold toward √3 and √2 with exact 4-cycle decomposition, and delimits GRH-free smooth APs at level z<sup>5/8 − ε</sup>.</p>
+   <p class="scope">Theorem 1 assumes the externally Lean-verified Dirichlet critical-line theorem; Remark 1.2 gives an unconditional final split via Paper I. Theorems 2–4 characterize the exact barriers below constant 2.</p>
+   <nav aria-label="Files for preprint VII"><a class="pdf" href="07-half-scale/half-scale.pdf">Read PDF</a>
+   <a href="07-half-scale/">Abstract &amp; reference</a>
+   <a href="packages/Preprint-VII.zip" download>Full package ↓</a><a href="07-half-scale/paper.typ" download>Typst source</a><a href="07-half-scale/#checks">Lean proofs</a></nav>
+   <details><summary>Lean 1.0 · 21 axiom checks</summary>
+   <p><strong>Frobenius rigidity, weighted Cauchy–Schwarz, 4-cycle trace &amp; 2-primary descent</strong></p><p>Four Std-only modules certify the exception-time curve c(A), Frobenius rigidity C(η) ≥ 2, ℓ-th trace and AP-height AM–GM thresholds, weighted Cauchy–Schwarz and covariance full-rank deduction, the exact 4-class decomposition of Tr((M<sup>T</sup>M)<sup>2</sup>), and 2-primary order-descent splitting.</p><p>The circle-method and Mellin–Plancherel estimates, Dirichlet-GRH invocation, external smooth-AP theorem and bit-cost accounting remain outside Lean.</p>
+   <nav aria-label="Proofs for preprint VII"><a href="07-half-scale/#checks">Proofs and scope</a><a href="07-half-scale/statements.txt">Exact statements</a>
+   <a href="07-half-scale/lean-report.txt">Audit log</a><a href="packages/Preprint-VII-Lean-1.0.zip" download>Lean package ↓</a></nav></details>
+   </div>
    </article></main>
 <footer id="verification"><div>Project curator · <a href="https://github.com/arturkorb3">arturkorb3 (Artur Korb)</a> · AI-assisted mathematics · Not peer reviewed
-<p>Lean 1.2 is a supplement to the original PDFs. The scope notes below each paper supersede the verification descriptions in the PDFs. The formal proofs do not cover every claim in the manuscripts.</p>
+<p>Lean supplement 1.3 covers all seven preprints (38 Std-only Lean 4.37.0 modules, 181 axiom checks). The formal proofs do not cover every claim in the manuscripts.</p>
 <p>Run <code>python verify.py --full</code> in a downloaded paper folder with Python 3.10+ and the full Lean 4.37.0 toolchain. Each package includes a reading guide, the Lean sources, theorem statements, proof export and audit log.</p>
 <p><a href="https://github.com/arturkorb3/faktorisierung-1/blob/master/LEAN.md">Verification guide</a> · <a href="https://github.com/arturkorb3/faktorisierung-1/blob/master/GRH.md" lang="de" hreflang="de">GRH-Nachweise und offene Schritte</a></p>
 <nav aria-label="Research resources"><a href="SHA256SUMS">SHA-256 checksums</a>

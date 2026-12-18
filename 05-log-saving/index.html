@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Effective unconditional deterministic integer factorization in exp(O((log N)^(2/3)(log log N)^(1/6))) time and L[1/3] space</title>
+<meta name="description" content="Effective unconditional deterministic integer factorization in exp(O((log N)^(2/3)(log log N)^(1/6))) bit operations and L[1/3, O(1)] workspace via Siegel-zero band-phase suppression and a box-masked Paley-Zygmund potential, with 29 Lean 4.37.0 checks.">
+<link rel="canonical" href="https://arturkorb3.github.io/faktorisierung-1/05-log-saving/">
+<link rel="sitemap" type="application/xml" href="https://arturkorb3.github.io/faktorisierung-1/sitemap.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Faktorisierung 1">
+<meta property="og:title" content="Effective unconditional deterministic integer factorization in exp(O((log N)^(2/3)(log log N)^(1/6))) time and L[1/3] space">
+<meta property="og:description" content="Effective unconditional deterministic integer factorization in exp(O((log N)^(2/3)(log log N)^(1/6))) time and L[1/3] space, with no GRH and no Siegel ineffectiveness, plus 29 Lean 4.37.0 axiom checks.">
+<meta property="og:url" content="https://arturkorb3.github.io/faktorisierung-1/05-log-saving/">
+<meta name="twitter:card" content="summary">
+<link rel="alternate" type="application/pdf" title="Preprint V · PDF" href="https://arturkorb3.github.io/faktorisierung-1/05-log-saving/log-saving.pdf">
+<meta name="citation_title" content="Effective unconditional deterministic integer factorization in exp(O((log N)^(2/3)(log log N)^(1/6))) time and L[1/3] space">
+<meta name="citation_publication_date" content="2026/12/18">
+<meta name="citation_language" content="en">
+<meta name="citation_abstract_html_url" content="https://arturkorb3.github.io/faktorisierung-1/05-log-saving/">
+<meta name="citation_pdf_url" content="https://arturkorb3.github.io/faktorisierung-1/05-log-saving/log-saving.pdf">
+<meta name="DC.contributor" content="Korb, Artur">
+<meta name="DC.title" content="Effective unconditional deterministic integer factorization in exp(O((log N)^(2/3)(log log N)^(1/6))) time and L[1/3] space">
+<meta name="DC.date" content="2026-12-18">
+<meta name="DC.type" content="Text">
+<meta name="DC.language" content="en">
+<meta name="DC.identifier" content="https://arturkorb3.github.io/faktorisierung-1/05-log-saving/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "@id": "https://arturkorb3.github.io/faktorisierung-1/05-log-saving/#preprint",
+  "url": "https://arturkorb3.github.io/faktorisierung-1/05-log-saving/",
+  "mainEntityOfPage": "https://arturkorb3.github.io/faktorisierung-1/05-log-saving/",
+  "headline": "Effective unconditional deterministic integer factorization in exp(O((log N)^(2/3)(log log N)^(1/6))) time and L[1/3] space",
+  "name": "Effective unconditional deterministic integer factorization in exp(O((log N)^(2/3)(log log N)^(1/6))) time and L[1/3] space",
+  "description": "Effective unconditional deterministic integer factorization in exp(O((log N)^(2/3)(log log N)^(1/6))) bit operations and L[1/3, O(1)] workspace via Siegel-zero band-phase suppression and a box-masked quadratic Paley-Zygmund potential.",
+  "keywords": [
+    "Integer factorization",
+    "Deterministic algorithms",
+    "Siegel zero",
+    "Exact counting",
+    "Paley-Zygmund potential",
+    "Space complexity"
+  ],
+  "contributor": {
+    "@type": "Person",
+    "name": "Artur Korb",
+    "alternateName": "arturkorb3",
+    "url": "https://github.com/arturkorb3"
+  },
+  "version": "1.0",
+  "inLanguage": "en",
+  "creativeWorkStatus": "Preprint",
+  "datePublished": "2026-12-18",
+  "numberOfPages": 14,
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "isPartOf": {
+    "@type": "CollectionPage",
+    "url": "https://arturkorb3.github.io/faktorisierung-1/",
+    "name": "Deterministic integer factorization"
+  },
+  "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://arturkorb3.github.io/faktorisierung-1/05-log-saving/log-saving.pdf",
+    "encodingFormat": "application/pdf"
+  }
+}
+</script>
+<link rel="stylesheet" href="../site.css">
+</head>
+<body class="paper">
+<header>
+<div><a href="../">← All preprints</a><span>Preprint V · v1.0 · 14 pages</span></div>
+<h1>Effective unconditional deterministic integer factorization in exp(O((log N)<sup>2/3</sup>(log log N)<sup>1/6</sup>)) time and L[1/3] space</h1>
+<p class="byline">Project curator · <a href="https://github.com/arturkorb3">arturkorb3 (Artur Korb)</a></p>
+<time datetime="2026-12-18">18 December 2026</time>
+<nav aria-label="Read and download">
+<a class="pdf" href="log-saving.pdf">Read PDF</a>
+<a href="../packages/Preprint-V.zip" download>Full package ↓</a>
+<a href="paper.typ" download>Typst source</a>
+<a href="#checks">Lean 1.0</a>
+</nav>
+</header>
+<main>
+<section>
+<h2>Abstract</h2>
+<p class="abstract">We combine the unconditional two-field time–space architecture of Preprint I with the exact counting-network contraction of Shunia (December 2026) to obtain a uniform deterministic complete prime-factorization algorithm with simultaneous worst-case bounds T(N) ≤ exp(O((ln N)<sup>2/3</sup>(ln ln N)<sup>1/6</sup>)) bit operations and S(N) ≤ L<sub>N</sub>[1/3, O(1)] work bits, with no Generalized Riemann Hypothesis and no Siegel ineffectiveness. Three new ingredients make the combination work: (1) an effective Siegel-zero band-phase cancellation theorem removing Siegel's ineffective theorem from both Preprint I and the present paper; (2) a box-masked quadratic Paley–Zygmund potential certifying valid sieve polynomials via dyadic greedy bit-fixing without variance concentration, paired with a polynomial-space half-integer Taylor evaluator for ψ(y) and recursive Preprint I normalizers; and (3) structural sharpness theorems establishing that the (ln ln N)<sup>1/6</sup> saving is tight for binary multiplication trees and all-depth Cauchy–Hermite contractions, with critical wire-overhead threshold κ = 1/4.</p>
+<p class="terms">Integer factorization · Deterministic algorithms · Siegel zero · Exact counting · Paley–Zygmund potential · Space complexity</p>
+</section>
+<section>
+<h2>Scope and assumptions</h2>
+<p>Theorem 1 assumes Shunia's exact counting theorem (<code>2612.03218v1</code>, Theorem 2.1, using OpenAI, Liu–Zhang–Ren, and Akshima et al.) together with the classical effective inputs of Preprint I (Khale, Page, Harcos's large sieve, and AKS). Corollary 1.2 makes Preprint I completely effective at L[2/3] time and L[1/3] space with no external counting-network assumption.</p>
+<p class="scope">AI-assisted working draft. This preprint has not undergone peer review.</p>
+</section>
+<section id="checks">
+<p class="label">Lean supplement 1.0 · 4 modules · 29 axiom checks</p>
+<h2>Paley–Zygmund, error transfer, Siegel band-phase algebra and barrier bounds</h2>
+<p>Four standalone Lean 4.37.0 (<code>Std</code>-only) modules certify the finite algebraic, combinatorial, and greedy-search skeletons of Theorems 2, 3, and 4 (2173 exported declarations replayed by <code>leanchecker</code>, <code>leanchecker-paranoid</code>, <code>con-ron</code>, <code>con-leche</code>, and <code>nanoda_bin</code>), complemented by <code>numeric_check.py</code> (including 80-digit <code>Decimal</code> verification of ψ(y) to relative error 1.61 × 10<sup>−54</sup>).</p>
+<p><strong>Still open in Lean.</strong> Perron contour integration, Khale, Page, the large sieve, Preprint I's Lemmas 3–6 and Splitting Lemma, Shunia's Theorem 2.1, and Turing-machine complexity accounting remain outside the Lean export.</p>
+<nav aria-label="Verification files"><a class="pdf" href="../packages/Preprint-V-Lean-1.0.zip" download>Lean proofs ↓</a>
+<a href="statements.txt">Exact statements</a><a href="lean-report.txt">Audit log</a>
+<a href="proof.ndjson.gz" download>Proof export</a></nav>
+<details><summary>Lean sources and reproduction</summary>
+<p>With Lean 4.37.0 and Python 3.10+, run <code>python verify.py --full</code> in the unzipped package.</p>
+<nav aria-label="Lean sources"><a href="PaleyZygmund.lean" download>PaleyZygmund.lean</a>
+<a href="ErrorTransfer.lean" download>ErrorTransfer.lean</a>
+<a href="SiegelPhase.lean" download>SiegelPhase.lean</a>
+<a href="BarrierBounds.lean" download>BarrierBounds.lean</a></nav>
+<nav aria-label="Verification instructions"><a href="verify.py" download>Verification script</a>
+<a href="numeric_check.py" download>Numerical checks</a>
+<a href="proofs.json">Manifest</a></nav>
+</details>
+</section>
+<section>
+<h2>Reference</h2>
+<p class="citation"><cite>Effective unconditional deterministic integer factorization in exp(O((log N)^(2/3)(log log N)^(1/6))) time and L[1/3] space</cite>. Faktorisierung 1, preprint V, version 1.0, 18 December 2026. Project curator · Artur Korb. <a href="https://arturkorb3.github.io/faktorisierung-1/05-log-saving/">https://arturkorb3.github.io/faktorisierung-1/05-log-saving/</a></p>
+</section>
+</main>
+<footer><div><p>Manuscript · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+<nav aria-label="Research resources"><a href="../">All preprints</a><a href="https://github.com/arturkorb3/faktorisierung-1">GitHub repository</a>
+<a href="https://github.com/arturkorb3/faktorisierung-1/issues">Corrections</a><a href="SHA256SUMS">Checksums for the package</a></nav></div></footer>
+</body></html>

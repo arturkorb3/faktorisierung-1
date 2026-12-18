@@ -1,0 +1,42 @@
+Unconditional smooth relation counts, exact kernel dimension, and the three-class splitting obstruction for the deterministic quadratic sieve
+Lean (version 4.37.0, x86_64-w64-windows-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+PASS RootKernel.lean
+PASS ScholzBarrier.lean
+PASS OneRowRepair.lean
+PASS SieveThresholds.lean
+'RootKernel.dot2_xorVec_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootKernel.dot2_embed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootKernel.branchDiff_embed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootKernel.root_kernel_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootKernel.zero_diff_kernel_forces_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootKernel.dot2_rowComb_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootKernel.single_prime_witness_forces_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScholzBarrier.prime_barrier_pb2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScholzBarrier.one_one_product_is_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScholzBarrier.realSignBit_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScholzBarrier.redei_blum_obstruction' depends on axioms: [propext]
+'ScholzBarrier.symmetric_unique_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScholzBarrier.symmetric_fredholm_unsolvable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneRowRepair.majority_half_pigeonhole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneRowRepair.dot2_on_half' depends on axioms: [propext]
+'OneRowRepair.even_word_dot_zero' depends on axioms: [propext]
+'OneRowRepair.one_row_kills_coset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneRowRepair.one_word_row_splits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneRowRepair.prime_zero_repair_density' depends on axioms: [propext]
+'SieveThresholds.relation_excess_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SieveThresholds.relation_excess_min_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SieveThresholds.kernel_dim_fixed_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SieveThresholds.lambda_star_exact_meeting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SieveThresholds.f3_monotone_decreasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SieveThresholds.algorithm_constant_w1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SieveThresholds.proper_divisor_from_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS axiom checks for 26 declarations
+Lean export: 7511233 bytes, SHA-256 cc4f883bb6c0184b7d72d0074e0ab98cc9a41513451b894a9d7a060c4eaec0e3
+PASS leanchecker (proof.ndjson) | Lean default kernel accepts the solution
+PASS leanchecker-paranoid (proof.ndjson) | Lean default kernel accepts the solution
+PASS con-ron (proof.ndjson) | con-ron: accepted 1895 declarations (--verified)
+PASS con-leche (proof.ndjson) | con-leche: accepted 1895 declarations (--verified)
+PASS nanoda_bin (proof.ndjson) | exit 0
+PASS qs_check.py (reproducible end-to-end quadratic-sieve checks)
+PASS isolated manuscript build with typst 0.15.1 (9dfd3a08)
+All requested checks passed.
