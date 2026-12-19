@@ -1,0 +1,45 @@
+{
+  "title": "Unconditional Las Vegas integer factorization in expected time L_N[1/3, 6.03]: Landau-Page twisted-class one-norm reduction, split high/low multilevel descent, and exact rational schedules",
+  "reference": "https://arturkorb3.github.io/faktorisierung-1/10-unconditional-descent/unconditional-descent.pdf",
+  "pdf_sha256": "5b1986154f96f1f3151dc45b110b816b15e5a3810e9904042631e220f32698a3",
+  "modules": [
+    "TwistedMatching",
+    "SchurSpectral",
+    "PrivateSwitch",
+    "UnconditionalSchedule"
+  ],
+  "declarations": [
+    "TwistedMatching.coprime_mul_eq_sq_left",
+    "TwistedMatching.squarefree_mul_eq_sq_imp_eq",
+    "TwistedMatching.landau_page_conflict_degree_le_one",
+    "TwistedMatching.matching_independent_set_ge_half",
+    "SchurSpectral.two_mul_abs_mul_le_sq_add_sq",
+    "SchurSpectral.sumNat_swap",
+    "SchurSpectral.schur_gershgorin_quadratic_bound",
+    "SchurSpectral.markov_count_le_sum",
+    "PrivateSwitch.ideal_gen1_sq",
+    "PrivateSwitch.ideal_gen1_gen2",
+    "PrivateSwitch.ideal_gen2_sq",
+    "PrivateSwitch.private_switch_flip_mod_u",
+    "PrivateSwitch.private_switch_keep_mod_v",
+    "PrivateSwitch.half_success_from_pairing",
+    "UnconditionalSchedule.headline_603_verified",
+    "UnconditionalSchedule.uniform_739_verified",
+    "UnconditionalSchedule.cureton_thorner_548_verified",
+    "UnconditionalSchedule.all_three_cut_brox_141_sharply"
+  ],
+  "focus": [
+    "TwistedMatching.landau_page_conflict_degree_le_one",
+    "TwistedMatching.matching_independent_set_ge_half",
+    "SchurSpectral.schur_gershgorin_quadratic_bound",
+    "SchurSpectral.markov_count_le_sum",
+    "PrivateSwitch.ideal_gen1_sq",
+    "PrivateSwitch.ideal_gen1_gen2",
+    "PrivateSwitch.ideal_gen2_sq",
+    "PrivateSwitch.private_switch_flip_mod_u",
+    "PrivateSwitch.private_switch_keep_mod_v",
+    "UnconditionalSchedule.headline_603_verified",
+    "UnconditionalSchedule.uniform_739_verified",
+    "UnconditionalSchedule.cureton_thorner_548_verified"
+  ]
+}

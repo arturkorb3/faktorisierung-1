@@ -1,0 +1,13 @@
+1. Two-Tier Multi-Field OneNorm audit (Theorem 1 & Theorem 2):
+   c_GNFS = 1.92299943,  c_MNFS = 1.90188361,  c_TT* = 1.90381358
+   Explicit rational schedule A_col = 1905/2000 = 0.9525  =>  2*A_col = 1.905000
+   Main+K=12: g_mesh=+0.01059, vand=+0.01221, rs1=+0.23444, rs2=+0.29936
+   Low-box:   fp=+0.02578, gap=+0.01916, E=+0.06255, main_tot=1.87569, prelim=1.27579
+   Phase 2:   P_mid=1.025, dh=1.42, c_hi=0.94757 (<A), slope=0.3294, dh^2*e=1.9157
+   Phase 3:   16/16 rational steps verified (1.0250 -> 0.9525, slack=0.0002), max RAM probe=0.5932
+2. Obstruction checks (Theorem 3):
+   3-cube identity T_diag == I_ax3 - 2*S1I2 - 2*I1S2 + 4*S1S2: exact on 256/256 states.
+   D-grid convexity (D=2..5): gamma=1 hits 1-k/D exactly; gamma=1.05 strictly violates.
+   LSH/cosine n= 2048 bits: sigma=rho_LSH=0.90335, rho_cos<=0.06929, A^(1-sig)=50.2
+   LSH/cosine n=65536 bits: sigma=rho_LSH=0.96876, rho_cos<=0.02189, A^(1-sig)=183.4
+ALL CHECKS PASSED.

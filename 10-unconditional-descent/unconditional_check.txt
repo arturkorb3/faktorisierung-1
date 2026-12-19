@@ -1,0 +1,18 @@
+1. Exact rational unconditional schedules (Theorem 2, zero RH, zero GRH):
+   [Headline: Gaussian + 28c + streamed] C = 6.03 (-57.2% vs 14.1):
+     sep=0.9636<1, lo_gap=0.9936>0, mean_gap=0.3271>0, dir=6.0275<C
+     s=1.2390, vA_hi=1.4560, cube_coord=+0.001564>0, cube_alg=+0.165406>0
+   [Uniform-box + 28c + streamed] C = 7.39 (-47.6% vs 14.1):
+     sep=0.9569<1, lo_gap=4.8669>0, mean_gap=0.2476>0, dir=7.3828<C
+     s=1.5060, vA_hi=1.8093, cube_coord=+0.004760>0, cube_alg=+0.126763>0
+   [Gaussian + Cureton-Thorner + streamed] C = 5.48 (-61.1% vs 14.1):
+     sep=0.9772<1, lo_gap=1.4609>0, mean_gap=0.0015>0, dir=5.2711<C
+     s=1.1287, vA_hi=1.5707, cube_coord=+0.000640>0, cube_alg=+0.017260>0
+   [Ultra-conserv. Uniform + 28c + U14.1 copy] C = 9.83 (-30.3% vs 14.1):
+     sep=0.9569<1, lo_gap=4.8669>0, mean_gap=0.2476>0, dir=9.8228<C
+     s=1.5060, vA_hi=1.8093, cube_coord=+0.107205>0, cube_alg=+0.239326>0
+2. Twisted-Class One-Norm finite audit (Theorem 1):
+   |K_0|=59, max conflict deg=1 (<=1), |K_indep|=52 (>=|K_0|/2)
+   Schur bound on (500,1000] (73 primes): sum|S_k|^2=3844 <= R*|P|=35916, rel RMS=0.1178
+   Private switch (k=5, N=101*103): (u+3kv)/(u-3kv) mod N = 10301 -> -1 mod 101, +1 mod 103
+ALL CHECKS PASSED.

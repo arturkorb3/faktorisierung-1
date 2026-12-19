@@ -1,0 +1,37 @@
+ScheduleMargins.total_rate_cube_lt_gnfs : 1905 ^ 3 * 9 < 64 * 1000 ^ 3
+ScheduleMargins.main_mesh_margin_pos :
+  have den := 100 * 2000 * 400 * 41;
+  have lhs := 15 * (den + 1001 * 17 * 50 * 100 * 20 + 101 * 1905 * 289 * 41);
+  have rhs := 33 * den;
+  rhs < lhs
+ScheduleMargins.phase2_terminal_cost_lt_A :
+  have a := 1905;
+  have p := 2050;
+  have d := 2840;
+  have s := 2000;
+  (a + p) * s ^ 2 + d ^ 2 * p * a < 3 * d * p * a ^ 2
+ScheduleMargins.phase3_ladder_verified : ScheduleMargins.checkChain ScheduleMargins.phase3Ladder 10250 9525 = true
+FanPoisson.paley_zygmund_sub_unit (p M1 M2 D C : Nat) (hM1 : 0 < M1) (hpz : M1 * M1 ≤ M2 * p)
+  (hvar : M2 ≤ M1 * (D + C * M1)) : M1 ≤ p * (D + C * M1)
+FanPoisson.listSum_le_cap_mul_countPos (K0 : Nat) (ns : List Nat) :
+  (∀ (x : Nat), x ∈ ns → x ≤ K0) → FanPoisson.listSum ns ≤ K0 * FanPoisson.countPos ns
+FanPoisson.listSumSq_le_sq_listSum (xs : List Nat) :
+  FanPoisson.listSumSq xs ≤ FanPoisson.listSum xs * FanPoisson.listSum xs
+FanPoisson.triangular_pivot_unique_nonzero {n : Nat} (c : Fin n → Bool) (P : Fin n → Fin n → Bool)
+  (hdiag : ∀ (i : Fin n), P i i = true) (htri : ∀ (i j : Fin n), ↑i < ↑j → P j i = false) (i : Fin n) (hci : c i = true)
+  (hbelow : ∀ (j : Fin n), ↑j < ↑i → c j = false) (j : Fin n) : (c j && P j i) = decide (j = i)
+GridConvexity.sum_kSubsets_weights (k : Nat) (u : List Nat) :
+  GridConvexity.sumList (List.map GridConvexity.sumList (GridConvexity.kSubsets (k + 1) u)) =
+    GridConvexity.binom (u.length - 1) k * GridConvexity.sumList u
+GridConvexity.rational_gamma_gt_one_strict (a b m n : Nat) (ha : 0 < a) (hab : a < b) (hnm : n < m) :
+  a ^ m * b ^ n < a ^ n * b ^ m
+GridConvexity.swap_2d_singlet_identity (a b c d : Bool) :
+  have sw := if (a == d && b == c) = true then 1 else 0;
+  have id := if (a == c && b == d) = true then 1 else 0;
+  have v1 := if (a == b) = true then 0 else if a = true then 1 else -1;
+  have v2 := if (c == d) = true then 0 else if c = true then 1 else -1;
+  sw = id - v1 * v2
+ResultantEntropy.resultant_entropy_k2_floor (d1 d2 h1 h2 L : Nat) (hres : L ≤ d2 * h1 + d1 * h2)
+  (hent : L ≤ (d1 + 1) * h1 + (d2 + 1) * h2) : 2 * L ≤ (d1 + d2 + 1) * (h1 + h2)
+ResultantEntropy.prime2_cosine_dominates_all_p (a b k p : Nat) (hp : 2 ≤ p) (h2 : 2 * a ^ k ≤ (a + b) ^ k) :
+  p * a ^ k ≤ (a + (p - 1) * b) ^ k

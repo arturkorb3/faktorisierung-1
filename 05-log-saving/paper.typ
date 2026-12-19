@@ -19,7 +19,7 @@
       #link("https://github.com/arturkorb3/faktorisierung-1")[arturkorb3 (Artur Korb) · research preprint] #h(1fr) 19 December 2026  #h(10pt) #text(fill:accent, weight:"bold")[ #context counter(page).display("1 / 1",both:true)]
     ])
   set text(font:"Libertinus Serif", lang:"en",size:11.15pt,fill:ink, hyphenate:true)
-  set par(justify:true, leading:.64em,spacing:.72em)
+  set par(justify:true, leading:.68em,spacing:.72em)
   set heading(numbering:"1.1")
   show heading.where(level:1): set text(13.9pt,weight:"bold",fill:accent)
   show heading.where(level:2): set text(11.9pt,weight:"bold",fill:ink)
@@ -28,11 +28,10 @@
   show link: set text(fill:accent)
   show math.equation: set text(font:"New Computer Modern Math", size:0.96em)
   show math.equation.where(block: false): set math.frac(style: "horizontal")
-  show math.equation.where(block:true): set block(above: .62em, below: .62em)
-  show raw: set text(size:.88em)
+  show math.equation.where(block:true): set block(above: .72em, below: .72em)
   show raw.where(block: false): it => {
-    show "_": "_" + sym.zws
-    it
+    text(font: "DejaVu Sans Mono", size: .88em,
+      it.text.replace(".", "." + sym.zws).replace("_", "_" + sym.zws).replace("/", "/" + sym.zws))
   }
   set table(stroke:(x:.0pt, y:.45pt + pale),inset:5pt)
   set list(indent:1em,body-indent:.55em,spacing:.55em)
@@ -112,7 +111,7 @@ _Then for every fixed $F, D > 0$ and all $d ≥ d_(0)(F, D)$ with an effective t
 + _$sum_(1 < h ≤ H) e_1^("eff")(h) ≤ d^40$._
 + _$sum_(1 < h ≤ d^J) e_1^("eff")(h) scripts(≪)_("eff", J, D) d^(-D)$._
 
-*Theorem 3 (Box-masked Paley–Zygmund potential and polynomial-space evaluation).* _Set $C'_0 := 4$, which strictly exceeds $product_(p > 3)(1 + 4/p^2) < 3$, and let $cal(B) = product_(i=1)^2 ([0, U_i) × [0, V_i)) subset.eq Omega = {0, 1}^(K_("bits"))$ be the dyadically embedded four-dimensional search box of Preprint I, Section 3, with density $alpha_(cal(B)) = |cal(B)| / 2^(K_("bits")) in (1/16, 1]$. Define_
+*Theorem 3 (Box-masked Paley–Zygmund potential and polynomial-space evaluation).* _Set $C'_0 := 4$, which strictly exceeds $product_(p > 3)(1 + 4/p^2) < 3$, and let $cal(B) = product_(i=1)^2 ([0, U_i) × [0, V_i)) subset.eq Omega = {0, 1}^(K_("bits"))$ be the dyadically embedded four-dimensional search box of Preprint I, Section 3, with density $alpha_(cal(B)) = abs(cal(B)) / 2^(K_("bits")) in (1/16, 1]$. Define_
 $
   tilde(Psi)(s) := bold(1)_(s in cal(B))(s) dot (Z_(0)(s) - Z_(0)(s)^2 / (4 C'_0) - 1/2 - 2 C'_0 Q_("err")(s)),
   quad Q_("err")(s) := Q_("mass")(s) + Q_("Gram")^("raw")(s) + Q_("del")^("pure")(s),
@@ -271,7 +270,7 @@ For nonnegative quantities $Z_0 ≥ 0$, $Q_("err") ≥ 0$ and any $C'_0 ≥ 1$ (
 $
   Psi(Z_0, Q_("err")) := Z_0 - Z_0^2/(4 C'_0) - 1/2 - 2 C'_0 Q_("err").
 $
-Embed the four-dimensional box $cal(B) = [0, U_1) × [0, V_1) × [0, U_2) × [0, V_2)$ into the power-of-two hypercube $Omega = {0, 1}^(K_("bits"))$ where $K_("bits") = sum_(i=1)^2 (ceil(log_2 U_i) + ceil(log_2 V_i)) = O(L_M)$. Each side covers strictly more than half its power-of-two range, so the box density satisfies $alpha_(cal(B)) = |cal(B)|/2^(K_("bits")) in (1/16, 1]$.
+Embed the four-dimensional box $cal(B) = [0, U_1) × [0, V_1) × [0, U_2) × [0, V_2)$ into the power-of-two hypercube $Omega = {0, 1}^(K_("bits"))$ where $K_("bits") = sum_(i=1)^2 (ceil(log_2 U_i) + ceil(log_2 V_i)) = O(L_M)$. Each side covers strictly more than half its power-of-two range, so the box density satisfies $alpha_(cal(B)) = abs(cal(B))/2^(K_("bits")) in (1/16, 1]$.
 
 *Crucial masking requirement.* Notice that $Psi(0, 0) = -1/2 < 0$. If one simply extended $Z_0 = Q_("err") = 0$ outside $cal(B)$ without masking the constant term $-1/2$, the global mean over $Omega$ would become $alpha_(cal(B)) bb(E)_(cal(B))[Psi] - (1/2)(1 - alpha_(cal(B)))$, which turns negative whenever $alpha_(cal(B)) < 2/3$. We therefore multiply *every* term of $Psi$ — including $-1/2$ — by the box indicator:
 $
@@ -307,10 +306,8 @@ $
 
 *2. Raw Gram discrepancy $Q_("Gram")^("raw")(s)$.* Let $cal(A)^("raw")(s)$ be the empirical Gram matrix before final column deletions (summing over all marks $a in [A, 2A]$ with $gcd(m - a, k_1 k_2) = 1$ and $f_(1)(a), f_(2)(a) in cal(S)$) in the reference real basis $v(x)$. Define the raw congruence indicator $bold(1)_(cal(B)_(j k)^("raw"))(s)$ to be $1$ for real–real pairs, $bold(1)_(f_(i)(z_k) ≡ 0 mod r_k)$ for mixed pairs, $bold(1)_(f_(i)(z_j) ≡ 0 mod r_j)$ for finite diagonals, and $bold(1)_(f_(i_1)(z_j) ≡ 0 mod r_j) bold(1)_(f_(i_2)(z_k) ≡ 0 mod r_k)$ for distinct-prime finite pairs $(r_j ≠ r_k)$. Put
 $
-  Q_("Gram")^("raw")(s) := 4 d^100 (
-    sum_(j " finite") bold(1)_(cal(B)_j^("raw"))(s) (Z_(1; r_j, z_j) - c_(1; r_j) Z_0)^2 / r_j
-    + sum'_(j, k) bold(1)_(cal(B)_(j k)^("raw"))(s) (Z_(l_(j k); R_(j k), z_(j k)) - c_(l_(j k); R_(j k)) Z_0)^2 / R_(j k)
-  ),
+  Q_("Gram")^("raw")(s) &:= 4 d^100 sum_(j " finite") bold(1)_(cal(B)_j^("raw"))(s) (Z_(1; r_j, z_j) - c_(1; r_j) Z_0)^2 / r_j \
+  &quad + 4 d^100 sum'_(j, k) bold(1)_(cal(B)_(j k)^("raw"))(s) (Z_(l_(j k); R_(j k), z_(j k)) - c_(l_(j k); R_(j k)) Z_0)^2 / R_(j k),
 $
 where the primed sum runs over all ordered pairs $(j, k)$ (real–real, mixed, and distinct-prime finite pairs) excluding same-prime finite pairs, and $R_(j k) in {1, r_j, r_k, r_j r_k}$ is the product of the distinct finite primes in $(j, k)$ (so $1/R_(j k) ≥ 1/(nu_j nu_k R_(j k)^2)$ because $nu_r ≥ 1/r$). On the ordinary-row event $cal(B)_(j k)$ of Preprint I, Lemma 5 (now effective by Theorem 2) gives $bb(E)[Q_("Gram")^("ord")] scripts(≪)_("eff") d^(-490)$. On the non-ordinary difference $cal(B)_(j k)^("raw") without cal(B)_(j k)$, at least one prime $r in {r_j, r_k}$ carries a repeated root ($r ∣ f_(i)(z), f'_(i)(z)$) or shared root ($r ∣ f_(1)(z), f_(2)(z)$), an event of probability $O(1/(r_j^2 r_k))$ (or $O(1/r_j^2)$ for single-prime pairs); combined with the deterministic bound $|Z_l| ≤ 2 d^40 exp(8600 K)$, summing over all pairs (including the $O(d)$ real basis functions in mixed pairs) yields $bb(E)[Q_("Gram")^("raw") - Q_("Gram")^("ord")] ≪ d^221 exp(17200 K) B^(-1/2) ≤ exp(-10^12 K)$, hence $bb(E)[Q_("Gram")^("raw")] scripts(≪)_("eff") d^(-490) = o(1)$. Expanding every square produces at most $O(A^2 B^4) = exp(O(K))$ terms; each term constrains at most *2 marks* $a, a' in [A, 2A]$ (hence $≤ 4$ affine product conditions $f_(i)(a), f_(i)(a') in cal(S)$) and at most *2 linear congruences*.
 
@@ -321,9 +318,9 @@ $
 $
 where $C_2$ is an explicit absolute constant from Section 8 of [1] and
 $
-  M_("del")^("pure")(s) := 1/A sum_(a in [A, 2A], gcd(m-a, k_1 k_2)=1) sum_(r in cal(J))
-    (bold(1)_(r ∣ c, r ∣ f_(1)(a)) + bold(1)_(r ∣ c, r ∣ f_(2)(a))
-     + bold(1)_(r ∣ f_(1)(a), r ∣ f'_(1)(a)) + bold(1)_(r ∣ f_(2)(a), r ∣ f'_(2)(a))
+  M_("del")^("pure")(s) &:= 1/A sum_(a in [A, 2A], gcd(m-a, k_1 k_2)=1) sum_(r in cal(J))
+    (bold(1)_(r ∣ c, r ∣ f_(1)(a)) + bold(1)_(r ∣ c, r ∣ f_(2)(a)) \
+     &quad + bold(1)_(r ∣ f_(1)(a), r ∣ f'_(1)(a)) + bold(1)_(r ∣ f_(2)(a), r ∣ f'_(2)(a))
      + bold(1)_(r ∣ f_(1)(a), r ∣ f_(2)(a))).
 $
 Crucially, we drop the smoothness indicator $bold(1)_(f_(1)(a), f_(2)(a) in cal(S)) ≤ 1$ completely. This is admissible because $b = ln B ≥ 10^13 K ≫ 34400 K$: for every eligible $a$, if $r ∣ 6 P_(i)(a)$ then the special evaluations and $gcd(m - a, k_1 k_2) = 1$ force $r ∤ f_(i)(a)$, while for $r ∤ 6 P_(i)(a)$ the affine map $(s_i, v_i) mapsto (f_(i)(a), f'_(i)(a)) mod r$ has determinant $36 P_(i)(a)^2 ≢ 0 mod r$. Thus $bb(E)[M_("del")^("pure")] ≪ d / sqrt(B)$, so setting

@@ -1,0 +1,47 @@
+TwistedMatching.landau_page_conflict_degree_le_one (k1 k2 k3 m a b : Nat) (hk1 : 0 < k1)
+  (h2 : TwistedMatching.IsSqfree k2) (h3 : TwistedMatching.IsSqfree k3) (heq2 : k1 * k2 = m * (a * a))
+  (heq3 : k1 * k3 = m * (b * b)) : k2 = k3
+TwistedMatching.matching_independent_set_ge_half {α : Type} (adj : α → α → Bool) (V : List α) (hnodup : V.Nodup)
+  (hdeg1 : ∀ (x y z : α), adj x y = true → adj x z = true → y = z) :
+  V.length ≤ 2 * (TwistedMatching.greedyIndep adj V).length
+SchurSpectral.schur_gershgorin_quadratic_bound {α : Type} (idx : List α) (G : α → α → Int) (y : α → Int) (R : Nat)
+  (hsym : ∀ (i j : α), (G i j).natAbs = (G j i).natAbs)
+  (hrow : ∀ (i : α), i ∈ idx → SchurSpectral.sumNat (List.map (fun j => (G i j).natAbs) idx) ≤ R) :
+  SchurSpectral.sumNat
+      (List.map (fun i => SchurSpectral.sumNat (List.map (fun j => (y i * y j * G i j).natAbs) idx)) idx) ≤
+    R * SchurSpectral.sumNat (List.map (fun i => (y i).natAbs * (y i).natAbs) idx)
+SchurSpectral.markov_count_le_sum (B : Nat) (L : List Nat) : B * SchurSpectral.countGe B L ≤ SchurSpectral.sumNat L
+PrivateSwitch.ideal_gen1_sq (k u v : Int) :
+  have D := -3 * k * u * v;
+  have e1 := { re := u, im := 1 };
+  have g := { re := u - 3 * k * v, im := 2 };
+  e1.mul e1 = PrivateSwitch.Quad.smul u g
+PrivateSwitch.ideal_gen1_gen2 (k u v : Int) :
+  have D := -3 * k * u * v;
+  have e1 := { re := u, im := 1 };
+  have e2 := { re := -3 * k * v, im := 1 };
+  have th := { re := 0, im := 1 };
+  have g := { re := u - 3 * k * v, im := 2 };
+  e1.mul e2 = th.mul g
+PrivateSwitch.ideal_gen2_sq (k u v : Int) :
+  have D := -3 * k * u * v;
+  have e2 := { re := -3 * k * v, im := 1 };
+  have g := { re := u - 3 * k * v, im := 2 };
+  e2.mul e2 = PrivateSwitch.Quad.smul (-3 * k * v) g
+PrivateSwitch.private_switch_flip_mod_u (k u v : Int) : u + 3 * k * v + (u - 3 * k * v) = 2 * u
+PrivateSwitch.private_switch_keep_mod_v (k u v : Int) : u + 3 * k * v - (u - 3 * k * v) = 6 * k * v
+UnconditionalSchedule.headline_603_verified :
+  UnconditionalSchedule.checkSchedule { n := 603, d := 100 } { n := 98, d := 100 } { n := 21, d := 100 }
+      { n := 37, d := 10 } { n := 401, d := 200 } { n := 31, d := 10 } { n := 39, d := 1 } { n := 111, d := 100 } true
+      true =
+    true
+UnconditionalSchedule.uniform_739_verified :
+  UnconditionalSchedule.checkSchedule { n := 739, d := 100 } { n := 122, d := 100 } { n := 26, d := 100 }
+      { n := 33, d := 10 } { n := 401, d := 200 } { n := 35, d := 10 } { n := 52, d := 1 } { n := 101, d := 100 } false
+      true =
+    true
+UnconditionalSchedule.cureton_thorner_548_verified :
+  UnconditionalSchedule.checkSchedule { n := 548, d := 100 } { n := 80, d := 100 } { n := 34, d := 100 }
+      { n := 29, d := 10 } { n := 401, d := 200 } { n := 39, d := 10 } { n := 22, d := 1 } { n := 109, d := 100 } true
+      false =
+    true

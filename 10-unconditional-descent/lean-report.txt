@@ -1,0 +1,34 @@
+Unconditional Las Vegas integer factorization in expected time L_N[1/3, 6.03]: Landau-Page twisted-class one-norm reduction, split high/low multilevel descent, and exact rational schedules
+Lean (version 4.37.0, x86_64-w64-windows-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+PASS TwistedMatching.lean
+PASS SchurSpectral.lean
+PASS PrivateSwitch.lean
+PASS UnconditionalSchedule.lean
+'TwistedMatching.coprime_mul_eq_sq_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwistedMatching.squarefree_mul_eq_sq_imp_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwistedMatching.landau_page_conflict_degree_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwistedMatching.matching_independent_set_ge_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchurSpectral.two_mul_abs_mul_le_sq_add_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchurSpectral.sumNat_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchurSpectral.schur_gershgorin_quadratic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchurSpectral.markov_count_le_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrivateSwitch.ideal_gen1_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrivateSwitch.ideal_gen1_gen2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrivateSwitch.ideal_gen2_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrivateSwitch.private_switch_flip_mod_u' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrivateSwitch.private_switch_keep_mod_v' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrivateSwitch.half_success_from_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnconditionalSchedule.headline_603_verified' does not depend on any axioms
+'UnconditionalSchedule.uniform_739_verified' does not depend on any axioms
+'UnconditionalSchedule.cureton_thorner_548_verified' does not depend on any axioms
+'UnconditionalSchedule.all_three_cut_brox_141_sharply' does not depend on any axioms
+PASS axiom checks for 18 declarations
+Lean export: 5827024 bytes, SHA-256 1a680f9da86f396803969bfed03155906a9d4b589457b2da867dadbaa95f36c3
+PASS leanchecker (proof.ndjson) | Lean default kernel accepts the solution
+PASS leanchecker-paranoid (proof.ndjson) | Lean default kernel accepts the solution
+PASS con-ron (proof.ndjson) | con-ron: accepted 1624 declarations (--verified)
+PASS con-leche (proof.ndjson) | con-leche: accepted 1624 declarations (--verified)
+PASS nanoda_bin (proof.ndjson) | exit 0
+PASS unconditional_check.py (reproducible rational & finite checks)
+PASS isolated manuscript build with typst 0.15.1 (9dfd3a08)
+All requested checks passed.

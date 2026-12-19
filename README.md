@@ -1,12 +1,12 @@
-# Deterministic integer factorization
+# Integer factorization
 
-Eight independent preprints · Working drafts v1.0 · 19 December 2026
+Ten independent preprints · Working drafts v1.0 · 19 December 2026
 
-Project curator · [arturkorb3 (Artur Korb)](https://github.com/arturkorb3) · AI-assisted mathematics. These drafts have not undergone peer review. No priority claim is made. Each paper contains its own definitions, arguments, qualifications and bibliography. The Lean supplement proves Theorem 1 of Paper III and selected finite algebraic, combinatorial and threshold results across all eight papers. It does not certify every claim in these manuscripts.
+Project curator · [arturkorb3 (Artur Korb)](https://github.com/arturkorb3) · AI-assisted mathematics. These drafts have not undergone peer review. No priority claim is made. Each paper contains its own definitions, arguments, qualifications and bibliography. The Lean supplement proves Theorem 1 of Paper III and selected finite algebraic, combinatorial and threshold results across all ten papers. It does not certify every claim in these manuscripts.
 
-[Read on GitHub Pages](https://arturkorb3.github.io/faktorisierung-1/) · [Download all eight preprints](https://arturkorb3.github.io/faktorisierung-1/packages/Semiprimen-Preprints.zip) · [Lean supplement 1.4](https://arturkorb3.github.io/faktorisierung-1/packages/Lean-Preprints-1.4.zip) · [SHA-256 checksums](SHA256SUMS)
+[Read on GitHub Pages](https://arturkorb3.github.io/faktorisierung-1/) · [Download all ten preprints](https://arturkorb3.github.io/faktorisierung-1/packages/Semiprimen-Preprints.zip) · [Lean supplement 1.5](https://arturkorb3.github.io/faktorisierung-1/packages/Lean-Preprints-1.5.zip) · [SHA-256 checksums](SHA256SUMS)
 
-Each package can be extracted and used by itself. The eight manuscripts cover 101 pages. The 42 Lean modules use only the standard library (`Std`). The 210 axiom checks include supporting lemmas.
+Each package can be extracted and used by itself. The ten manuscripts cover 116 pages. The 50 Lean modules use only the standard library (`Std`). The 252 axiom checks include supporting lemmas.
 
 ## I · [Deterministic integer factorization in two-thirds time and one-third space](https://arturkorb3.github.io/faktorisierung-1/01-time-space/)
 
@@ -104,11 +104,35 @@ Theorem 2(a) uses only classical effective inputs (Khale, Page, Harcos large sie
 
 **Still open in Lean.** Heath-Brown's quadratic large sieve, Xun–Zuckerman's averaging sampler, GUV, the analytic estimates of Preprints I and V, Shunia's Theorem 2.1, and bit-cost accounting remain outside the checked proof.
 
+## IX · [Complete integer factorization strictly below the heuristic GNFS constant (64/9)^(1/3) under RH and Dirichlet GRH: two-tier multi-field OneNorm cascade, independent-fan Poisson collapse, and universal grid-contraction obstructions](https://arturkorb3.github.io/faktorisierung-1/09-below-gnfs/)
+
+Pushes provable expected randomized bit complexity strictly below the 1993 BLP heuristic GNFS constant `(64/9)^(1/3) ≈ 1.9230` to `L_N[1/3, 1.9050]` (exact limiting threshold `1.90381358`) by combining `K = 12` main-branch screens, a high auxiliary field, and a 16-step pure-rational Coppersmith fan whose sub-unit single-field hits concentrate doubly exponentially via Paley–Zygmund, Chernoff, and a uniform multiplicity cap `K_0 = 10`. Complemented by three unconditional structural obstructions: a universal `γ ≤ 1` convexity ceiling for all `D`-dimensional signed grid clique contractions, a one-line Resultant–Entropy `k = 2` floor, and saddle-point LSH/cosine collapse.
+
+Theorems 1–2 assume RH, Dirichlet GRH, and Brown's `OneNorm` (`2612.02791v1`) analytic infrastructure in the standard RAM bit model; Theorem 3's three obstructions are unconditional.
+
+[PDF](https://arturkorb3.github.io/faktorisierung-1/09-below-gnfs/below-gnfs.pdf) · [Package](https://arturkorb3.github.io/faktorisierung-1/packages/Preprint-IX.zip) · [Guide and reproduction](09-below-gnfs/README.md) · [Typst](09-below-gnfs/paper.typ) · [Lean 1.0](https://arturkorb3.github.io/faktorisierung-1/packages/Preprint-IX-Lean-1.0.zip) · [Statements](09-below-gnfs/statements.txt) · [Audit](09-below-gnfs/lean-report.txt)
+
+**Checked in Lean.** Four modules (24 axiom checks) certify `(1.905)³ < 64/9`, all main/Phase-2/16-step Phase-3 ladder inequalities, sub-unit Paley–Zygmund, multiplicity-cap counting, upper-triangular pivot peeling, universal `k`-subset double counting and `γ > 1` strict convexity, the Resultant–Entropy `k = 2` floor, and prime-2 cosine maximality.
+
+**Still open in Lean.** Brown's `OneNorm` analytic lemmas, RH/GRH character-sum inputs, Chernoff concentration, and Turing-machine bit-cost accounting remain outside the checked proof.
+
+## X · [Unconditional Las Vegas integer factorization in expected time L_N[1/3, 6.03]: Landau–Page twisted-class one-norm reduction, split high/low multilevel descent, and exact rational schedules](https://arturkorb3.github.io/faktorisierung-1/10-unconditional-descent/)
+
+Slashes the unconditional (zero RH, zero GRH) expected Las Vegas factoring exponent from Brox's `14.1` down to `L_N[1/3, 6.03]` (`−57.2%` with discrete-Gaussian sampling; `7.39` with uniform windows; `5.48` with Cureton–Thorner; `9.83` even under non-streamed copy charges). Introduces an effective Landau–Page matching + Schur–Gershgorin Gram-matrix bound over random squarefree twists `ℤ[√(−3kN)]` certifying split-prime density `1/2 + o(1)` and large class number unconditionally with probability `≥ 1/3`, paired with a split high/low single-scale multilevel descent avoiding both the `L[2/3]` LPP trap and auxiliary-field Rosser–Iwaniec blowup.
+
+Completely unconditional (no RH, no GRH, no Siegel ineffectiveness), building on classical effective Landau–Page, Page–Tatuzawa–Burgess, Rosser–Iwaniec, and the `KeyBreak`/`OneNorm` multilevel framework.
+
+[PDF](https://arturkorb3.github.io/faktorisierung-1/10-unconditional-descent/unconditional-descent.pdf) · [Package](https://arturkorb3.github.io/faktorisierung-1/packages/Preprint-X.zip) · [Guide and reproduction](10-unconditional-descent/README.md) · [Typst](10-unconditional-descent/paper.typ) · [Lean 1.0](https://arturkorb3.github.io/faktorisierung-1/packages/Preprint-X-Lean-1.0.zip) · [Statements](10-unconditional-descent/statements.txt) · [Audit](10-unconditional-descent/lean-report.txt)
+
+**Checked in Lean.** Four modules (18 axiom checks) certify Landau–Page conflict degree `≤ 1` and greedy independent set `≥ |V|/2`, discrete Schur–Gershgorin symmetric Gram bounds and Markov counting, exact `ℤ[√(−3kuv)]` ideal identities `U² = (g)` and private-switch pairing `≥ 1/2`, and all 17 exact rational inequalities (including cube recursion margins) for `6.03`, `7.39`, and `5.48`.
+
+**Still open in Lean.** Analytic character-sum bounds (Landau–Page, Burgess, Rosser–Iwaniec), `KeyBreak`/`OneNorm` smoothness and lattice-sampling theorems, and bit-cost accounting remain outside the checked proof.
+
 ## Verification
 
 [Coverage by theorem](LEAN.md) · [Analytic inputs and GRH (German)](GRH.md)
 
-The PDFs and single-file Typst sources are version 1.0. The Lean 1.4 supplement covers all eight preprints (I–IV retain Lean 1.2 byte-for-byte; V–VIII add 16 standalone Lean 1.0 modules). Each package includes the statements and their assumptions, source, proof export, a check report and a hash list.
+The PDFs and single-file Typst sources are version 1.0. The Lean 1.5 supplement covers all ten preprints (I–IV retain Lean 1.2 byte-for-byte; V–X add 24 standalone Lean 1.0 modules). Each package includes the statements and their assumptions, source, proof export, a check report and a hash list.
 
 With Python 3.10+ and the full Lean 4.37.0 toolchain installed, run the following in a paper folder.
 
@@ -116,7 +140,7 @@ With Python 3.10+ and the full Lean 4.37.0 toolchain installed, run the followin
 python verify.py --full
 ```
 
-Add `--typst typst` with Typst 0.15.1 to check that the paper compiles as well. The full verification replays proof terms with leanchecker, leanchecker-paranoid, con-ron, con-leche and nanoda. The optional Python scripts in Papers III, V, VI, VII and VIII provide independent numerical sanity checks. The analytic input conditions and the extent of the verified computations are documented individually.
+Add `--typst typst` with Typst 0.15.1 to check that the paper compiles as well. The full verification replays proof terms with leanchecker, leanchecker-paranoid, con-ron, con-leche and nanoda. The optional Python scripts in Papers III and V–X provide independent numerical sanity checks. The analytic input conditions and the extent of the verified computations are documented individually.
 
 ## About this collection
 
