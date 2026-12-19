@@ -1,7 +1,7 @@
 {
   "title": "Effective unconditional deterministic L[1/3] integer factorization beyond the arithmetic mean: truncated Heath-Brown splitting, Xun-Zuckerman extraction, and exact RTS constant floors",
   "reference": "https://arturkorb3.github.io/faktorisierung-1/08-third-scale/third-scale.pdf",
-  "pdf_sha256": "65461d1cd1c7ee505631d07ccff32ebc19bab72669fea49fe7a94b88ce1ba4fc",
+  "pdf_sha256": "3281ff37d83f84d672e486bffaf4f8e4914510fb62ebb4428caf542f7817e57f",
   "modules": [
     "TruncatedSplit",
     "ScoreBounds",

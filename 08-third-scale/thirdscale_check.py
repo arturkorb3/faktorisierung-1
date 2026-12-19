@@ -53,8 +53,8 @@ def check_truncated_split_and_hb() -> None:
     c_split = aT * km_coeff
     elem_coeff = (2.0 + 8.0 * aH) * km_coeff
     c_p1 = 1e8 * math.sqrt(2.0 / 3.0)
-    assert 52.0 < aT < 54.0 and (2.0 + 8.0 * aH) < aT and c_p1 / c_split > 1.85e6
-    print(f"   Minkowski LP (eta=0.005, theta=0.01): alpha_T={aT:.2f}, C_split={c_split:.2f}*sqrt(C), elem={elem_coeff:.2f}*sqrt(C) ({c_p1/c_split:.2e}x vs Preprint I)")
+    assert 52.0 < aT < 54.0 and (2.0 + 8.0 * aH) < aT and elem_coeff < 27.79 and c_p1 / c_split > 1.85e6
+    print(f"   Minkowski LP (eta=0.005, theta=0.01): alpha_T={aT:.2f}, C_split={c_split:.2f}*sqrt(C), elem={elem_coeff:.4f}*sqrt(C) < 27.79*sqrt(C) ({c_p1/c_split:.2e}x vs Preprint I)")
 
     # Verify dynamic W_HB = exp(gamma_C * H_N) with gamma_C = min(1, 2*sqrt(C), beta0) for tiny C > 0
     for C in (10.0, 1.0, 0.01, 0.0001):

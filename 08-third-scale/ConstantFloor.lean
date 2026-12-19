@@ -71,7 +71,7 @@ theorem am_gm_nat_sq (a b : Nat) : 4 * a * b ≤ (a + b) * (a + b) := by
     have heq : (b + d + b) * (b + d + b) = 4 * (b + d) * b + d * d := by grind
     omega
 
-/-- Complete RTS Constant Floor Theorem (Theorem K-3):
+/-- Complete Decoupled RTS Constant Floor Theorem (Theorem 3(b)):
     For any positive u, v and any alpha, kappa, m_f satisfying:
       (1) u + v <= alpha  (mark supply),
       (2) 4 * m_f^2 * kappa * alpha <= 9 * u^2 * v^2  (AM-GM smoothness balance),

@@ -14,7 +14,7 @@ theorem gcd_trichotomy_splits (x M : Nat) (hM : 1 < M) :
     · exact Or.inr (Or.inr ⟨by omega, by omega⟩)
 
 /-- If a prime factor p > 1 divides both M and x, then gcd(x, M) cannot equal 1.
-    In Theorem K-0 this guarantees that g_0 = gcd(a^(M V_0) - 1, M) = 1 rules out
+    In Theorem 1 this guarantees that g_0 = gcd(a^(M V_0) - 1, M) = 1 rules out
     every prime factor p <= Q_0 (since p - 1 | V_0 implies p | a^(M V_0) - 1). -/
 theorem small_prime_rules_out_gcd_one (p x M : Nat)
     (hp : 1 < p) (hpM : p ∣ M) (hpx : p ∣ x) : Nat.gcd x M ≠ 1 := by
@@ -75,7 +75,7 @@ theorem minkowski_lp_constraints (U aY aD aH aT : Nat)
 theorem minkowski_vs_preprint1_speedup : 1851851 * 54 < 100000000 := by
   decide
 
-/-- Shunia cancellation dominance (Theorem K-1b):
+/-- Shunia cancellation dominance (Theorem 2(b)):
     For any fixed C_hb > 0 and r * C_sh >= 0, once t = (ln b)^(1/6) satisfies
     C_hb * t > r * C_sh, we have r * C_sh * S < C_hb * (S * t) = C_hb * V for every S > 0. -/
 theorem shunia_dominates_eventually (C_hb rC_sh t S : Nat)

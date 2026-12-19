@@ -10,10 +10,11 @@ Euler bound: prod_{p>3}(1+4/p^2)=1.417273 < prod_{m>=5}=2.359156 < 3 < 4 = C_0'.
   alpha=16.0: min_gap/(Lam/alpha^2) = 7.4298 (> 0.2000 proved) at theta=3.2416
   alpha=20.0: min_gap/(Lam/alpha^2) = 6.7426 (> 0.2000 proved) at theta=3.2416
   alpha=28.0: min_gap/(Lam/alpha^2) = 5.7960 (> 0.2000 proved) at theta=3.2416
-  r/d=3950.0: lower-tail saving= 26.67*d (>25d), upper-tail saving=3238.70*d (>1800d)
-  r/d=4130.0: lower-tail saving= 50.70*d (>25d), upper-tail saving=2973.08*d (>1800d)
-  r/d=4500.0: lower-tail saving=120.40*d (>25d), upper-tail saving=2485.08*d (>1800d)
-  r/d=4700.0: lower-tail saving=168.20*d (>25d), upper-tail saving=2250.23*d (>1800d)
+  r/d=3950.0: lower-tail saving= 26.67*d (>25d), upper-tail saving=3238.70*d (>78d)
+  r/d=4130.0: lower-tail saving= 50.70*d (>25d), upper-tail saving=2973.08*d (>78d)
+  r/d=4500.0: lower-tail saving=120.40*d (>25d), upper-tail saving=2485.08*d (>78d)
+  r/d=4700.0: lower-tail saving=168.20*d (>25d), upper-tail saving=2250.23*d (>78d)
+  r/d=8261.0: lower-tail saving=1755.26*d (>25d), upper-tail saving= 171.39*d (>78d)
 == Check 3: 80-digit Decimal half-integer Taylor recurrence for psi(y) ==
   x= 1.3: psi(x)=3.615413e-1, exact DDE rel_err = 1.61e-54 (< 1e-40)
   x= 2.3: psi(x)=7.345268e-2, exact DDE rel_err = 5.62e-56 (< 1e-40)

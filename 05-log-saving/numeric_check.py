@@ -112,14 +112,16 @@ def check_siegel_band_phase() -> None:
         assert min_ratio > 0.20  # Theorem 2 proves > 1/5 = 0.20; actual limit is pi^2/2 ~ 4.93
         print(f"  alpha={alpha:4.1f}: min_gap/(Lam/alpha^2) = {min_ratio:.4f} (> 0.2000 proved) at theta={worst_th:.4f}")
 
-    # 2C: Poisson Chernoff tails outside K = [3500 d, 10000 d] for r in [3950 d, 4700 d]
-    for r_over_d in (3950.0, 4130.0, 4500.0, 4700.0):
+    # 2C: Poisson Chernoff tails outside K = [3500 d, 10000 d] for r in [3950 d, 8261 d]
+    for r_over_d in (3950.0, 4130.0, 4500.0, 4700.0, 8261.0):
         th_lo = 3500.0 / r_over_d
         th_hi = 10000.0 / r_over_d
         sav_lo = (1.0 - th_lo * (1.0 - math.log(th_lo))) * r_over_d
         sav_hi = (1.0 - th_hi * (1.0 - math.log(th_hi))) * r_over_d
-        assert sav_lo > 25.0 and sav_hi > 1800.0
-        print(f"  r/d={r_over_d:6.1f}: lower-tail saving={sav_lo:6.2f}*d (>25d), upper-tail saving={sav_hi:7.2f}*d (>1800d)")
+        assert sav_lo > 25.0 and sav_hi > 78.0
+        if r_over_d <= 4700.0:
+            assert sav_hi > 1800.0
+        print(f"  r/d={r_over_d:6.1f}: lower-tail saving={sav_lo:6.2f}*d (>25d), upper-tail saving={sav_hi:7.2f}*d (>78d)")
 
 
 def check_psi_taylor_high_precision() -> None:

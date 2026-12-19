@@ -1,6 +1,6 @@
 # Effective unconditional deterministic integer factorization in exp(O((log N)^(2/3)(log log N)^(1/6))) time and L[1/3] space
 
-Preprint V · Working draft 1.0 · 18 December 2026
+Preprint V · Working draft 1.0 · 19 December 2026
 
 Project curator · [arturkorb3 (Artur Korb)](https://github.com/arturkorb3) · AI-assisted mathematics · Not peer reviewed
 

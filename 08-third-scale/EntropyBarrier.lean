@@ -11,7 +11,7 @@ theorem image_list_length {α β γ : Type} (E : α → β → γ) (S : List α)
   | cons x xs ih =>
     simp [List.flatMap_cons, List.length_append, List.length_map, ih, Nat.succ_mul, Nat.add_comm]
 
-/-- Elementary Black-Box Min-Entropy Lower Bound (Theorem S-4(1)):
+/-- Elementary Black-Box Min-Entropy Lower Bound (Theorem 4(1)):
     If the image size Img <= S * D covers all but at most fraction P/Q of the output space K_out
     (i.e. Q * (K_out - Img) <= P * K_out with P <= Q and Img <= K_out),
     then (Q - P) * K_out <= Q * S * D. -/
@@ -26,7 +26,7 @@ theorem min_entropy_lower_bound (K_out Img S D P Q : Nat)
   have h3 : Q * Img ≤ Q * (S * D) := Nat.mul_le_mul_left Q hImg_le_SD
   omega
 
-/-- Composition invariance (Theorem S-4(1)):
+/-- Composition invariance (Theorem 4(1)):
     Probing T derived masters h_1(x), ..., h_T(x) and running D seeds on each
     produces a single flat seed list of length T * |D|. -/
 theorem composition_invariance {α β γ : Type}
@@ -38,7 +38,7 @@ theorem composition_invariance {α β γ : Type}
     simp only [List.flatMap_cons, List.length_append, List.length_map, List.length_cons, ih]
     grind
 
-/-- KeyBreak U14.1 polynomial-width wall (Theorem S-4(2)):
+/-- KeyBreak U14.1 polynomial-width wall (Theorem 4(2)):
     With kappa = 9, v = 301/100, a = 44 (common denominator 39600):
     r_H = (2*39600 + 301*44 + 602) / 39600 = 93046 / 39600 = 46523 / 19800 > 2 > 1,
     pair width 2 * r_H > 4, and the height guard h_* < 265 holds strictly. -/
@@ -57,7 +57,7 @@ theorem constant_tuple_min_size :
     4 * 9900 < 46523 ∧ 46523 < 5 * 9900 := by
   decide
 
-/-- 2x2 Vandermonde determinant bound (Theorem K-4a):
+/-- 2x2 Vandermonde determinant bound (Theorem 4(2)):
     For |r1|, |r2| <= V and 0 <= Q1, Q2 <= V, |Q1*r2 - Q2*r1| <= 2*V^2. -/
 theorem vandermonde_2x2_det_bound (r1 r2 Q1 Q2 V : Int)
     (hV : 0 ≤ V)

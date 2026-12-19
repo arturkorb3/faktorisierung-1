@@ -3,7 +3,7 @@
    L=10^ 8, C= 5.00, beta0=2.0: J0=  440, ln(D0)/H_N=2.2086 -> 1.6667
    L=10^12, C= 5.00, beta0=2.0: J0= 8270, ln(D0)/H_N=2.0380 -> 1.6667
    L=10^12, C= 0.01, beta0=1.5: J0=   23, ln(D0)/H_N=0.0041 -> 0.0044
-   Minkowski LP (eta=0.005, theta=0.01): alpha_T=53.37, C_split=43.36*sqrt(C), elem=27.78*sqrt(C) (1.88e+06x vs Preprint I)
+   Minkowski LP (eta=0.005, theta=0.01): alpha_T=53.37, C_split=43.36*sqrt(C), elem=27.7846*sqrt(C) < 27.79*sqrt(C) (1.88e+06x vs Preprint I)
    Dynamic Heath-Brown band W_HB = exp(min(1, 2*sqrt(C), beta0)*H_N) <= min(H_m^4, Z) << T_m: verified down to C = 10^-4
    Real quadratic ideal-basis |det B_b| = N(b)*sqrt(Delta_K): exact on 4/4 (d=1 mod 4) & 4/4 (d=2,3 mod 4)
    Finite Heath-Brown sum (Q<=1200, W=50, k=2): #Q=485, |S_2|=21, Sum/((Q+X)|S_2|)=0.1079
