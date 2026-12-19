@@ -1,10 +1,10 @@
-# Integer factorization · Lean supplement 1.5
+# Integer factorization · Lean supplement 1.6
 
 19 December 2026 · [arturkorb3 (Artur Korb)](https://github.com/arturkorb3), project curator
 
-[Download the Lean-only archive (1.5)](https://arturkorb3.github.io/faktorisierung-1/packages/Lean-Preprints-1.5.zip) · [Open the collection](https://arturkorb3.github.io/faktorisierung-1/)
+[Download the Lean-only archive (1.6)](https://arturkorb3.github.io/faktorisierung-1/packages/Lean-Preprints-1.6.zip) · [Open the collection](https://arturkorb3.github.io/faktorisierung-1/)
 
-Each paper folder is independently verifiable. This supplement covers all [ten version 1.0 manuscripts](https://arturkorb3.github.io/faktorisierung-1/) (I–IV retain Lean 1.2 byte-for-byte; V–X add 24 new standalone modules and 147 axiom checks). The checked declarations and their hypotheses are the reference for the scope of formal verification. The manuscripts are AI-assisted working drafts awaiting independent review.
+Each paper folder is independently verifiable. This supplement covers all [ten version 1.0 manuscripts](https://arturkorb3.github.io/faktorisierung-1/) (I–IV retain Lean 1.2 byte-for-byte; V–X add 24 new standalone modules and 155 axiom checks). The checked declarations and their hypotheses are the reference for the scope of formal verification. The manuscripts are AI-assisted working drafts awaiting independent review.
 
 ## Which results have been checked?
 
@@ -18,10 +18,10 @@ Each paper folder is independently verifiable. This supplement covers all [ten v
 | [VI · Deterministic quadratic sieve](06-quadratic-sieve/README.md) | 4 | 26 | Root-kernel equivalence & single-prime witness, extended Prime Barrier PB-2, (1,1) real product, Rédei parity, symmetric uniqueness/Fredholm, one-row coset annihilation & sieve threshold identities |
 | [VII · Half-scale factorization](07-half-scale/README.md) | 4 | 21 | Exception-time curve c(A), Frobenius rigidity C(η) ≥ 2, ℓ-th trace & AP thresholds, weighted Cauchy–Schwarz & covariance rank, exact 4-cycle decomposition of Tr((MᵀM)²), and 2-primary descent split |
 | [VIII · Effective third-scale factorization](08-third-scale/README.md) | 4 | 29 | Truncated factorial saturation & 2-adic dichotomy, Minkowski LP (α_T ≥ 52) & Shunia dominance, reverse-Markov 1/280, pure-polynomial proofs of both decoupled (3 c_GNFS) and coupled (5 c_GNFS) global RTS floors, min-entropy, KeyBreak-width & dual Vandermonde (m = 5, 16) barriers |
-| [IX · Below the GNFS constant](09-below-gnfs/README.md) | 4 | 24 | Strict cube bounds (1.905)³ < 64/9, all main/Phase-2/16-step Phase-3 fan ladder margins, sub-unit Paley–Zygmund, multiplicity-cap counting, upper-triangular pivot peeling, universal k-subset double counting & γ > 1 strict convexity, Resultant–Entropy k = 2 floor, and prime-2 cosine maximality |
-| [X · Unconditional third-scale Las Vegas](10-unconditional-descent/README.md) | 4 | 18 | Landau–Page conflict degree ≤ 1 & greedy independent set ≥ \|V\|/2, discrete Schur–Gershgorin symmetric Gram bound & Markov counting, exact ℤ[√(−3kuv)] ideal identities U² = (g) & private-switch pairing ≥ 1/2, and all 17 exact rational schedule inequalities (including cube recursion margins) for 6.03, 7.39, and 5.48 |
+| [IX · Below the GNFS constant](09-below-gnfs/README.md) | 4 | 29 | Strict cube bounds (1.905)³ < 64/9, all 10 main-field margins, Phase-2 9/10 < c_hi < A, all 16 consecutive Phase-3 ladder steps at β_bud = 9524/10000 with excess ≥ 1/20000 & uniform Δ_ℓ(P) < κ_ℓ/2, sub-unit Paley–Zygmund, multiplicity-cap counting, upper-triangular pivot peeling, universal k-subset double counting & γ > 1 strict convexity, Resultant–Entropy k = 2 floor, and prime-2 cosine maximality |
+| [X · Unconditional third-scale Las Vegas](10-unconditional-descent/README.md) | 4 | 21 | Landau–Page conflict degree ≤ 1 & greedy independent set ≥ \|V\|/2, discrete Schur–Gershgorin symmetric Gram bound, Markov counting & principal-genus Cauchy–Schwarz pairing, exact ℤ[√(−3kuv)] ideal identities U² = (g), distinct split-prime classes & private-switch pairing ≥ 1/2, and all 20 exact rational inequalities (incl. 4R_0 < 1 & strict B.3 mesh > 11/5 on Gaussian schedules) for 6.29, 7.29, 8.72, and 5.32 |
 
-The 252 checked statements across 50 `Std`-only modules include supporting lemmas. They do not constitute a formal proof of every claim in the ten papers. In particular, the analytic estimates, circle-method integrals, Heath-Brown and Xun–Zuckerman theorems, Brown's `OneNorm` and `KeyBreak` analytic lemmas, external counting-network and critical-line theorems, and asymptotic complexity claims remain outside the Lean exports. See [the GRH note](GRH.md) for the distinction between externally verified critical-line statements and the estimates still needed in these Lean developments.
+The 260 checked statements across 50 `Std`-only modules include supporting lemmas. They do not constitute a formal proof of every claim in the ten papers. In particular, the analytic estimates, circle-method integrals, Heath-Brown and Xun–Zuckerman theorems, Brown's `OneNorm` and `KeyBreak` analytic lemmas, external counting-network and critical-line theorems, and asymptotic complexity claims remain outside the Lean exports. See [the GRH note](GRH.md) for the distinction between externally verified critical-line statements and the estimates still needed in these Lean developments.
 
 ## Reproduction
 

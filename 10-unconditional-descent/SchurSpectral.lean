@@ -182,4 +182,48 @@ theorem markov_count_le_sum (B : Nat) :
     · simp only [countGe, sumNat, h, ↓reduceIte, Nat.zero_add]
       exact Nat.le_trans ih (Nat.le_add_left _ _)
 
+/-- Helper: `2 * x * sumNat xs <= xs.length * (x * x) + sumNat (xs.map (fun y => y * y))`. -/
+theorem two_mul_sum_le_len_sq_add_sum_sq (x : Nat) :
+    ∀ xs : List Nat,
+      2 * x * sumNat xs ≤ xs.length * (x * x) + sumNat (xs.map (fun y => y * y))
+  | [] => by simp [sumNat]
+  | y :: ys => by
+    have ih := two_mul_sum_le_len_sq_add_sum_sq x ys
+    have hgm : 2 * (x * y) ≤ x * x + y * y := by
+      have h := two_mul_abs_mul_le_sq_add_sq (Int.ofNat x) (Int.ofNat y)
+      rw [Int.natAbs_mul] at h
+      simpa using h
+    simp only [sumNat, List.map_cons, List.length_cons, Nat.mul_add, Nat.add_mul, Nat.one_mul] at ih ⊢
+    have hassoc : 2 * x * y = 2 * (x * y) := Nat.mul_assoc 2 x y
+    omega
+
+/-- Finite Cauchy–Schwarz over genus-coset counts `L`:
+    `(sumNat L)^2 <= L.length * sumNat (L.map (fun x => x * x))`.
+    Used in Theorem 1 / Section 3.2 to show that pairing even `k_0 = 2r` split-prime
+    ideals in the same genus coset hits the principal genus `Pic(O_k)^2` unconditionally. -/
+theorem principal_genus_pairing_lower :
+    ∀ L : List Nat,
+      sumNat L * sumNat L ≤ L.length * sumNat (L.map (fun x => x * x))
+  | [] => by simp [sumNat]
+  | x :: xs => by
+    have ih := principal_genus_pairing_lower xs
+    have hcross := two_mul_sum_le_len_sq_add_sum_sq x xs
+    simp only [sumNat, List.map_cons, List.length_cons]
+    have hlhs : (x + sumNat xs) * (x + sumNat xs) =
+        x * x + 2 * x * sumNat xs + sumNat xs * sumNat xs := by
+      have e1 : (x + sumNat xs) * (x + sumNat xs) =
+          x * x + x * sumNat xs + (sumNat xs * x + sumNat xs * sumNat xs) := by
+        rw [Nat.add_mul, Nat.mul_add, Nat.mul_add]
+      have e2 : sumNat xs * x = x * sumNat xs := Nat.mul_comm _ _
+      have e3 : 2 * x * sumNat xs = x * sumNat xs + x * sumNat xs := by
+        rw [Nat.two_mul, Nat.add_mul]
+      omega
+    have hrhs : (xs.length + 1) * (x * x + sumNat (xs.map (fun y => y * y))) =
+        xs.length * (x * x) + xs.length * sumNat (xs.map (fun y => y * y)) +
+        x * x + sumNat (xs.map (fun y => y * y)) := by
+      rw [Nat.add_mul, Nat.mul_add, Nat.one_mul]
+      omega
+    rw [hlhs, hrhs]
+    omega
+
 end SchurSpectral

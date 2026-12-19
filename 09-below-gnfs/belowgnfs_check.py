@@ -67,8 +67,10 @@ def check_two_tier_onenorm() -> None:
     mesh_hi = dh * dh * (A + c_hi) / 2
     assert c_hi < A and slope_hi < Fraction(1, 2) and mesh_hi > Fraction(6, 5)
 
-    # Phase 3: Explicit 16-step rational fan ladder (scaled by 10000), budget = 9523/10000 = A - 1/5000
-    budget = A - Fraction(1, 5000)
+    # Phase 3: Explicit 16-step rational fan ladder (scaled by 10000),
+    # box budget beta_bud = 9524/10000, strict concentration slack zeta_0 = 1/20000
+    budget = Fraction(9524, 10000)
+    zeta0 = Fraction(1, 20000)
     ladder = [
         (10250, 10233, 8320, 13500),
         (10233, 10213, 8320, 13600),
@@ -89,6 +91,10 @@ def check_two_tier_onenorm() -> None:
     ]
     cur = P_mid
     max_probe = Fraction(0)
+    min_exc = Fraction(10)
+    max_raw = Fraction(0)
+    max_delta_ratio = Fraction(0)
+    min_sA_kap = Fraction(10)
     for p0_i, p1_i, b2_i, du_i in ladder:
         p0, p1 = Fraction(p0_i, 10000), Fraction(p1_i, 10000)
         b2, du = Fraction(b2_i, 10000), Fraction(du_i, 10000)
@@ -97,13 +103,21 @@ def check_two_tier_onenorm() -> None:
         e = (p0 + budget) / 2
         s_A = (1 / du + du * e) / (3 * b2)
         s_R = 1 / (3 * du * p1)
+        raw = s_R + s_A - kap
+        exc = budget - raw
+        delta_max = exc + (p0 - p1)
         assert s_A <= budget
-        assert s_R + max(Fraction(0), s_A - kap) <= budget
+        assert exc >= zeta0 and raw < A
+        assert delta_max < kap / 2
+        assert s_A - kap > Fraction(7, 10)
         assert du * du * e > Fraction(6, 5)
         probe = kap + du / 3
         assert probe < twoA
-        if probe > max_probe:
-            max_probe = probe
+        max_probe = max(max_probe, probe)
+        min_exc = min(min_exc, exc)
+        max_raw = max(max_raw, raw)
+        max_delta_ratio = max(max_delta_ratio, delta_max / kap)
+        min_sA_kap = min(min_sA_kap, s_A - kap)
         cur = p1
     assert cur == A
 
@@ -166,7 +180,7 @@ def check_two_tier_onenorm() -> None:
     print(f"   Main+K=12: g_mesh={float(g_mesh):+.5f}, vand={float(vand):+.5f}, rs1={float(rs1):+.5f}, rs2={float(rs2):+.5f}")
     print(f"   Low-box:   fp={float(low_fp):+.5f}, gap={float(low_gap):+.5f}, E={float(low_E):+.5f}, main_tot={main_tot:.5f}, prelim={prelim:.5f}")
     print(f"   Phase 2:   P_mid=1.025, dh=1.42, c_hi={float(c_hi):.5f} (<A), slope={float(slope_hi):.4f}, dh^2*e={float(mesh_hi):.4f}")
-    print(f"   Phase 3:   16/16 rational steps verified (1.0250 -> 0.9525, slack=0.0002), max RAM probe={float(max_probe):.4f}")
+    print(f"   Phase 3:   16/16 rational steps verified (beta_bud=0.9524, min_exc={float(min_exc):.6f}>0.00005, max_raw={float(max_raw):.6f}<A, max(Delta/kap)={float(max_delta_ratio):.4f}<0.5, min(sA-kap)={float(min_sA_kap):.4f}>0.7, max RAM probe={float(max_probe):.4f})")
 
 
 def check_grid_and_lsh() -> None:

@@ -10,38 +10,35 @@ SchurSpectral.schur_gershgorin_quadratic_bound {α : Type} (idx : List α) (G : 
   SchurSpectral.sumNat
       (List.map (fun i => SchurSpectral.sumNat (List.map (fun j => (y i * y j * G i j).natAbs) idx)) idx) ≤
     R * SchurSpectral.sumNat (List.map (fun i => (y i).natAbs * (y i).natAbs) idx)
-SchurSpectral.markov_count_le_sum (B : Nat) (L : List Nat) : B * SchurSpectral.countGe B L ≤ SchurSpectral.sumNat L
+SchurSpectral.principal_genus_pairing_lower (L : List Nat) :
+  SchurSpectral.sumNat L * SchurSpectral.sumNat L ≤ L.length * SchurSpectral.sumNat (List.map (fun x => x * x) L)
 PrivateSwitch.ideal_gen1_sq (k u v : Int) :
   have D := -3 * k * u * v;
   have e1 := { re := u, im := 1 };
   have g := { re := u - 3 * k * v, im := 2 };
   e1.mul e1 = PrivateSwitch.Quad.smul u g
-PrivateSwitch.ideal_gen1_gen2 (k u v : Int) :
-  have D := -3 * k * u * v;
-  have e1 := { re := u, im := 1 };
-  have e2 := { re := -3 * k * v, im := 1 };
-  have th := { re := 0, im := 1 };
-  have g := { re := u - 3 * k * v, im := 2 };
-  e1.mul e2 = th.mul g
-PrivateSwitch.ideal_gen2_sq (k u v : Int) :
-  have D := -3 * k * u * v;
-  have e2 := { re := -3 * k * v, im := 1 };
-  have g := { re := u - 3 * k * v, im := 2 };
-  e2.mul e2 = PrivateSwitch.Quad.smul (-3 * k * v) g
+PrivateSwitch.distinct_split_prime_classes (p1 p2 D : Nat) (x y : Int) (h1 : 1 < p1) (hne : p1 ≠ p2)
+  (hirr1 : ∀ (d : Nat), d ∣ p1 → d = 1 ∨ d = p1) (hirr2 : ∀ (d : Nat), d ∣ p2 → d = 1 ∨ d = p2) (hsmall : p1 * p2 < D) :
+  x * x + Int.ofNat D * (y * y) ≠ Int.ofNat (p1 * p2)
 PrivateSwitch.private_switch_flip_mod_u (k u v : Int) : u + 3 * k * v + (u - 3 * k * v) = 2 * u
 PrivateSwitch.private_switch_keep_mod_v (k u v : Int) : u + 3 * k * v - (u - 3 * k * v) = 6 * k * v
-UnconditionalSchedule.headline_603_verified :
-  UnconditionalSchedule.checkSchedule { n := 603, d := 100 } { n := 98, d := 100 } { n := 21, d := 100 }
-      { n := 37, d := 10 } { n := 401, d := 200 } { n := 31, d := 10 } { n := 39, d := 1 } { n := 111, d := 100 } true
-      true =
+UnconditionalSchedule.headline_629_verified :
+  UnconditionalSchedule.checkSchedule { n := 629, d := 100 } { n := 110, d := 100 } { n := 22, d := 100 }
+      { n := 26, d := 10 } { n := 401, d := 200 } { n := 45, d := 10 } { n := 42, d := 1 } { n := 625, d := 100 } true
+      true false =
     true
-UnconditionalSchedule.uniform_739_verified :
-  UnconditionalSchedule.checkSchedule { n := 739, d := 100 } { n := 122, d := 100 } { n := 26, d := 100 }
-      { n := 33, d := 10 } { n := 401, d := 200 } { n := 35, d := 10 } { n := 52, d := 1 } { n := 101, d := 100 } false
-      true =
+UnconditionalSchedule.uniform_729_verified :
+  UnconditionalSchedule.checkSchedule { n := 729, d := 100 } { n := 122, d := 100 } { n := 26, d := 100 }
+      { n := 32, d := 10 } { n := 401, d := 200 } { n := 55, d := 10 } { n := 50, d := 1 } { n := 101, d := 100 } false
+      true false =
     true
-UnconditionalSchedule.cureton_thorner_548_verified :
-  UnconditionalSchedule.checkSchedule { n := 548, d := 100 } { n := 80, d := 100 } { n := 34, d := 100 }
-      { n := 29, d := 10 } { n := 401, d := 200 } { n := 39, d := 10 } { n := 22, d := 1 } { n := 109, d := 100 } true
-      false =
+UnconditionalSchedule.uniform_copy_872_verified :
+  UnconditionalSchedule.checkSchedule { n := 872, d := 100 } { n := 130, d := 100 } { n := 31, d := 100 }
+      { n := 48, d := 10 } { n := 401, d := 200 } { n := 44, d := 10 } { n := 32, d := 1 } { n := 101, d := 100 } false
+      true true =
+    true
+UnconditionalSchedule.extension_ct_532_verified :
+  UnconditionalSchedule.checkSchedule { n := 532, d := 100 } { n := 64, d := 100 } { n := 44, d := 100 }
+      { n := 31, d := 10 } { n := 401, d := 200 } { n := 38, d := 10 } { n := 18, d := 1 } { n := 255, d := 100 } true
+      false false =
     true

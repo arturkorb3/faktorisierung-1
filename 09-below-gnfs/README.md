@@ -12,9 +12,9 @@ Pushes the provable expected Las Vegas bit complexity of complete integer factor
 
 [Lean package](../packages/Preprint-IX-Lean-1.0.zip) · [Theorem statements](statements.txt) · [Audit](lean-report.txt) · [Manifest](proofs.json) · [Proof export](proof.ndjson.gz)
 
-Four standalone Lean 4.37.0 (`import Std` only, no Mathlib) modules certify 24 declarations, replayed by `leanchecker`, `leanchecker-paranoid`, `con-ron`, `con-leche`, and `nanoda_bin`:
+Four standalone Lean 4.37.0 (`import Std` only, no Mathlib) modules certify 29 declarations, replayed by `leanchecker`, `leanchecker-paranoid`, `con-ron`, `con-leche`, and `nanoda_bin`:
 
-- `ScheduleMargins.lean` (10 checks): Strict cube inequalities $(1905/1000)^3 < 64/9$ and $(1904/1000)^3 < 64/9$, main Vandermonde/mesh/low-box margins, Phase-2 $c_{\mathrm{hi}} < A$, slope $< 1/2$, mesh $> 6/5$, and all 16 consecutive steps of the explicit Phase-3 rational fan ladder.
+- `ScheduleMargins.lean` (15 checks): Strict cube inequalities $(1905/1000)^3 < 64/9$ and $(1904/1000)^3 < 64/9$, all 10 main-field margins (Vandermonde, mesh, `rs1`/`rs2`, low-box fp/gap/energy, `K = 12` & prelim overheads), Phase-2 $9/10 < c_{\mathrm{hi}} < A$, slope $< 1/2$, mesh $> 6/5$, and all 16 consecutive steps of the explicit Phase-3 rational fan ladder at $\beta_{\mathrm{bud}} = 9524/10000$ with excess $\ge 1/20000$, uniform $\Delta_\ell(P) < \kappa_\ell/2$, and $s_{A,\ell} - \kappa_\ell > 7/10$.
 - `FanPoisson.lean` (5 checks): Sub-unit Paley–Zygmund lower bound, multiplicity-cap counting, `countPos <= listSum`, sum-of-squares domination $\sum L_j^2 \le (\sum L_j)^2$, and upper-triangular pivot peeling.
 - `GridConvexity.lean` (5 checks): Exact $k$-subset double-counting identity, strict integer and rational power convexity ($\gamma > 1$ impossibility), and exact 2D `SWAP = I - 2S` singlet identity.
 - `ResultantEntropy.lean` (4 checks): One-line Resultant–Entropy $k = 2$ floor, weighted-average cosine ceiling, integer power superadditivity, and prime-$2$ cosine maximality.

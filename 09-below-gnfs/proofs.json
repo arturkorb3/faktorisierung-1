@@ -1,7 +1,7 @@
 {
   "title": "Complete integer factorization strictly below the heuristic GNFS constant (64/9)^(1/3) under RH and Dirichlet GRH: two-tier multi-field OneNorm cascade, independent-fan Poisson collapse, and universal grid-contraction obstructions",
   "reference": "https://arturkorb3.github.io/faktorisierung-1/09-below-gnfs/below-gnfs.pdf",
-  "pdf_sha256": "987ce15bbc80f6ba7cda43407fb2a66b007b84649ee0fb884c44e17f8d628551",
+  "pdf_sha256": "37291ff58d4ba5708bf52d8b53fb43f9ec2465570aaecfdcc0e957756e0b648e",
   "modules": [
     "ScheduleMargins",
     "FanPoisson",
@@ -13,9 +13,14 @@
     "ScheduleMargins.threshold_rate_cube_lt_gnfs",
     "ScheduleMargins.main_vandermonde_margin_pos",
     "ScheduleMargins.main_mesh_margin_pos",
+    "ScheduleMargins.main_rs1_margin_pos",
+    "ScheduleMargins.main_rs2_margin_pos",
     "ScheduleMargins.main_low_fixedpoint_pos",
+    "ScheduleMargins.main_low_gap_pos",
     "ScheduleMargins.main_low_energy_pos",
+    "ScheduleMargins.main_overheads_lt_budget",
     "ScheduleMargins.phase2_terminal_cost_lt_A",
+    "ScheduleMargins.phase2_chi_gt_nine_tenths",
     "ScheduleMargins.phase2_slope_lt_half",
     "ScheduleMargins.phase2_mesh_gt_six_fifths",
     "ScheduleMargins.phase3_ladder_verified",

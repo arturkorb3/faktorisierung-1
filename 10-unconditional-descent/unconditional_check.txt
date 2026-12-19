@@ -1,16 +1,17 @@
 1. Exact rational unconditional schedules (Theorem 2, zero RH, zero GRH):
-   [Headline: Gaussian + 28c + streamed] C = 6.03 (-57.2% vs 14.1):
-     sep=0.9636<1, lo_gap=0.9936>0, mean_gap=0.3271>0, dir=6.0275<C
-     s=1.2390, vA_hi=1.4560, cube_coord=+0.001564>0, cube_alg=+0.165406>0
-   [Uniform-box + 28c + streamed] C = 7.39 (-47.6% vs 14.1):
-     sep=0.9569<1, lo_gap=4.8669>0, mean_gap=0.2476>0, dir=7.3828<C
-     s=1.5060, vA_hi=1.8093, cube_coord=+0.004760>0, cube_alg=+0.126763>0
-   [Gaussian + Cureton-Thorner + streamed] C = 5.48 (-61.1% vs 14.1):
-     sep=0.9772<1, lo_gap=1.4609>0, mean_gap=0.0015>0, dir=5.2711<C
-     s=1.1287, vA_hi=1.5707, cube_coord=+0.000640>0, cube_alg=+0.017260>0
-   [Ultra-conserv. Uniform + 28c + U14.1 copy] C = 9.83 (-30.3% vs 14.1):
-     sep=0.9569<1, lo_gap=4.8669>0, mean_gap=0.2476>0, dir=9.8228<C
-     s=1.5060, vA_hi=1.8093, cube_coord=+0.107205>0, cube_alg=+0.239326>0
+   [Headline: Gaussian + strict B.3 + 28c + streamed] C = 6.29 (-55.4% vs 14.1):
+     4R0=0.769<1, sep=0.9447<1, mesh=2.2104, lo_gap=2.4132>0, mean_gap=12.0615>0, dir=6.2792<C
+     s=1.2907, vA_hi=1.6207, cube_coord=+0.002093>0, cube_alg=+0.023407>0
+   [Pure Uniform-box (U14.1, zero B.3) + 28c + streamed] C = 7.29 (-48.3% vs 14.1):
+     4R0=0.625<1, sep=0.6280<1, mesh=1.8748, lo_gap=1.1923>0, mean_gap=0.4110>0, dir=7.2800<C
+     s=1.4973, vA_hi=1.9740, cube_coord=+0.001710>0, cube_alg=+0.074387>0
+   [Ultra-conserv. Uniform + 28c + U14.1 copy (zero B.3)] C = 8.72 (-38.2% vs 14.1):
+     4R0=0.417<1, sep=0.5233<1, mesh=1.7937, lo_gap=0.4748>0, mean_gap=2.2195>0, dir=8.7025<C
+     s=1.7960, vA_hi=2.2507, cube_coord=+0.000636>0, cube_alg=+0.199393>0
+   Separate conditional extension (assuming Cureton-Thorner 2610.00200v2):
+   [Extension: Gaussian + strict B.3 + Cureton-Thorner] C = 5.32 (-62.3% vs 14.1):
+     4R0=0.645<1, sep=0.9382<1, mesh=2.2105, lo_gap=0.2317>0, mean_gap=0.9775>0, dir=5.3012<C
+     s=1.0947, vA_hi=1.6520, cube_coord=+0.001012>0, cube_alg=+0.004271>0
 2. Twisted-Class One-Norm finite audit (Theorem 1):
    |K_0|=59, max conflict deg=1 (<=1), |K_indep|=52 (>=|K_0|/2)
    Schur bound on (500,1000] (73 primes): sum|S_k|^2=3844 <= R*|P|=35916, rel RMS=0.1178

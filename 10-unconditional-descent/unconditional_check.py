@@ -1,14 +1,17 @@
 """Reproducible exact rational and numerical checks for Preprint X (10-unconditional-descent).
 
 Python 3.10+, standard library only. Verifies:
-1. All three unconditional (zero RH, zero GRH, zero LPP on Y_0 / Y_1) single-scale
-   Twisted-Class split high/low schedules in exact Fraction arithmetic:
-   - Headline (Gaussian + conservative 28c probe + streamed Hensel): C = 6.03 (-57.2% vs. 14.1)
-   - Uniform-box (U14.1 uniform windows + 28c probe + streamed):     C = 7.39 (-47.6% vs. 14.1)
-   - Sharpened (Gaussian + Cureton-Thorner probe + streamed):        C = 5.48 (-61.1% vs. 14.1)
-   plus the ultra-conservative non-streamed U14.1 frame-copy audit (C = 9.83, -30.3%).
-2. Concrete finite tests of the Landau-Page matching elimination, Schur-Gershgorin
-   twisted-character second moment, and Twisted-Class Private Switch in Z[sqrt(-3*k*N)].
+1. All three classical unconditional (zero RH, zero GRH, zero LPP on Y_0 / Y_1) single-scale
+   Twisted-Class split high/low schedules in exact Fraction arithmetic, enforcing all U14.1
+   range guards (4*R_0 < 1, v_hi/kappa < 1, 4*R_1 < v_hi/kappa, (5*v_hi + 1)*R_1 < 1) and
+   strict OneNorm Lemma B.3 lattice mesh (> 2.2) whenever Gaussian sampling is used:
+   - Headline (Gaussian + strict B.3 + 28c + streamed Hensel): C = 6.29 (-55.4% vs. 14.1)
+   - Pure Uniform-box (U14.1 windows, zero B.3 + 28c + stream): C = 7.29 (-48.3% vs. 14.1)
+   - Non-streamed Uniform-box (U14.1 copy charges, zero B.3):   C = 8.72 (-38.2% vs. 14.1)
+   plus the separate conditional extension assuming Cureton-Thorner (2610.00200v2):
+   - Extension (Gaussian + strict B.3 + Cureton-Thorner):       C = 5.32 (-62.3% vs. 14.1)
+2. Concrete finite tests of Landau-Page matching elimination, Schur-Gershgorin
+   twisted-character second moment, principal-genus even pairing, and Twisted-Class Private Switch.
 """
 from fractions import Fraction
 import math
@@ -19,13 +22,18 @@ def verify_schedule(
     v_hi: Fraction, a_hi: Fraction, a_lo: Fraction, s_ex: Fraction,
     use_gaussian: bool, include_28c: bool, conservative_copy: bool = False,
 ) -> None:
-    assert v_hi > 2 and kappa > v_hi and a_hi > v_hi
+    assert v_hi > 2 and kappa > v_hi and a_hi > v_hi and kappa > 2
     r_star = (1 + v_hi / (2 * kappa)) / (3 * A * c)
     v_bot = 2 + s_ex
     assert s_ex >= Fraction(101, 100) and 2 * s_ex * A > r_star
+    R0 = Fraction(1, 2) / kappa
     R1 = v_hi / (2 * kappa * a_hi)
+    assert 4 * R0 < 1 and 4 * R1 < v_hi / kappa
     sep = (5 * v_hi + 1) * R1
     assert sep < 1
+    mesh = 1 + v_hi / kappa + v_bot * A * (c ** 2)
+    if use_gaussian:
+        assert mesh > Fraction(11, 5), f"OneNorm B.3 mesh failed: {float(mesh)}"
     eta_m = ((1 + v_hi / kappa) if use_gaussian else (3 + v_hi / kappa + 2 * v_hi / (kappa * a_hi))) / (c ** 3)
     lo_gap = (a_lo - v_bot) * A / c - eta_m
     assert lo_gap > 0
@@ -48,7 +56,7 @@ def verify_schedule(
     assert dmax < C
     save = 100.0 * (14.1 - float(C)) / 14.1
     print(f"   [{label}] C = {float(C):.2f} (-{save:4.1f}% vs 14.1):")
-    print(f"     sep={float(sep):.4f}<1, lo_gap={float(lo_gap):.4f}>0, mean_gap={float(mean_gap):.4f}>0, dir={float(dmax):.4f}<C")
+    print(f"     4R0={float(4*R0):.3f}<1, sep={float(sep):.4f}<1, mesh={float(mesh):.4f}, lo_gap={float(lo_gap):.4f}>0, mean_gap={float(mean_gap):.4f}>0, dir={float(dmax):.4f}<C")
     print(f"     s={float(s):.4f}, vA_hi={float(vA_hi):.4f}, cube_coord={float(cube_coord):+.6f}>0, cube_alg={float(cube_alg):+.6f}>0")
 
 
@@ -153,28 +161,29 @@ def check_twisted_engine() -> None:
 if __name__ == "__main__":
     print("1. Exact rational unconditional schedules (Theorem 2, zero RH, zero GRH):")
     verify_schedule(
-        "Headline: Gaussian + 28c + streamed",
-        Fraction(603, 100), Fraction(98, 100), Fraction(21, 100), Fraction(37, 10),
-        Fraction(401, 200), Fraction(31, 10), Fraction(39, 1), Fraction(111, 100),
+        "Headline: Gaussian + strict B.3 + 28c + streamed",
+        Fraction(629, 100), Fraction(110, 100), Fraction(22, 100), Fraction(26, 10),
+        Fraction(401, 200), Fraction(45, 10), Fraction(42, 1), Fraction(625, 100),
         use_gaussian=True, include_28c=True, conservative_copy=False,
     )
     verify_schedule(
-        "Uniform-box + 28c + streamed",
-        Fraction(739, 100), Fraction(122, 100), Fraction(26, 100), Fraction(33, 10),
-        Fraction(401, 200), Fraction(35, 10), Fraction(52, 1), Fraction(101, 100),
+        "Pure Uniform-box (U14.1, zero B.3) + 28c + streamed",
+        Fraction(729, 100), Fraction(122, 100), Fraction(26, 100), Fraction(32, 10),
+        Fraction(401, 200), Fraction(55, 10), Fraction(50, 1), Fraction(101, 100),
         use_gaussian=False, include_28c=True, conservative_copy=False,
     )
     verify_schedule(
-        "Gaussian + Cureton-Thorner + streamed",
-        Fraction(548, 100), Fraction(80, 100), Fraction(34, 100), Fraction(29, 10),
-        Fraction(401, 200), Fraction(39, 10), Fraction(22, 1), Fraction(109, 100),
-        use_gaussian=True, include_28c=False, conservative_copy=False,
-    )
-    verify_schedule(
-        "Ultra-conserv. Uniform + 28c + U14.1 copy",
-        Fraction(983, 100), Fraction(122, 100), Fraction(26, 100), Fraction(33, 10),
-        Fraction(401, 200), Fraction(35, 10), Fraction(52, 1), Fraction(101, 100),
+        "Ultra-conserv. Uniform + 28c + U14.1 copy (zero B.3)",
+        Fraction(872, 100), Fraction(130, 100), Fraction(31, 100), Fraction(48, 10),
+        Fraction(401, 200), Fraction(44, 10), Fraction(32, 1), Fraction(101, 100),
         use_gaussian=False, include_28c=True, conservative_copy=True,
+    )
+    print("   Separate conditional extension (assuming Cureton-Thorner 2610.00200v2):")
+    verify_schedule(
+        "Extension: Gaussian + strict B.3 + Cureton-Thorner",
+        Fraction(532, 100), Fraction(64, 100), Fraction(44, 100), Fraction(31, 10),
+        Fraction(401, 200), Fraction(38, 10), Fraction(18, 1), Fraction(255, 100),
+        use_gaussian=True, include_28c=False, conservative_copy=False,
     )
     check_twisted_engine()
     print("ALL CHECKS PASSED.")

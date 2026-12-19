@@ -123,4 +123,66 @@ theorem half_success_from_pairing {α : Type} (ok : α → Bool) (l : List α)
   have hsum := countPred_add_neg ok l
   omega
 
+/-- Distinct split primes `p1 != p2` with `p1 * p2 < D` (`D = 3 * k * N`) cannot equal
+    the norm `x^2 + D * y^2` of any principal ideal in `Z[sqrt(-3*k*N)]`.
+    Hence all split primes in `[L_k/4, L_k/2]` lie in pairwise distinct ideal classes
+    modulo conjugation, yielding `h(-12*k*N) >= (1/2) * #split_primes`. -/
+theorem distinct_split_prime_classes (p1 p2 D : Nat) (x y : Int)
+    (h1 : 1 < p1) (hne : p1 ≠ p2)
+    (hirr1 : ∀ d, d ∣ p1 → d = 1 ∨ d = p1)
+    (hirr2 : ∀ d, d ∣ p2 → d = 1 ∨ d = p2)
+    (hsmall : p1 * p2 < D) :
+    x * x + Int.ofNat D * (y * y) ≠ Int.ofNat (p1 * p2) := by
+  intro heq
+  by_cases hy : y = 0
+  · subst hy
+    have hsq : x.natAbs * x.natAbs = p1 * p2 := by
+      have hx : x * x = Int.ofNat (x.natAbs * x.natAbs) := by
+        rw [← Int.natAbs_mul_self]; rfl
+      have h0 : x * x + Int.ofNat D * (0 * 0) = x * x := by omega
+      rw [h0, hx] at heq
+      exact Int.ofNat.inj heq
+    -- Show `p1 ∣ x.natAbs` since `p1` is irreducible and `p1 ∣ x.natAbs * x.natAbs`.
+    have hdiv_sq : p1 ∣ x.natAbs * x.natAbs := ⟨p2, hsq⟩
+    have hgcd : Nat.gcd p1 x.natAbs = 1 ∨ Nat.gcd p1 x.natAbs = p1 :=
+      hirr1 _ (Nat.gcd_dvd_left p1 x.natAbs)
+    have hp1_div_x : p1 ∣ x.natAbs := by
+      rcases hgcd with hcop | hdiv
+      · have hcop2 : Nat.gcd p1 (x.natAbs * x.natAbs) = 1 :=
+          Nat.Coprime.mul_right hcop hcop
+        have h1eq : p1 ∣ 1 := by
+          rw [← hcop2]
+          exact Nat.dvd_gcd (Nat.dvd_refl p1) hdiv_sq
+        have hle : p1 ≤ 1 := Nat.le_of_dvd (by omega) h1eq
+        omega
+      · rw [← hdiv]
+        exact Nat.gcd_dvd_right p1 x.natAbs
+    rcases hp1_div_x with ⟨m, hm⟩
+    rw [hm] at hsq
+    have hcancel : p1 * (m * m) = p2 := by
+      have hre : p1 * m * (p1 * m) = p1 * (p1 * (m * m)) := by
+        rw [Nat.mul_assoc, Nat.mul_left_comm m p1 m, ← Nat.mul_assoc]
+      rw [hre] at hsq
+      exact Nat.eq_of_mul_eq_mul_left (by omega : 0 < p1) hsq
+    have hp1_div_p2 : p1 ∣ p2 := ⟨m * m, hcancel.symm⟩
+    rcases hirr2 p1 hp1_div_p2 with h1' | heq'
+    · omega
+    · exact hne heq'
+  · have hypos : 1 ≤ y.natAbs := Nat.pos_of_ne_zero (Int.natAbs_ne_zero.mpr hy)
+    have hy2 : 1 ≤ y * y := by
+      have hysq : y * y = Int.ofNat (y.natAbs * y.natAbs) := by
+        rw [← Int.natAbs_mul_self]; rfl
+      rw [hysq]
+      have : 1 ≤ y.natAbs * y.natAbs := Nat.mul_le_mul hypos hypos
+      exact Int.ofNat_le.mpr this
+    have hx0 : 0 ≤ x * x := by
+      have hxsq : x * x = Int.ofNat (x.natAbs * x.natAbs) := by
+        rw [← Int.natAbs_mul_self]; rfl
+      rw [hxsq]; exact Int.natCast_nonneg _
+    have hDy : Int.ofNat D ≤ Int.ofNat D * (y * y) := by
+      have := Int.mul_le_mul_of_nonneg_left hy2 (Int.natCast_nonneg D)
+      simpa using this
+    have hlt : Int.ofNat (p1 * p2) < Int.ofNat D := Int.ofNat_lt.mpr hsmall
+    omega
+
 end PrivateSwitch

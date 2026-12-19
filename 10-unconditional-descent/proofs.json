@@ -1,7 +1,7 @@
 {
-  "title": "Unconditional Las Vegas integer factorization in expected time L_N[1/3, 6.03]: Landau-Page twisted-class one-norm reduction, split high/low multilevel descent, and exact rational schedules",
+  "title": "Unconditional Las Vegas integer factorization in expected time L_N[1/3, 6.29]: Landau-Page twisted-class one-norm reduction, split high/low multilevel descent, and exact rational schedules",
   "reference": "https://arturkorb3.github.io/faktorisierung-1/10-unconditional-descent/unconditional-descent.pdf",
-  "pdf_sha256": "5b1986154f96f1f3151dc45b110b816b15e5a3810e9904042631e220f32698a3",
+  "pdf_sha256": "7102e0fc00ee4f4a0f4bc0a30be0db147ab9be26364e8c08d8b5e3eaa22f1001",
   "modules": [
     "TwistedMatching",
     "SchurSpectral",
@@ -17,29 +17,32 @@
     "SchurSpectral.sumNat_swap",
     "SchurSpectral.schur_gershgorin_quadratic_bound",
     "SchurSpectral.markov_count_le_sum",
+    "SchurSpectral.principal_genus_pairing_lower",
     "PrivateSwitch.ideal_gen1_sq",
     "PrivateSwitch.ideal_gen1_gen2",
     "PrivateSwitch.ideal_gen2_sq",
     "PrivateSwitch.private_switch_flip_mod_u",
     "PrivateSwitch.private_switch_keep_mod_v",
     "PrivateSwitch.half_success_from_pairing",
-    "UnconditionalSchedule.headline_603_verified",
-    "UnconditionalSchedule.uniform_739_verified",
-    "UnconditionalSchedule.cureton_thorner_548_verified",
-    "UnconditionalSchedule.all_three_cut_brox_141_sharply"
+    "PrivateSwitch.distinct_split_prime_classes",
+    "UnconditionalSchedule.headline_629_verified",
+    "UnconditionalSchedule.uniform_729_verified",
+    "UnconditionalSchedule.uniform_copy_872_verified",
+    "UnconditionalSchedule.extension_ct_532_verified",
+    "UnconditionalSchedule.all_four_cut_brox_141_sharply"
   ],
   "focus": [
     "TwistedMatching.landau_page_conflict_degree_le_one",
     "TwistedMatching.matching_independent_set_ge_half",
     "SchurSpectral.schur_gershgorin_quadratic_bound",
-    "SchurSpectral.markov_count_le_sum",
+    "SchurSpectral.principal_genus_pairing_lower",
     "PrivateSwitch.ideal_gen1_sq",
-    "PrivateSwitch.ideal_gen1_gen2",
-    "PrivateSwitch.ideal_gen2_sq",
+    "PrivateSwitch.distinct_split_prime_classes",
     "PrivateSwitch.private_switch_flip_mod_u",
     "PrivateSwitch.private_switch_keep_mod_v",
-    "UnconditionalSchedule.headline_603_verified",
-    "UnconditionalSchedule.uniform_739_verified",
-    "UnconditionalSchedule.cureton_thorner_548_verified"
+    "UnconditionalSchedule.headline_629_verified",
+    "UnconditionalSchedule.uniform_729_verified",
+    "UnconditionalSchedule.uniform_copy_872_verified",
+    "UnconditionalSchedule.extension_ct_532_verified"
   ]
 }
