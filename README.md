@@ -6,7 +6,7 @@ Project curator · [arturkorb3 (Artur Korb)](https://github.com/arturkorb3) · A
 
 [Read on GitHub Pages](https://arturkorb3.github.io/faktorisierung-1/) · [Peer feedback (Discussions)](https://github.com/arturkorb3/faktorisierung-1/discussions) · [Download all ten preprints](https://arturkorb3.github.io/faktorisierung-1/packages/Semiprimen-Preprints.zip) · [Lean supplement 1.6](https://arturkorb3.github.io/faktorisierung-1/packages/Lean-Preprints-1.6.zip) · [SHA-256 checksums](SHA256SUMS)
 
-Each package can be extracted and used by itself. The ten manuscripts cover 118 pages. The 50 Lean modules use only the standard library (`Std`). The 260 axiom checks include supporting lemmas.
+Each package can be extracted and used by itself. The ten manuscripts cover 119 pages. The 50 Lean modules use only the standard library (`Std`). The 263 axiom checks include supporting lemmas.
 
 ## I · [Deterministic integer factorization in two-thirds time and one-third space](https://arturkorb3.github.io/faktorisierung-1/01-time-space/)
 
@@ -106,7 +106,7 @@ Theorem 2(a) uses only classical effective inputs (Khale, Page, Harcos large sie
 
 ## IX · [Complete integer factorization strictly below the heuristic GNFS constant (64/9)^(1/3) under RH and Dirichlet GRH: two-tier multi-field OneNorm cascade, independent-fan Poisson collapse, and universal grid-contraction obstructions](https://arturkorb3.github.io/faktorisierung-1/09-below-gnfs/)
 
-Pushes provable expected randomized bit complexity strictly below the 1993 BLP heuristic GNFS constant `(64/9)^(1/3) ≈ 1.9230` to `L_N[1/3, 1.9050]` (exact limiting threshold `1.90381358`) by combining `K = 12` main-branch screens, a high auxiliary field, and a 16-step pure-rational Coppersmith fan whose sub-unit single-field hits concentrate doubly exponentially via Paley–Zygmund, Chernoff, and a uniform multiplicity cap `K_0 = 10`. Complemented by three unconditional structural obstructions: a universal `γ ≤ 1` convexity ceiling for all `D`-dimensional signed grid clique contractions, a one-line Resultant–Entropy `k = 2` floor, and saddle-point LSH/cosine collapse.
+Pushes provable expected randomized bit complexity strictly below the 1993 BLP heuristic GNFS constant `(64/9)^(1/3) ≈ 1.9230` to `L_N[1/3, 1.9050]` (exact limiting threshold `1.90381358`) by combining `K = 12` main-branch screens, a high auxiliary field, and a 16-step pure-rational Coppersmith fan whose sub-unit single-field hits concentrate with exponentially small per-base failure probability `exp(−e^(ζ₀H)/16) + e^(−5H)` via Paley–Zygmund, Chernoff, and a uniform multiplicity cap `K_0 = 10`. Complemented by three unconditional structural obstructions: a universal `γ ≤ 1` convexity ceiling for all rank-conserving `D`-dimensional signed grid clique contractions, a one-line Resultant–Entropy `k = 2` floor, and saddle-point LSH/cosine collapse.
 
 Theorems 1–2 assume RH, Dirichlet GRH, and Brown's `OneNorm` (`2612.02791v1`) analytic infrastructure in the standard RAM bit model; Theorem 3's three obstructions are unconditional.
 
@@ -124,7 +124,7 @@ Classical unconditional schedules (`6.29`, `7.29`, `8.72`) use zero RH, zero GRH
 
 [PDF](https://arturkorb3.github.io/faktorisierung-1/10-unconditional-descent/unconditional-descent.pdf) · [Package](https://arturkorb3.github.io/faktorisierung-1/packages/Preprint-X.zip) · [Guide and reproduction](10-unconditional-descent/README.md) · [Typst](10-unconditional-descent/paper.typ) · [Lean 1.0](https://arturkorb3.github.io/faktorisierung-1/packages/Preprint-X-Lean-1.0.zip) · [Statements](10-unconditional-descent/statements.txt) · [Audit](10-unconditional-descent/lean-report.txt)
 
-**Checked in Lean.** Four modules (21 axiom checks) certify Landau–Page conflict degree `≤ 1` and greedy independent set `≥ |V|/2`, discrete Schur–Gershgorin symmetric Gram bounds, Markov counting, principal-genus Cauchy–Schwarz pairing, exact `ℤ[√(−3kuv)]` ideal identities `U² = (g)`, distinct split-prime ideal classes, private-switch pairing `≥ 1/2`, and all 20 exact rational inequalities (including `4R_0 < 1`, strict B.3 mesh `> 11/5` on Gaussian schedules, and cube recursion margins) for `6.29`, `7.29`, `8.72`, and `5.32`.
+**Checked in Lean.** Four modules (24 axiom checks) certify Landau–Page conflict degree `≤ 1` and greedy independent set `≥ |V|/2`, discrete Schur–Gershgorin symmetric Gram bounds, Markov counting, principal-genus Cauchy–Schwarz pairing, capped `L²` deviation & two-draw pointwise `L∞` convolution, exact `ℤ[√(−3kuv)]` ideal identities `U² = (g)`, distinct split-prime ideal classes, unweighted & weighted `(1 − Δ)/2` private-switch pairing, and all 20 exact rational inequalities (including `4R_0 < 1`, strict B.3 mesh `> 11/5` on Gaussian schedules, and cube recursion margins) for `6.29`, `7.29`, `8.72`, and `5.32`.
 
 **Still open in Lean.** Analytic character-sum bounds (Page, Davenport, Rosser–Iwaniec), `KeyBreak`/`U14.1` smoothness and lattice-sampling theorems, and bit-cost accounting remain outside the checked proof.
 

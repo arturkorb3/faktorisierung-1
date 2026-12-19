@@ -185,4 +185,17 @@ theorem distinct_split_prime_classes (p1 p2 D : Nat) (x y : Int)
     have hlt : Int.ofNat (p1 * p2) < Int.ofNat D := Int.ofNat_lt.mpr hsmall
     omega
 
+/-- Weighted Private Switch pairing bound under pointwise `(1 ± Delta)` uniformity:
+    if every failure in a fixed public fiber `{x : x^2 = J}` is paired via the involution
+    `x ↦ x * U` with a distinct success whose weight obeys `lo * w(x) ≤ hi * w(x * U)`
+    (e.g. `lo = 1 - Delta`, `hi = 1 + Delta`), then the total success weight `W_ok` and
+    failure weight `W_fail` satisfy `lo * W_fail ≤ hi * W_ok`, and hence
+    `(lo + hi) * W_ok ≥ lo * (W_ok + W_fail)` (i.e. conditional split probability `≥ (1 - Delta)/2`,
+    independent of how rare the public event `J` is!). -/
+theorem weighted_half_success_from_pairing (lo hi W_ok W_fail : Nat)
+    (hpair : lo * W_fail ≤ hi * W_ok) :
+    lo * (W_ok + W_fail) ≤ (lo + hi) * W_ok := by
+  rw [Nat.mul_add, Nat.add_mul]
+  omega
+
 end PrivateSwitch

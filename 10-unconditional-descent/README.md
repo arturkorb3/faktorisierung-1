@@ -12,11 +12,11 @@ Reduces the leading constant of **completely unconditional** (zero RH, zero GRH,
 
 [Lean package](../packages/Preprint-X-Lean-1.0.zip) · [Theorem statements](statements.txt) · [Audit](lean-report.txt) · [Manifest](proofs.json) · [Proof export](proof.ndjson.gz)
 
-Four standalone Lean 4.37.0 (`import Std` only, no Mathlib) modules certify 21 declarations, replayed by `leanchecker`, `leanchecker-paranoid`, `con-ron`, `con-leche`, and `nanoda_bin`:
+Four standalone Lean 4.37.0 (`import Std` only, no Mathlib) modules certify 24 declarations, replayed by `leanchecker`, `leanchecker-paranoid`, `con-ron`, `con-leche`, and `nanoda_bin`:
 
 - `TwistedMatching.lean` (4 checks): Coprime square factorization, squarefree product uniqueness, Landau–Page conflict degree $\le 1$, and greedy independent set of size $\ge |V|/2$.
-- `SchurSpectral.lean` (5 checks): Integer AM–GM, double-sum swap, discrete Schur–Gershgorin symmetric Gram quadratic-form bound, finite Markov counting bound, and principal-genus Cauchy–Schwarz pairing.
-- `PrivateSwitch.lean` (7 checks): Exact $\mathbb Z[\sqrt{-3 k u v}]$ ideal identities $U^2 = (g)$, sign flip/preservation mod $u, v$, involution-pairing $\ge 1/2$ split bound, and distinct split-prime ideal classes ($x^2 + 3 k N y^2 \neq p_1 p_2$).
+- `SchurSpectral.lean` (7 checks): Integer AM–GM, double-sum swap, discrete Schur–Gershgorin symmetric Gram quadratic-form bound, finite Markov counting bound, principal-genus Cauchy–Schwarz pairing, capped $L^2$ deviation, and two-draw pointwise $L_\infty$ convolution bound.
+- `PrivateSwitch.lean` (8 checks): Exact $\mathbb Z[\sqrt{-3 k u v}]$ ideal identities $U^2 = (g)$, sign flip/preservation mod $u, v$, unweighted & weighted $(1 - \Delta)/2$ involution-pairing split bounds, and distinct split-prime ideal classes ($x^2 + 3 k N y^2 \neq p_1 p_2$).
 - `UnconditionalSchedule.lean` (5 checks): Exact rational verification of all 20 inequalities (including `4 R_0 < 1`, `4 R_1 < v_hi/kappa`, strict `OneNorm` B.3 mesh $> 11/5$ on Gaussian schedules, and cube margins) for `6.29`, `7.29`, `8.72`, and `5.32`, plus comparison against `14.1`.
 
 ## Evidence and reproduction

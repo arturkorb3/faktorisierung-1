@@ -12,6 +12,12 @@ SchurSpectral.schur_gershgorin_quadratic_bound {α : Type} (idx : List α) (G : 
     R * SchurSpectral.sumNat (List.map (fun i => (y i).natAbs * (y i).natAbs) idx)
 SchurSpectral.principal_genus_pairing_lower (L : List Nat) :
   SchurSpectral.sumNat L * SchurSpectral.sumNat L ≤ L.length * SchurSpectral.sumNat (List.map (fun x => x * x) L)
+SchurSpectral.two_draw_l2_cap_bound (p : List Nat) (M : Nat) (hcap : ∀ (x : Nat), x ∈ p → x ≤ M) :
+  have h := p.length;
+  have Z := SchurSpectral.sumNat p;
+  SchurSpectral.sumSqInt (List.map (fun x => Int.ofNat (h * x) - Int.ofNat Z) p) + h * Z * Z ≤ h * h * M * Z
+SchurSpectral.two_draw_convolution_linf_step (a b : List Int) :
+  a.length = b.length → 2 * (SchurSpectral.dotInt a b).natAbs ≤ SchurSpectral.sumSqInt a + SchurSpectral.sumSqInt b
 PrivateSwitch.ideal_gen1_sq (k u v : Int) :
   have D := -3 * k * u * v;
   have e1 := { re := u, im := 1 };
@@ -20,6 +26,8 @@ PrivateSwitch.ideal_gen1_sq (k u v : Int) :
 PrivateSwitch.distinct_split_prime_classes (p1 p2 D : Nat) (x y : Int) (h1 : 1 < p1) (hne : p1 ≠ p2)
   (hirr1 : ∀ (d : Nat), d ∣ p1 → d = 1 ∨ d = p1) (hirr2 : ∀ (d : Nat), d ∣ p2 → d = 1 ∨ d = p2) (hsmall : p1 * p2 < D) :
   x * x + Int.ofNat D * (y * y) ≠ Int.ofNat (p1 * p2)
+PrivateSwitch.weighted_half_success_from_pairing (lo hi W_ok W_fail : Nat) (hpair : lo * W_fail ≤ hi * W_ok) :
+  lo * (W_ok + W_fail) ≤ (lo + hi) * W_ok
 PrivateSwitch.private_switch_flip_mod_u (k u v : Int) : u + 3 * k * v + (u - 3 * k * v) = 2 * u
 PrivateSwitch.private_switch_keep_mod_v (k u v : Int) : u + 3 * k * v - (u - 3 * k * v) = 6 * k * v
 UnconditionalSchedule.headline_629_verified :

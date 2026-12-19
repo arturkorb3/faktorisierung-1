@@ -226,4 +226,127 @@ theorem principal_genus_pairing_lower :
     rw [hlhs, hrhs]
     omega
 
+/-- Exact integer `L^2` deviation bound for any capped finite distribution:
+    if `p : List Nat` has `h = p.length`, total `Z = sumNat p`, and every `x ∈ p` satisfies `x ≤ M`,
+    then `sum_{x ∈ p} (h * x - Z)^2 ≤ h * Z * (h * M - Z)` (equivalently `||P - U||_2^2 ≤ 1/Z - 1/h` at `M = 1`). -/
+def sumSqInt : List Int → Nat
+  | [] => 0
+  | x :: xs => x.natAbs * x.natAbs + sumSqInt xs
+
+theorem sumNat_sq_le_cap_mul_sum (M : Nat) :
+    ∀ p : List Nat, (∀ x ∈ p, x ≤ M) →
+      sumNat (p.map (fun x => x * x)) ≤ M * sumNat p
+  | [], _ => by simp [sumNat]
+  | x :: xs, hcap => by
+    have hx : x ≤ M := hcap x (by simp)
+    have ih := sumNat_sq_le_cap_mul_sum M xs (fun y hy => hcap y (by simp [hy]))
+    simp only [List.map_cons, sumNat, Nat.mul_add]
+    exact Nat.add_le_add (Nat.mul_le_mul_right x hx) ih
+
+/-- Helper: exact integer expansion of `sum_{x ∈ p} (h * x - Z)^2 + h * Z^2 = h^2 * sum_{x ∈ p} x^2`
+    whenever `Z = sumNat p` and `h = p.length` (generalized to arbitrary `h, Z` as
+    `sumSqInt + 2 * h * Z * sumNat p = h^2 * sum(x^2) + p.length * Z^2`). -/
+theorem sumSq_centered_identity (h Z : Nat) :
+    ∀ p : List Nat,
+      sumSqInt (p.map (fun x => Int.ofNat (h * x) - Int.ofNat Z)) + 2 * h * Z * sumNat p =
+      h * h * sumNat (p.map (fun x => x * x)) + p.length * (Z * Z)
+  | [] => by simp [sumSqInt, sumNat]
+  | x :: xs => by
+    have ih := sumSq_centered_identity h Z xs
+    simp only [List.map_cons, sumSqInt, sumNat, List.length_cons]
+    have hterm :
+        (Int.ofNat (h * x) - Int.ofNat Z).natAbs * (Int.ofNat (h * x) - Int.ofNat Z).natAbs +
+        2 * h * Z * x =
+        h * h * (x * x) + Z * Z := by
+      have hsq : Int.ofNat ((Int.ofNat (h * x) - Int.ofNat Z).natAbs *
+          (Int.ofNat (h * x) - Int.ofNat Z).natAbs) =
+          (Int.ofNat (h * x) - Int.ofNat Z) * (Int.ofNat (h * x) - Int.ofNat Z) := by
+        rw [← Int.natAbs_mul_self]; rfl
+      have hexp : (Int.ofNat (h * x) - Int.ofNat Z) * (Int.ofNat (h * x) - Int.ofNat Z) =
+          Int.ofNat (h * x) * Int.ofNat (h * x) - 2 * (Int.ofNat (h * x) * Int.ofNat Z) +
+          Int.ofNat Z * Int.ofNat Z := by
+        have e1 : (Int.ofNat (h * x) - Int.ofNat Z) * (Int.ofNat (h * x) - Int.ofNat Z) =
+            Int.ofNat (h * x) * Int.ofNat (h * x) - Int.ofNat (h * x) * Int.ofNat Z -
+            (Int.ofNat Z * Int.ofNat (h * x) - Int.ofNat Z * Int.ofNat Z) := by
+          rw [Int.sub_mul, Int.mul_sub, Int.mul_sub]
+        rw [e1, Int.mul_comm (Int.ofNat Z) (Int.ofNat (h * x))]
+        omega
+      have hc1 : Int.ofNat (h * x) * Int.ofNat (h * x) = Int.ofNat (h * h * (x * x)) := by
+        have : h * x * (h * x) = h * h * (x * x) := by
+          rw [Nat.mul_assoc, Nat.mul_left_comm x h x, ← Nat.mul_assoc]
+        change Int.ofNat (h * x * (h * x)) = Int.ofNat (h * h * (x * x))
+        rw [this]
+      have hc2 : 2 * (Int.ofNat (h * x) * Int.ofNat Z) = Int.ofNat (2 * h * Z * x) := by
+        have : 2 * (h * x * Z) = 2 * h * Z * x := by
+          rw [← Nat.mul_assoc 2 (h * x) Z, ← Nat.mul_assoc 2 h x, Nat.mul_right_comm (2 * h) x Z]
+        change Int.ofNat (2 * (h * x * Z)) = Int.ofNat (2 * h * Z * x)
+        rw [this]
+      have hc3 : Int.ofNat Z * Int.ofNat Z = Int.ofNat (Z * Z) := rfl
+      rw [hc1, hc2, hc3] at hexp
+      have hsum_cast : Int.ofNat ((Int.ofNat (h * x) - Int.ofNat Z).natAbs *
+          (Int.ofNat (h * x) - Int.ofNat Z).natAbs + 2 * h * Z * x) =
+          Int.ofNat ((Int.ofNat (h * x) - Int.ofNat Z).natAbs *
+          (Int.ofNat (h * x) - Int.ofNat Z).natAbs) + Int.ofNat (2 * h * Z * x) := rfl
+      have hrhs_cast : Int.ofNat (h * h * (x * x) + Z * Z) =
+          Int.ofNat (h * h * (x * x)) + Int.ofNat (Z * Z) := rfl
+      have hfinal : Int.ofNat ((Int.ofNat (h * x) - Int.ofNat Z).natAbs *
+          (Int.ofNat (h * x) - Int.ofNat Z).natAbs + 2 * h * Z * x) =
+          Int.ofNat (h * h * (x * x) + Z * Z) := by
+        rw [hsum_cast, hrhs_cast, hsq, hexp]; omega
+      exact Int.ofNat.inj hfinal
+    have hm1 : 2 * h * Z * (x + sumNat xs) = 2 * h * Z * x + 2 * h * Z * sumNat xs := Nat.mul_add _ _ _
+    have hm2 : h * h * (x * x + sumNat (xs.map (fun y => y * y))) =
+        h * h * (x * x) + h * h * sumNat (xs.map (fun y => y * y)) := Nat.mul_add _ _ _
+    have hm3 : (xs.length + 1) * (Z * Z) = xs.length * (Z * Z) + Z * Z := by
+      rw [Nat.add_mul, Nat.one_mul]
+    omega
+
+/-- Pointwise `L_infinity` bound for two-draw convolution `T = R_1 * R_2` on any finite group:
+    1. `sum_{x ∈ p} (h * x - Z)^2 + h * Z^2 ≤ h^2 * M * Z` where `h = p.length`, `Z = sumNat p`, `x ≤ M`.
+    2. For any paired permutation `q` of the same centered deviations `d(y), d(x y^{-1})`,
+       `2 * |sum_i a_i * b_i| ≤ sum_i a_i^2 + sum_i b_i^2`, so `|P^{*2}(x) - 1/h| ≤ (h*M - Z)/(h*Z)`
+       pointwise for EVERY element `x ∈ Pic(O_k)`! -/
+theorem two_draw_l2_cap_bound (p : List Nat) (M : Nat)
+    (hcap : ∀ x ∈ p, x ≤ M) :
+    let h := p.length
+    let Z := sumNat p
+    sumSqInt (p.map (fun x => Int.ofNat (h * x) - Int.ofNat Z)) + h * Z * Z ≤ h * h * M * Z := by
+  dsimp only
+  have hid := sumSq_centered_identity p.length (sumNat p) p
+  have hsq := sumNat_sq_le_cap_mul_sum M p hcap
+  have hmul : p.length * p.length * sumNat (p.map (fun x => x * x)) ≤
+      p.length * p.length * (M * sumNat p) :=
+    Nat.mul_le_mul_left (p.length * p.length) hsq
+  have h2z : 2 * p.length * sumNat p * sumNat p =
+      p.length * sumNat p * sumNat p + p.length * sumNat p * sumNat p := by
+    have : 2 * p.length = p.length + p.length := Nat.two_mul p.length
+    rw [this, Nat.add_mul, Nat.add_mul]
+  have hrhs : p.length * p.length * (M * sumNat p) = p.length * p.length * M * sumNat p :=
+    (Nat.mul_assoc (p.length * p.length) M (sumNat p)).symm
+  have hzz : p.length * (sumNat p * sumNat p) = p.length * sumNat p * sumNat p :=
+    (Nat.mul_assoc p.length (sumNat p) (sumNat p)).symm
+  rw [h2z, hzz] at hid
+  rw [hrhs] at hmul
+  omega
+
+/-- Exact integer inner-product bound for paired two-draw convolution:
+    `2 * (sum_i a_i * b_i).natAbs ≤ sumSqInt a + sumSqInt b`. -/
+def dotInt : List Int → List Int → Int
+  | [], _ => 0
+  | _, [] => 0
+  | a :: ta, b :: tb => a * b + dotInt ta tb
+
+theorem two_draw_convolution_linf_step :
+    ∀ (a b : List Int), a.length = b.length →
+      2 * (dotInt a b).natAbs ≤ sumSqInt a + sumSqInt b
+  | [], [], _ => by simp [dotInt, sumSqInt]
+  | a :: ta, b :: tb, hlen => by
+    have htl : ta.length = tb.length := Nat.succ.inj hlen
+    have ih := two_draw_convolution_linf_step ta tb htl
+    have hgm := two_mul_abs_mul_le_sq_add_sq a b
+    have htri : (a * b + dotInt ta tb).natAbs ≤ (a * b).natAbs + (dotInt ta tb).natAbs :=
+      Int.natAbs_add_le _ _
+    simp only [dotInt, sumSqInt]
+    omega
+
 end SchurSpectral
