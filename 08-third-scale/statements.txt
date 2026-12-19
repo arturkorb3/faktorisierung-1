@@ -1,0 +1,28 @@
+TruncatedSplit.small_prime_rules_out_gcd_one (p x M : Nat) (hp : 1 < p) (hpM : p ∣ M) (hpx : p ∣ x) : x.gcd M ≠ 1
+TruncatedSplit.minkowski_lp_constraints (U aY aD aH aT : Nat) (hU : 0 < U) (haY : U ≤ aY) (haD : aD = 4 * aY)
+  (haH : aD < aH) (haT : 2 * (aD + 5 * aH + U) ≤ aT) : aD + 2 * U < 2 * aH ∧ 2 * U + 8 * aH < aT ∧ 50 * U ≤ aT
+TruncatedSplit.shunia_dominates_eventually (C_hb rC_sh t S : Nat) (hS : 0 < S) (ht : rC_sh < C_hb * t) :
+  rC_sh * S < C_hb * (S * t)
+MarkCollapse.psi_upper_bound_seven_halves (z q : Int) (hq : 0 ≤ q) : 16 * z - z * z - 8 - 128 * q ≤ 56
+MarkCollapse.reverse_markov_one_over_280 (L : List Int) (hub : ∀ (x : Int), x ∈ L → x ≤ 56)
+  (hmean : 16 * ↑L.length ≤ 80 * MarkCollapse.listSum L) : ↑L.length ≤ 280 * ↑(MarkCollapse.posCount L)
+MarkCollapse.mark_collapse_unique_residue (a r z : Nat) (hz : z < r) (hcong : a % r = z % r) : z = a % r
+MarkCollapse.one_field_three_times_gnfs (kappa : Nat) :
+  9 * (192 * kappa) = 27 * (64 * kappa) ∧ 768 * kappa = 4 * (192 * kappa)
+ConstantFloor.phi_cube_global_floor (u v : Nat) :
+  432 * (u * u) * (v * v) ≤ (u + v) * ((4 * max u v + u + v) * (4 * max u v + u + v) * (4 * max u v + u + v))
+ConstantFloor.rts_constant_floor_theorem (u v alpha kappa mf : Nat) (hu : 0 < u) (hv : 0 < v) (hsupply : u + v ≤ alpha)
+  (hsmooth : 4 * (mf * mf) * kappa * alpha ≤ 9 * (u * u) * (v * v)) :
+  192 * (mf * mf) * kappa ≤ (4 * max u v + alpha) * (4 * max u v + alpha) * (4 * max u v + alpha)
+EntropyBarrier.min_entropy_lower_bound (K_out Img S D P Q : Nat) (hImg_le_K : Img ≤ K_out) (hImg_le_SD : Img ≤ S * D)
+  (hP : P ≤ Q) (hcov : Q * (K_out - Img) ≤ P * K_out) : (Q - P) * K_out ≤ Q * (S * D)
+EntropyBarrier.composition_invariance {α β γ : Type} (E : α → β → γ) (H : List (α → α)) (D : List β) (x : α) :
+  (List.flatMap (fun h => List.map (fun s => E (h x) s) D) H).length = H.length * D.length
+EntropyBarrier.keybreak_width_exceeds_one :
+  have num_rH := 2 * 39600 + 301 * 44 + 602;
+  have den := 39600;
+  2 * den < num_rH ∧ 4 * den < 2 * num_rH ∧ (num_rH + den) * 1000 ^ 3 < 265 * den * 233 ^ 3
+EntropyBarrier.vandermonde_2x2_det_bound (r1 r2 Q1 Q2 V : Int) (hV : 0 ≤ V) (hr1l : -V ≤ r1) (hr1u : r1 ≤ V)
+  (hr2l : -V ≤ r2) (hr2u : r2 ≤ V) (hQ1l : 0 ≤ Q1) (hQ1u : Q1 ≤ V) (hQ2l : 0 ≤ Q2) (hQ2u : Q2 ≤ V) :
+  -(2 * (V * V)) ≤ Q1 * r2 - Q2 * r1 ∧ Q1 * r2 - Q2 * r1 ≤ 2 * (V * V)
+EntropyBarrier.vandermonde_blowup_m16 : 2 * 6622 + 2 * 39600 < 93046 ∧ 14 * 6622 < 93046 ∧ 93046 < 15 * 6622

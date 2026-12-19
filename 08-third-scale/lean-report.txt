@@ -1,0 +1,42 @@
+Effective unconditional deterministic L[1/3] integer factorization beyond the arithmetic mean: truncated Heath-Brown splitting, mark-collapsed Xun-Zuckerman extraction, and exact constant floors
+Lean (version 4.37.0, x86_64-w64-windows-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+PASS TruncatedSplit.lean
+PASS MarkCollapse.lean
+PASS ConstantFloor.lean
+PASS EntropyBarrier.lean
+'TruncatedSplit.gcd_trichotomy_splits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TruncatedSplit.small_prime_rules_out_gcd_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TruncatedSplit.minkowski_lp_constraints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TruncatedSplit.minkowski_vs_preprint1_speedup' does not depend on any axioms
+'TruncatedSplit.shunia_dominates_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TruncatedSplit.dyadic_sum_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkCollapse.psi_upper_bound_seven_halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkCollapse.reverse_markov_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkCollapse.reverse_markov_one_over_280' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkCollapse.mark_collapse_unique_residue' depends on axioms: [propext]
+'MarkCollapse.mark_collapse_five_thirds_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkCollapse.one_field_three_times_gnfs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstantFloor.phi_cube_shift_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstantFloor.phi_cube_left_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstantFloor.phi_cube_left_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstantFloor.phi_cube_right_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstantFloor.phi_cube_global_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstantFloor.am_gm_nat_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstantFloor.rts_constant_floor_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntropyBarrier.image_list_length' depends on axioms: [propext]
+'EntropyBarrier.min_entropy_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntropyBarrier.composition_invariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntropyBarrier.keybreak_width_exceeds_one' does not depend on any axioms
+'EntropyBarrier.constant_tuple_min_size' does not depend on any axioms
+'EntropyBarrier.vandermonde_2x2_det_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntropyBarrier.vandermonde_blowup_m16' does not depend on any axioms
+PASS axiom checks for 26 declarations
+Lean export: 13847261 bytes, SHA-256 a99d783f3f983197e409a119920740c5430dd4726d2176ebe00afe927ce130b2
+PASS leanchecker (proof.ndjson) | Lean default kernel accepts the solution
+PASS leanchecker-paranoid (proof.ndjson) | Lean default kernel accepts the solution
+PASS con-ron (proof.ndjson) | con-ron: accepted 2827 declarations (--verified)
+PASS con-leche (proof.ndjson) | con-leche: accepted 2827 declarations (--verified)
+PASS nanoda_bin (proof.ndjson) | exit 0
+PASS thirdscale_check.py (reproducible numerical & finite checks)
+PASS isolated manuscript build with typst 0.15.1 (9dfd3a08)
+All requested checks passed.
