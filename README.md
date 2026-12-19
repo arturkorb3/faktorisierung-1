@@ -4,7 +4,7 @@ Ten independent preprints · Working drafts v1.0 · 19 December 2026
 
 Project curator · [arturkorb3 (Artur Korb)](https://github.com/arturkorb3) · AI-assisted mathematics. These drafts have not undergone peer review. No priority claim is made. Each paper contains its own definitions, arguments, qualifications and bibliography. The Lean supplement proves Theorem 1 of Paper III and selected finite algebraic, combinatorial and threshold results across all ten papers. It does not certify every claim in these manuscripts.
 
-[Read on GitHub Pages](https://arturkorb3.github.io/faktorisierung-1/) · [Download all ten preprints](https://arturkorb3.github.io/faktorisierung-1/packages/Semiprimen-Preprints.zip) · [Lean supplement 1.6](https://arturkorb3.github.io/faktorisierung-1/packages/Lean-Preprints-1.6.zip) · [SHA-256 checksums](SHA256SUMS)
+[Read on GitHub Pages](https://arturkorb3.github.io/faktorisierung-1/) · [Peer feedback (Discussions)](https://github.com/arturkorb3/faktorisierung-1/discussions) · [Download all ten preprints](https://arturkorb3.github.io/faktorisierung-1/packages/Semiprimen-Preprints.zip) · [Lean supplement 1.6](https://arturkorb3.github.io/faktorisierung-1/packages/Lean-Preprints-1.6.zip) · [SHA-256 checksums](SHA256SUMS)
 
 Each package can be extracted and used by itself. The ten manuscripts cover 118 pages. The 50 Lean modules use only the standard library (`Std`). The 260 axiom checks include supporting lemmas.
 
@@ -144,7 +144,7 @@ Add `--typst typst` with Typst 0.15.1 to check that the paper compiles as well. 
 
 ## About this collection
 
-The project curator set the research direction, selected the results and organized the drafts. AI systems contributed to mathematical arguments, checks and writing. Please identify a paper, version and section when [reporting a correction](https://github.com/arturkorb3/faktorisierung-1/issues). In particular, the proposed general complexity bound in Paper I awaits independent expert review.
+The project curator set the research direction, selected the results and organized the drafts. AI systems contributed to mathematical arguments, checks and writing. Critical review, bug reports and verification notes are welcome in [GitHub Discussions](https://github.com/arturkorb3/faktorisierung-1/discussions) or when [reporting a correction](https://github.com/arturkorb3/faktorisierung-1/issues) (please identify the paper, version and section). In particular, the proposed general complexity bound in Paper I and the analytic transfers in Papers IX–X await independent expert review.
 
 ## License
 
