@@ -114,5 +114,54 @@ theorem rts_constant_floor_theorem (u v alpha kappa mf : Nat)
     Nat.le_of_mul_le_mul_left hchain hpos
   exact Nat.le_trans hB3 hB3_le_A3
 
+/-- Complete Coupled Gram RTS Constant Floor Theorem (Theorem 3(b)):
+    When the Gram l1-norm retains the coupled B^2 * W^2 scaling (C_2 >= 2*(u + v)),
+    for any positive u, v and any alpha, kappa, m_f satisfying u + v <= alpha and
+    4 * m_f^2 * kappa * alpha <= 9 * u^2 * v^2, we have unconditionally:
+      8000 * m_f^2 * kappa <= 9 * (4 * (u + v) + alpha)^3,
+    i.e., 4*(u + v) + alpha >= (8000/9 * m_f^2 * kappa)^(1/3) = 5 * c_GNFS * (m_f^2 * kappa)^(1/3). -/
+theorem coupled_rts_constant_floor_theorem (u v alpha kappa mf : Nat)
+    (hu : 0 < u) (hv : 0 < v)
+    (hsupply : u + v ≤ alpha)
+    (hsmooth : 4 * (mf * mf) * kappa * alpha ≤ 9 * (u * u) * (v * v)) :
+    8000 * (mf * mf) * kappa ≤
+      9 * ((4 * (u + v) + alpha) * (4 * (u + v) + alpha) * (4 * (u + v) + alpha)) := by
+  let s := u + v
+  have hs_pos : 0 < s := by omega
+  have ham : 4 * u * v ≤ s * s := am_gm_nat_sq u v
+  have ham2 : 16 * (u * u) * (v * v) ≤ s * s * s * s := by
+    have hmul := Nat.mul_le_mul ham ham
+    have h1 : (4 * u * v) * (4 * u * v) = 16 * (u * u) * (v * v) := by grind
+    have h2 : (s * s) * (s * s) = s * s * s * s := by grind
+    omega
+  have hsm_s : 4 * (mf * mf) * kappa * s ≤ 9 * (u * u) * (v * v) :=
+    Nat.le_trans (Nat.mul_le_mul_left _ hsupply) hsmooth
+  have h16 : 64 * (mf * mf) * kappa * s ≤ 9 * (s * s * s * s) := by
+    have h1 : 16 * (4 * (mf * mf) * kappa * s) ≤ 16 * (9 * (u * u) * (v * v)) :=
+      Nat.mul_le_mul_left 16 hsm_s
+    have h2 : 16 * (9 * (u * u) * (v * v)) = 9 * (16 * (u * u) * (v * v)) := by grind
+    have h3 : 9 * (16 * (u * u) * (v * v)) ≤ 9 * (s * s * s * s) :=
+      Nat.mul_le_mul_left 9 ham2
+    have h4 : 16 * (4 * (mf * mf) * kappa * s) = 64 * (mf * mf) * kappa * s := by grind
+    omega
+  have hs3 : 64 * (mf * mf) * kappa ≤ 9 * (s * s * s) := by
+    have h1 : s * (64 * (mf * mf) * kappa) ≤ s * (9 * (s * s * s)) := by
+      have hl : s * (64 * (mf * mf) * kappa) = 64 * (mf * mf) * kappa * s := by grind
+      have hr : s * (9 * (s * s * s)) = 9 * (s * s * s * s) := by grind
+      omega
+    exact Nat.le_of_mul_le_mul_left h1 hs_pos
+  have h5s_le : 5 * s ≤ 4 * s + alpha := by omega
+  have hcube : (5 * s) * (5 * s) * (5 * s) ≤ (4 * s + alpha) * (4 * s + alpha) * (4 * s + alpha) :=
+    Nat.mul_le_mul (Nat.mul_le_mul h5s_le h5s_le) h5s_le
+  have h125 : 125 * (64 * (mf * mf) * kappa) ≤ 125 * (9 * (s * s * s)) :=
+    Nat.mul_le_mul_left 125 hs3
+  have heqL : 125 * (64 * (mf * mf) * kappa) = 8000 * (mf * mf) * kappa := by grind
+  have heqR : 125 * (9 * (s * s * s)) = 9 * ((5 * s) * (5 * s) * (5 * s)) := by grind
+  have h9c : 9 * ((5 * s) * (5 * s) * (5 * s)) ≤
+      9 * ((4 * s + alpha) * (4 * s + alpha) * (4 * s + alpha)) :=
+    Nat.mul_le_mul_left 9 hcube
+  rw [← heqL]
+  exact Nat.le_trans h125 (by rw [heqR]; exact h9c)
+
 end ConstantFloor
 

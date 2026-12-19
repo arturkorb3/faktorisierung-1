@@ -1,6 +1,6 @@
 import Std
 
-namespace MarkCollapse
+namespace ScoreBounds
 
 /-- Pointwise upper bound on Preprint V's box-masked potential tilde(Psi) at C'_0 = 4:
     Clearing denominator 16, 16 * tilde(Psi) = 16*z - z^2 - 8 - 128*q <= 56 (= 16 * 7/2),
@@ -61,25 +61,23 @@ theorem reverse_markov_one_over_280 (L : List Int)
     omega
   omega
 
-/-- Algebraic mark-collapse uniqueness (Theorem K-2a):
-    For any mark a and modulus r > 0, there is a unique residue z < r with z = a % r;
-    any other residue z' < r congruent to a mod r equals a % r. -/
-theorem mark_collapse_unique_residue (a r z : Nat)
-    (hz : z < r) (hcong : a % r = z % r) : z = a % r := by
-  rw [Nat.mod_eq_of_lt hz] at hcong
-  exact hcong.symm
-
-/-- Exact 5/3 saving ratio from mark-collapse at the RTS-optimal seed multiplier s = 2:
-    uncollapsed cost (4*s + 2) vs collapsed cost (2*s + 2) satisfies 3 * (4*2 + 2) = 5 * (2*2 + 2). -/
-theorem mark_collapse_five_thirds_ratio (beta : Nat) :
+/-- Exact 5/3 ratio between the coupled Gram floor (5 * c_GNFS) and the decoupled floor (3 * c_GNFS)
+    at the RTS-optimal seed multiplier s = 2: 3 * (4*2 + 2) = 5 * (2*2 + 2). -/
+theorem coupled_vs_decoupled_five_thirds_ratio (beta : Nat) :
     3 * ((4 * 2 + 2) * beta) = 5 * ((2 * 2 + 2) * beta) := by
   omega
 
-/-- Exact closed-form cube identities linking 1-field and 2-field deterministic optima to c_GNFS:
-    (1) 1-field optimum c_1F = 3 * c_GNFS (cleared denominator 9: 9 * 192 = 27 * 64),
-    (2) 2-field optimum c_2F^3 = 768 = 4 * 192. -/
+/-- Exact closed-form cube identities linking the decoupled RTS floors to c_GNFS = (64/9)^(1/3):
+    (1) 1-field decoupled floor = 3 * c_GNFS (9 * 192 = 27 * 64),
+    (2) 2-field decoupled floor^3 = 768 = 4 * 192. -/
 theorem one_field_three_times_gnfs (kappa : Nat) :
     9 * (192 * kappa) = 27 * (64 * kappa) ∧ 768 * kappa = 4 * (192 * kappa) := by
   omega
 
-end MarkCollapse
+/-- Exact closed-form cube identity for the coupled Gram RTS floor = 5 * c_GNFS:
+    (5 * (64/9)^(1/3))^3 = 125 * 64 / 9 = 8000 / 9, and 2-field coupled floor^3 = 32000 / 9. -/
+theorem coupled_five_times_gnfs (kappa : Nat) :
+    8000 * kappa = 125 * (64 * kappa) ∧ 32000 * kappa = 4 * (8000 * kappa) := by
+  omega
+
+end ScoreBounds

@@ -6,7 +6,7 @@ Project curator · [arturkorb3 (Artur Korb)](https://github.com/arturkorb3) · A
 
 [Read on GitHub Pages](https://arturkorb3.github.io/faktorisierung-1/) · [Download all eight preprints](https://arturkorb3.github.io/faktorisierung-1/packages/Semiprimen-Preprints.zip) · [Lean supplement 1.4](https://arturkorb3.github.io/faktorisierung-1/packages/Lean-Preprints-1.4.zip) · [SHA-256 checksums](SHA256SUMS)
 
-Each package can be extracted and used by itself. The eight manuscripts cover 100 pages. The 42 Lean modules use only the standard library (`Std`). The 207 axiom checks include supporting lemmas.
+Each package can be extracted and used by itself. The eight manuscripts cover 101 pages. The 42 Lean modules use only the standard library (`Std`). The 210 axiom checks include supporting lemmas.
 
 ## I · [Deterministic integer factorization in two-thirds time and one-third space](https://arturkorb3.github.io/faktorisierung-1/01-time-space/)
 
@@ -92,17 +92,17 @@ Theorem 1 assumes the Dirichlet critical-line theorem (externally Lean-verified 
 
 **Still open in Lean.** The circle-method and Mellin–Plancherel estimates, the invocation of Dirichlet-GRH, the external smooth-AP theorem, and bit-cost accounting remain outside the checked proof.
 
-## VIII · [Effective unconditional deterministic L[1/3] integer factorization beyond the arithmetic mean: truncated Heath-Brown splitting, mark-collapsed Xun–Zuckerman extraction, and exact constant floors](https://arturkorb3.github.io/faktorisierung-1/08-third-scale/)
+## VIII · [Effective unconditional deterministic L[1/3] integer factorization beyond the arithmetic mean: truncated Heath-Brown splitting, Xun–Zuckerman extraction, and exact RTS constant floors](https://arturkorb3.github.io/faktorisierung-1/08-third-scale/)
 
-First unconditional, completely effective deterministic L[1/3, c] complete prime-factorization framework with simultaneous worst-case workspace L[1/3, O(1)] (no GRH, no Siegel ineffectiveness) across all fixed r-th moments, short intervals [X, X + X^δ], balanced RSA semiprimes and adversarial batches. Combines truncated factorial saturation, Minkowski-reduced ideal-basis splitting (1.96 × 10⁶-fold sharper, with Shunia cancellation driving C_split → 0⁺ unconditionally), algebraic mark-collapse (saving factor 5/3), and Xun–Zuckerman extraction to establish the closed-form global optimum and exact RTS constant floor (192 m_f² κ)^(1/3) (9.158 κ^(1/3) two-field; 5.769 κ^(1/3) = 3 c_GNFS κ^(1/3) one-field; 11.54–18.32 unconditionally with Preprint V fallback), alongside sharp min-entropy, polynomial-width (k_KB ≈ 2.35 b > b), and Vandermonde-truncation barriers.
+First unconditional, completely effective deterministic L[1/3, O(1)] complete prime-factorization framework with simultaneous worst-case workspace L[1/3, O(1)] (no GRH, no Siegel ineffectiveness) across all fixed r-th moments on [2^(b-1), 2^b), every short interval [X, X + X^δ], rough integers and balanced RSA semiprimes, and adversarial batches. Combines truncated factorial saturation (for every fixed C > 0), Minkowski-reduced ideal-basis splitting (1.88 × 10⁶-fold sharper in the unified ln N scale, with dynamically scaled Heath-Brown band W_HB and Shunia cancellation eliminating splitting overhead), GUV and Xun–Zuckerman extraction, and exact dual RTS constant floors 3 c_GNFS (m_f² κ)^(1/3) (decoupled) and 5 c_GNFS (m_f² κ)^(1/3) (coupled B² W² Gram scaling), alongside sharp min-entropy, polynomial-width (k_KB ≈ 2.35 b > b), and dual Vandermonde (m = 5, 16) barriers.
 
-Theorem 2(a) uses only classical effective inputs (Khale, Page, large sieve, Heath-Brown 1995, Xun–Zuckerman CCC 2025, Preprint I/V) with no GRH; Theorem 2(b) additionally uses Preprint V's counting-network fallback to drive C_split → 0⁺.
+Theorem 2(a) uses only classical effective inputs (Khale, Page, Harcos large sieve, Heath-Brown 1995, GUV 2009, Preprint I/V Cor. 1.2) with no GRH; Theorem 2(b) additionally assumes Preprint V's counting-network fallback to drive splitting overhead to zero.
 
 [PDF](https://arturkorb3.github.io/faktorisierung-1/08-third-scale/third-scale.pdf) · [Package](https://arturkorb3.github.io/faktorisierung-1/packages/Preprint-VIII.zip) · [Guide and reproduction](08-third-scale/README.md) · [Typst](08-third-scale/paper.typ) · [Lean 1.0](https://arturkorb3.github.io/faktorisierung-1/packages/Preprint-VIII-Lean-1.0.zip) · [Statements](08-third-scale/statements.txt) · [Audit](08-third-scale/lean-report.txt)
 
-**Checked in Lean.** Four modules (26 axiom checks) certify truncated factorial saturation and the g₀ = 1 exclusion dichotomy, the Minkowski ideal-basis exponent LP and Shunia dominance, reverse-Markov 1/280 and the 5/3 mark-collapse ratio, the pure-polynomial proof of the global RTS constant floor (4 max(u, v) + α)³ ≥ 192 m_f² κ, and the black-box min-entropy, composition, KeyBreak-width and Vandermonde barriers.
+**Checked in Lean.** Four modules (29 axiom checks) certify truncated factorial saturation, the 2-adic dichotomy, the Minkowski ideal-basis exponent LP (α_T ≥ 52) and Shunia dominance, reverse-Markov 1/280, pure-polynomial proofs of both the decoupled (3 c_GNFS) and coupled (5 c_GNFS) global RTS constant floors, and the black-box min-entropy, composition, KeyBreak-width and dual Vandermonde (m = 5, 16) barriers.
 
-**Still open in Lean.** Heath-Brown's quadratic large sieve, Xun–Zuckerman's averaging sampler, the analytic estimates of Preprints I and V, Shunia's Theorem 2.1, and bit-cost accounting remain outside the checked proof.
+**Still open in Lean.** Heath-Brown's quadratic large sieve, Xun–Zuckerman's averaging sampler, GUV, the analytic estimates of Preprints I and V, Shunia's Theorem 2.1, and bit-cost accounting remain outside the checked proof.
 
 ## Verification
 

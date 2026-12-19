@@ -24,21 +24,55 @@ theorem small_prime_rules_out_gcd_one (p x M : Nat)
   have hle : p ≤ 1 := Nat.le_of_dvd (by omega) hpg
   omega
 
-/-- Minkowski ideal-basis exponent LP (Theorem K-1):
+/-- 2-adic dichotomy for the g_0 = 1 branch (Section 2.1):
+    Write V_0 = 2^s * R_0 (R_0 odd) and p - 1 = 2^(s_p) * u (u odd).
+    If s < s_p, then any order d dividing both V_0 and p - 1 satisfies d | 2^(s_p - 1) * u = (p - 1) / 2,
+    forcing every prime t <= Z (which satisfies t^(V_0) == 1 mod p) to be a quadratic residue mod p. -/
+theorem two_adic_val_below_max_divides_half (d s sp R0 u : Nat)
+    (hoddR : R0 % 2 = 1) (hs : s < sp)
+    (hdV : d ∣ 2 ^ s * R0) (hdP : d ∣ 2 ^ sp * u) :
+    d ∣ 2 ^ (sp - 1) * u := by
+  have hpow : 2 ^ s ∣ 2 ^ (sp - 1) := Nat.pow_dvd_pow 2 (by omega)
+  have hgcd_dvd : Nat.gcd (2 ^ s * R0) (2 ^ sp * u) ∣ 2 ^ (sp - 1) * u := by
+    have h2s_le : s ≤ sp := by omega
+    have hsp_eq : 2 ^ sp = 2 ^ s * 2 ^ (sp - s) := by
+      rw [← Nat.pow_add, Nat.add_sub_cancel' h2s_le]
+    rw [hsp_eq, Nat.mul_assoc (2 ^ s), Nat.gcd_mul_left]
+    have hcop2 : Nat.Coprime R0 (2 ^ (sp - s)) := by
+      apply Nat.Coprime.symm
+      apply Nat.Coprime.pow_left
+      have h2 : Nat.gcd 2 R0 = 1 := by
+        have hle : Nat.gcd 2 R0 ≤ 2 := Nat.gcd_le_left R0 (by omega)
+        have hpos : 0 < Nat.gcd 2 R0 := Nat.gcd_pos_of_pos_left R0 (by omega)
+        have hne2 : Nat.gcd 2 R0 ≠ 2 := by
+          intro h2eq
+          have h2R : 2 ∣ R0 := h2eq ▸ Nat.gcd_dvd_right 2 R0
+          omega
+        omega
+      exact h2
+    have hgcd_u : Nat.gcd R0 (2 ^ (sp - s) * u) ∣ u := by
+      have h1 : Nat.gcd R0 (2 ^ (sp - s) * u) ∣ 2 ^ (sp - s) * u := Nat.gcd_dvd_right _ _
+      have hcop_g : Nat.Coprime (Nat.gcd R0 (2 ^ (sp - s) * u)) (2 ^ (sp - s)) :=
+        Nat.Coprime.coprime_dvd_left (Nat.gcd_dvd_left _ _) hcop2
+      exact hcop_g.dvd_of_dvd_mul_left h1
+    exact Nat.mul_dvd_mul hpow hgcd_u
+  exact Nat.dvd_trans (Nat.dvd_gcd hdV hdP) hgcd_dvd
+
+/-- Minkowski ideal-basis exponent LP (Theorem 1, with the +aY floor margin from u = floor((1-theta) ln Q / ln Y)):
     For scaled integer exponents (unit = U >= 1, so alpha_Y >= U):
-    alpha_D = 4 * alpha_Y, alpha_H > alpha_D, and alpha_T >= 2 * (alpha_D + 5 * alpha_H + U).
+    alpha_D = 4 * alpha_Y, alpha_H > alpha_D, and alpha_T >= 2 * (alpha_D + 5 * alpha_H + alpha_Y + U).
     Then (1) 2 * alpha_H > alpha_D + 2 * U (Riemann-sum error in S5),
     (2) 2 * U + 8 * alpha_H < alpha_T (element search dominated by trial division up to T),
-    and (3) alpha_T >= 50 * U. -/
+    and (3) alpha_T >= 52 * U. -/
 theorem minkowski_lp_constraints (U aY aD aH aT : Nat)
     (hU : 0 < U) (haY : U ≤ aY) (haD : aD = 4 * aY)
-    (haH : aD < aH) (haT : 2 * (aD + 5 * aH + U) ≤ aT) :
-    aD + 2 * U < 2 * aH ∧ 2 * U + 8 * aH < aT ∧ 50 * U ≤ aT := by
+    (haH : aD < aH) (haT : 2 * (aD + 5 * aH + aY + U) ≤ aT) :
+    aD + 2 * U < 2 * aH ∧ 2 * U + 8 * aH < aT ∧ 52 * U ≤ aT := by
   omega
 
-/-- Explicit integer bound certifying the > 1.9 * 10^6-fold reduction from
-    Preprint I's §11 exponent (10^6 * 100 = 10^8) to the Minkowski LP exponent (<= 52). -/
-theorem minkowski_vs_preprint1_speedup : 1923076 * 52 < 100000000 := by
+/-- Explicit integer bound certifying the > 1.85 * 10^6-fold reduction from
+    Preprint I's §11 exponent (10^6 * 100 = 10^8) to the Minkowski LP exponent (<= 54). -/
+theorem minkowski_vs_preprint1_speedup : 1851851 * 54 < 100000000 := by
   decide
 
 /-- Shunia cancellation dominance (Theorem K-1b):

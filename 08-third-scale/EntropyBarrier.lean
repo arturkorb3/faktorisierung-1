@@ -92,10 +92,15 @@ theorem vandermonde_2x2_det_bound (r1 r2 Q1 Q2 V : Int)
     omega
   exact ⟨by omega, by omega⟩
 
-/-- Exact Vandermonde dichotomy thresholds (Theorem K-4a, denominator 39600):
+/-- Exact Vandermonde dichotomy thresholds (Theorem 4(2), denominator 39600):
     r_V0 = 6622/39600, r_H = 93046/39600 ->
     (1) m = 2 pair error has margin > 2*log M (2*r_V0 + 2 < r_H),
-    (2) m = 15 still satisfies 14*r_V0 < r_H, while m = 16 breaks 15*r_V0 > r_H! -/
+    (2) full m x m Vandermonde determinant (degree m*(m-1)) blows up at m = 5 (12*r_V0 < r_H < 20*r_V0),
+    (3) even the row-norm scale (degree m-1) blows up at m = 16 (14*r_V0 < r_H < 15*r_V0). -/
+theorem vandermonde_full_det_blowup_m5 :
+    12 * 6622 < 93046 ∧ 93046 < 20 * 6622 := by
+  decide
+
 theorem vandermonde_blowup_m16 :
     2 * 6622 + 2 * 39600 < 93046 ∧
     14 * 6622 < 93046 ∧

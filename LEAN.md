@@ -4,7 +4,7 @@
 
 [Download the Lean-only archive (1.4)](https://arturkorb3.github.io/faktorisierung-1/packages/Lean-Preprints-1.4.zip) · [Open the collection](https://arturkorb3.github.io/faktorisierung-1/)
 
-Each paper folder is independently verifiable. This supplement covers all [eight version 1.0 manuscripts](https://arturkorb3.github.io/faktorisierung-1/) (I–IV retain Lean 1.2 byte-for-byte; V–VIII add 16 new standalone modules and 102 axiom checks). The checked declarations and their hypotheses are the reference for the scope of formal verification. The manuscripts are AI-assisted working drafts awaiting independent review.
+Each paper folder is independently verifiable. This supplement covers all [eight version 1.0 manuscripts](https://arturkorb3.github.io/faktorisierung-1/) (I–IV retain Lean 1.2 byte-for-byte; V–VIII add 16 new standalone modules and 105 axiom checks). The checked declarations and their hypotheses are the reference for the scope of formal verification. The manuscripts are AI-assisted working drafts awaiting independent review.
 
 ## Which results have been checked?
 
@@ -17,9 +17,9 @@ Each paper folder is independently verifiable. This supplement covers all [eight
 | [V · Effective logarithmic saving](05-log-saving/README.md) | 4 | 29 | Box-masked Paley–Zygmund certificate and dyadic greedy bit-fixing, finite Gram error transfer, Siegel band-phase algebra & Euler bound C'₀ = 4, all-depth Cauchy–Hermite, Kraft, s²-FFT & binary-tree sharpness |
 | [VI · Deterministic quadratic sieve](06-quadratic-sieve/README.md) | 4 | 26 | Root-kernel equivalence & single-prime witness, extended Prime Barrier PB-2, (1,1) real product, Rédei parity, symmetric uniqueness/Fredholm, one-row coset annihilation & sieve threshold identities |
 | [VII · Half-scale factorization](07-half-scale/README.md) | 4 | 21 | Exception-time curve c(A), Frobenius rigidity C(η) ≥ 2, ℓ-th trace & AP thresholds, weighted Cauchy–Schwarz & covariance rank, exact 4-cycle decomposition of Tr((MᵀM)²), and 2-primary descent split |
-| [VIII · Effective third-scale factorization](08-third-scale/README.md) | 4 | 26 | Truncated factorial saturation & g₀ dichotomy, Minkowski exponent LP & Shunia dominance, reverse-Markov 1/280 & 5/3 mark-collapse, pure-polynomial global RTS floor (4 max(u,v) + α)³ ≥ 192 m_f² κ, min-entropy, KeyBreak-width & Vandermonde barriers |
+| [VIII · Effective third-scale factorization](08-third-scale/README.md) | 4 | 29 | Truncated factorial saturation & 2-adic dichotomy, Minkowski LP (α_T ≥ 52) & Shunia dominance, reverse-Markov 1/280, pure-polynomial proofs of both decoupled (3 c_GNFS) and coupled (5 c_GNFS) global RTS floors, min-entropy, KeyBreak-width & dual Vandermonde (m = 5, 16) barriers |
 
-The 207 checked statements across 42 `Std`-only modules include supporting lemmas. They do not constitute a formal proof of every claim in the eight papers. In particular, the analytic estimates, circle-method integrals, Heath-Brown and Xun–Zuckerman theorems, external counting-network and critical-line theorems, and asymptotic complexity claims remain outside the Lean exports. See [the GRH note](GRH.md) for the distinction between externally verified critical-line statements and the estimates still needed in these Lean developments.
+The 210 checked statements across 42 `Std`-only modules include supporting lemmas. They do not constitute a formal proof of every claim in the eight papers. In particular, the analytic estimates, circle-method integrals, Heath-Brown and Xun–Zuckerman theorems, external counting-network and critical-line theorems, and asymptotic complexity claims remain outside the Lean exports. See [the GRH note](GRH.md) for the distinction between externally verified critical-line statements and the estimates still needed in these Lean developments.
 
 ## Reproduction
 

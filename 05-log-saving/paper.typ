@@ -5,7 +5,7 @@
 #let pale = rgb("#e3eae9")
 #let sans = "Libertinus Serif"
 #let layout(body) = {
-  set document(author: "arturkorb3 (Artur Korb) · Project curator", title: "Effective unconditional deterministic integer factorization in exp(O((log N)^(2/3)(log log N)^(1/6))) time and L[1/3] space", keywords: ("integer factorization", "deterministic algorithms", "number theory", "Siegel zero", "exact counting", "preprint"), date: datetime(year: 2026,month:12,day:18))
+  set document(author: "arturkorb3 (Artur Korb) · Project curator", title: "Effective unconditional deterministic integer factorization in exp(O((ln N)^(2/3)(ln ln N)^(1/6))) time and L[1/3] space", keywords: ("integer factorization", "deterministic algorithms", "number theory", "Siegel zero", "exact counting", "preprint"), date: datetime(year: 2026,month:12,day:19))
   set page(paper: "a4", margin: (left:24mm,right:24mm,top:25mm,bottom:23mm),
     header: [
       #set text(size:8.7pt, fill:muted)
@@ -16,7 +16,7 @@
     footer: [
       #line(length:100%,stroke:.45pt+rgb("#a6bbb9"))#v(-.45em)
       #set text(size:8.5pt, fill:muted)
-      #link("https://github.com/arturkorb3/faktorisierung-1")[arturkorb3 (Artur Korb) · research preprint] #h(1fr) 18 December 2026  #h(10pt) #text(fill:accent, weight:"bold")[ #context counter(page).display("1 / 1",both:true)]
+      #link("https://github.com/arturkorb3/faktorisierung-1")[arturkorb3 (Artur Korb) · research preprint] #h(1fr) 19 December 2026  #h(10pt) #text(fill:accent, weight:"bold")[ #context counter(page).display("1 / 1",both:true)]
     ])
   set text(font:"Libertinus Serif", lang:"en",size:11.15pt,fill:ink, hyphenate:true)
   set par(justify:true, leading:.64em,spacing:.72em)
@@ -72,7 +72,7 @@ We combine the unconditional two-field time–space architecture of Preprint I w
 
 = Introduction and main results
 
-Let $N ≥ 2$ be a positive integer of binary length $n = floor(log_2 N) + 1$, and write $L = ln N$ for the natural logarithm and $L_(N)[alpha, c] = exp((c + o(1)) L^alpha (ln L)^(1 - alpha))$. We study the worst-case deterministic bit complexity and simultaneous workspace of complete prime factorization on a uniform multitape Turing machine, charging all preprocessing, parameter construction, search, extraction, and verification steps.
+Let $N ≥ 2$ be a positive integer of binary length $n = floor(log_2 N) + 1$, and write $L := ln N$ for the natural logarithm, $L_M := ln M = Theta(n^(2/3)(ln n)^(1/3))$ for the per-field base scale of Preprint I ($M = ceil(N^(1/d))$), and $L_(N)[alpha, c] = exp((c + o(1)) L^alpha (ln L)^(1 - alpha))$. We study the worst-case deterministic bit complexity and simultaneous workspace of complete prime factorization on a uniform multitape Turing machine, charging all preprocessing, parameter construction, search, extraction, and verification steps.
 
 Two recent developments frame this paper. First, Preprint I of this series [1] proposed an unconditional deterministic factorization procedure running in simultaneous time $T(N) ≤ L_(N)[2/3, O(1)]$ and workspace $S(N) ≤ L_(N)[1/3, O(1)]$ without assuming any Generalized Riemann Hypothesis (GRH), using classical zero-free regions, the multiplicative large sieve, a prescribed-quotient two-field construction, and an unconditional supplied-multiple splitting lemma. Its sole ineffective ingredient was a single appeal to Siegel's ineffective bound $1 - beta_star scripts(≫)_(epsilon) h^(-epsilon)$ for low-lying real zeros of Dirichlet $L$-functions at polynomial conductors $h ≤ d^J$ in Section 10 of [1]. Second, Shunia [2] (17 December 2026) proved that exact counting over parsimonious $m$-block multiplication networks — combining OpenAI's Cauchy–Hermite interpolation [3], Liu–Zhang–Ren's degree-sensitive contraction [4], and Akshima et al.'s linear-wire multiplication network [5] — accelerates the deterministic selection of two-field sieve polynomials from $L_(N)[2/3, O(1)]$ to $exp(O((ln N)^(2/3)(ln ln N)^(1/6)))$ bit operations. Shunia's reduction, however, relies on the conditional score of `gldanoob` [6, 7] and hence on Dirichlet-GRH (for variance concentration $Var(C) = o(1)$ and for choosing a splitting prime base), calls Cogentic's $exp(O((ln x)^(3/4)))$ divisor finder for the normalizers $phi(q_0)/q_0$, and establishes no $L_(N)[1/3, O(1)]$ workspace bound.
 
@@ -120,7 +120,7 @@ $
 _where $Q_("mass")$ is centered at the exact finite expectation $mu_i^("exact")$, $Q_("Gram")^("raw")$ sums raw congruence-gated Gram squares of bounded arity ($≤ 4$ product tests and $≤ 2$ linear congruences), and $Q_("del")^("pure")$ uses zero smoothness tests. Then:_
 + _For all sufficiently large $N$ (effectively), $bb(E)_(s in Omega)[tilde(Psi)(s)] ≥ 1/80 > 0$._
 + _For every $s in Omega$, $tilde(Psi)(s) > 0$ implies $s in cal(B)$, $1/2 < Z_(0)(s) < 16$, and $Q_("err")(s) < 1/2$, which deterministically implies every hypothesis of Lemma 6 and the peeling consistency proof of Preprint I, Section 8._
-+ _The expansion $tilde(Psi)(s) = sum_(j in J_0) c_j I_(j)(s)$ has $|J_0| = exp(O(K))$ terms of constant test arity; every dyadic approximation $tilde(c)_j$ to absolute error $2^(-ceil(100 b))$ is computable in $exp(O(n^(4/9)(ln n)^(5/9)))$ time and $exp(O(n^(2/9)(ln n)^(7/9))) ≪ L_(N)[1/3, O(1)]$ workspace using an exact half-integer Taylor recurrence for $psi(y)$ and recursive Preprint I normalizers; and dyadic greedy bit-fixing with Shunia's Theorem 2.1 finds a leaf $s_star$ with $tilde(Psi)(s_star) > 0$ in $exp(O(L^(2/3)(ln L)^(1/6)))$ bit operations and $pp(n)$ workspace._
++ _The expansion $tilde(Psi)(s) = sum_(j in J_0) c_j I_(j)(s)$ has $|J_0| = exp(O(K))$ terms of constant test arity; every dyadic approximation $tilde(c)_j$ to absolute error $epsilon = 2^(-ceil(140 b))$ is computable in $exp(O(n^(4/9)(ln n)^(5/9)))$ time and $exp(O(n^(2/9)(ln n)^(7/9))) ≪ L_(N)[1/3, O(1)]$ workspace using an exact half-integer Taylor recurrence for $psi(y)$ and recursive Preprint I normalizers; and dyadic greedy bit-fixing with Shunia's Theorem 2.1 finds a leaf $s_star$ with $tilde(Psi)(s_star) > 0$ in $exp(O(L^(2/3)(ln L)^(1/6)))$ bit operations and $pp(n)$ workspace._
 
 *Theorem 4 (Structural sharpness and phase transitions).* _Within the two-field counting-network contraction framework (binary or $s$-way multiplication trees of $m$ blocks, Cauchy–Hermite interpolation of arbitrary depth $d ≥ 1$ with edge-duplication factor $upright("dup")$, and Liu–Zhang–Ren scalar contraction):_
 + *(All-depth Cauchy–Hermite convergence).* _At $upright("dup") = 2$, the depth-$d$ log-group saving series obeys $G(d, 2) = sum_(j=1)^d 3/(4^j - 1) < 19/15 < 4/3$ for every depth $d ≥ 1$, bounding the gain of arbitrarily deep recursion over depth $d = 1$ to at most $(4/3)^(1/6) < 1.05$. Divergence occurs if and only if $upright("dup") ≤ 1$._
@@ -207,9 +207,9 @@ $
   ≤ epsilon_0 (|z| + epsilon_0)^2 e^(Lambda_j + 1)
   ≤ 2 e epsilon_0 (|z|^2 + epsilon_0^2) e^(Lambda_j).
 $
-For (3), $P_(d)(z) = e^z - sum_(k < 3500 d) z^k/k! - sum_(k > 10000 d) z^k/k!$, so $|P_(d)(z)| ≤ e^(Re z) + sum_(k < 3500 d) r^k/k! + sum_(k > 10000 d) r^k/k!$ with $r := Lambda_j + 1$. Note that $j ≤ Lambda_j ≤ j(1 + 2/alpha) ≤ 4130 d dot (1 + 2/14) = 4720 d$, while $r ≥ 3950 d$. For any $lambda in (0, 1)$, $sum_(k ≤ K_0) r^k/k! ≤ lambda^(-K_0) e^(lambda r)$. Setting $K_0 = 3500 d$ and $lambda = theta_("lo") := K_0/r ≤ 3500/3950 < 0.8861$ gives $theta_("lo")(1 - ln theta_("lo")) < 0.9933$, hence $sum_(k < 3500 d) r^k/k! ≤ exp(0.9933 r) ≤ e^(Lambda_j - 25 d)$ (since $0.0067 dot 3950 d - 1 > 25 d$ for $d ≥ 100$). Likewise for $K_1 = 10000 d$ and $lambda = theta_("hi") := K_1/r ≥ 10000/4721 > 2.118$,
+For (3), $P_(d)(z) = e^z - sum_(k < 3500 d) z^k/k! - sum_(k > 10000 d) z^k/k!$, so $|P_(d)(z)| ≤ e^(Re z) + sum_(k < 3500 d) r^k/k! + sum_(k > 10000 d) r^k/k!$ with $r := Lambda_j + 1$. Since $1 ≤ 1/y ≤ 2$ throughout $[1/2, 1]$, we have $j ≤ Lambda_j ≤ 2 j ≤ 8260 d$, hence $3950 d < r ≤ 8261 d$ (for $d ≥ 100$). For any $lambda in (0, 1)$, $sum_(k ≤ K_0) r^k/k! ≤ lambda^(-K_0) e^(lambda r)$. Setting $K_0 = 3500 d$ and $lambda = theta_("lo") := K_0/r ≤ 3500/3950 < 0.8861$ gives $theta_("lo")(1 - ln theta_("lo")) < 0.9933$, hence $sum_(k < 3500 d) r^k/k! ≤ exp(0.9933 r) ≤ e^(Lambda_j - 25 d)$ (since $0.0067 dot 3950 d - 1 > 25 d$ for $d ≥ 100$). Likewise for $K_1 = 10000 d$ and $lambda = theta_("hi") := K_1/r ≥ 10000/8261 > 1.2105$,
 $
-  sum_(k > K_1) r^k/(k!) ≤ theta_("hi")^(-K_1) e^(theta_("hi") r) = exp(r theta_("hi")(1 - ln theta_("hi"))) < exp(0.53 r) ≤ e^(Lambda_j - 1800 d).
+  sum_(k > K_1) r^k/(k!) ≤ theta_("hi")^(-K_1) e^(theta_("hi") r) = exp(r theta_("hi")(1 - ln theta_("hi"))) < exp(0.98 r) ≤ e^(Lambda_j - 78 d) ≤ e^(Lambda_j - 25 d).
 $ Adding the two tails yields (3). #h(0.6em)#h(1fr)#box[$square$]
 
 == Proof of Theorem 2 and Corollary 1.2
@@ -224,10 +224,10 @@ $
 $
 effectively for large $d$ (since $b ≤ 10^18 d ln d$).
 
-Third, we prove (c) effectively without Siegel's theorem. By Page's 1935 effective theorem [9, Ch. 14] combined with Khale's explicit Vinogradov–Korobov region [8, Theorem 1.1], there is an effective constant $c_0 > 0$ such that across all primitive characters $xi mod h$ with $1 < h ≤ Q_0 = d^J$, *at most one* primitive real character $chi_star mod h_star$ can have a zero in $Re s ≥ 1 - 2 b^(-3/4)$, $|Im s| ≤ 3 B^4$, and any such zero $beta_star$ is real and simple (since $c_0 / ln(11 Q_0) ≍ 1/ln d ≫ 2 b^(-3/4)$ effectively for $d ≥ d_(0)(J)$).
+Third, we prove (c) effectively without Siegel's theorem. By Page's 1935 effective theorem [9, Ch. 14] on $|Im s| ≤ 10$ combined with Khale's explicit Vinogradov–Korobov region [8, Theorem 1.1] on $10 ≤ |Im s| ≤ 3 B^4$, there is an effective constant $c_0 > 0$ such that across all primitive characters $xi mod h$ with $1 < h ≤ Q_0 = d^J$, *at most one* primitive real character $chi_star mod h_star$ can have a zero in $Re s ≥ 1 - 2 b^(-3/4)$, $|Im s| ≤ 3 B^4$, and any such zero $beta_star$ is real and simple (since $c_0 / ln(12 Q_0) ≍ 1/ln d ≫ 2 b^(-3/4)$ effectively for $d ≥ d_(0)(J)$).
 
-- *All regular characters $xi ≠ chi_star$ ($1 < h ≤ Q_0$):* No zero lies in $Re s ≥ 1 - 2 b^(-3/4)$, $|Im s| ≤ 3 B^4$. Shifting the Perron contour to $Re s = 1 - b^(-3/4)$ exactly as in Preprint I, Section 10 proves $|S_(xi,j)(t)| scripts(≪)_("eff", J, D) d^(-D)$ uniformly on $|t| ≤ T$. Since $k ≥ 3500 d$, $|P_(d)(S_(xi,j)(t))| ≤ |S_(xi,j)(t)|^2 e^(o(1))$, so each regular conductor contributes $e_1^("eff")(h) scripts(≪)_("eff", J, D) d^9 b^2 e^(-Lambda_j) + B^(-1/3) scripts(≪)_("eff", J, D) e^(-3000 d)$.
-- *The single possible exceptional character $chi_star mod h_star$:* If $beta_star ≤ 1 - (3/2) b^(-3/4)$, then $beta_star$ lies at distance $≥ (1/2) b^(-3/4)$ to the left of $Re s = 1 - b^(-3/4)$, so the regular bound applies unchanged. Otherwise $beta_star > 1 - (3/2) b^(-3/4)$. Shift the Perron contour for $chi_star$ to the vertical line $Re s = 1 - (7/4) b^(-3/4)$ instead of $1 - b^(-3/4)$. Every other zero of $L(s, chi_star)$ in $|Im s| ≤ 3 B^4$ has real part $< 1 - 2 b^(-3/4)$ and is therefore separated by $≥ (1/4) b^(-3/4)$ to the left of the contour, while the unique simple zero $s = beta_star + i t$ lies at distance $≥ (1/4) b^(-3/4)$ to the right of the contour (and strictly inside the height window $|t| ≤ T = B^(1/3) ≪ B^4$). Picking up the residue $-x^(beta_star + i t)/(beta_star + i t)$ yields, uniformly for $sqrt(B) ≤ x ≤ B$ and $|t| ≤ T$,
+- *All regular characters $xi ≠ chi_star$ ($1 < h ≤ Q_0$):* No zero lies in $Re s ≥ 1 - 2 b^(-3/4)$, $|Im s| ≤ 3 B^4$. Shifting the Perron contour to $Re s = 1 - b^(-3/4)$ exactly as in Preprint I, Section 10 proves $|S_(xi,j)(t)| scripts(≪)_("eff", J, D) d^(-D)$ uniformly on $|t| ≤ T$. Since $k ≥ 3500 d$, $|P_(d)(S_(xi,j)(t))| ≤ |S_(xi,j)(t)|^2 e^(o(1))$; integrating over $[-T, T]$ via (D6) rather than a pointwise length-$T$ bound shows that each regular conductor contributes $e_1^("eff")(h) scripts(≪)_("eff", J, D) d^9 b^2 e^(-Lambda_j) + B^(-1/3) scripts(≪)_("eff", J, D) e^(-3000 d)$.
+- *The single possible exceptional character $chi_star mod h_star$:* Decompose the sum over primitive $xi mod h_star$ into the regular characters $xi ≠ chi_star$ (handled by the preceding bullet) and $chi_star$ itself. If $beta_star ≤ 1 - (3/2) b^(-3/4)$, then $beta_star$ lies at distance $≥ (1/2) b^(-3/4)$ to the left of $Re s = 1 - b^(-3/4)$, so the regular bound applies unchanged. Otherwise $beta_star > 1 - (3/2) b^(-3/4)$. Shift the Perron contour for $chi_star$ to the vertical line $Re s = 1 - (7/4) b^(-3/4)$ instead of $1 - b^(-3/4)$. Every other zero of $L(s, chi_star)$ in $|Im s| ≤ 3 B^4$ has real part $< 1 - 2 b^(-3/4)$ and is therefore separated by $≥ (1/4) b^(-3/4)$ to the left of the contour, while the unique simple zero $s = beta_star + i t$ lies at distance $≥ (1/4) b^(-3/4)$ to the right of the contour (and strictly inside the height window $|t| ≤ T = B^(1/3) ≪ B^4$). Picking up the residue $-x^(beta_star + i t)/(beta_star + i t)$ yields, uniformly for $sqrt(B) ≤ x ≤ B$ and $|t| ≤ T$,
   $
     sum_(m ≤ x) Lambda_("vM")(m) chi_(star)(m) m^(i t)
     = - (x^(beta_star + i t))/(beta_star + i t) + O_("eff", J)(x b^4 exp(-7/8 b^(1/4))).
@@ -271,7 +271,7 @@ For nonnegative quantities $Z_0 ≥ 0$, $Q_("err") ≥ 0$ and any $C'_0 ≥ 1$ (
 $
   Psi(Z_0, Q_("err")) := Z_0 - Z_0^2/(4 C'_0) - 1/2 - 2 C'_0 Q_("err").
 $
-Embed the four-dimensional box $cal(B) = [0, U_1) × [0, V_1) × [0, U_2) × [0, V_2)$ into the power-of-two hypercube $Omega = {0, 1}^(K_("bits"))$ where $K_("bits") = sum_(i=1)^2 (ceil(log_2 U_i) + ceil(log_2 V_i)) = O(L)$. Each side covers strictly more than half its power-of-two range, so the box density satisfies $alpha_(cal(B)) = |cal(B)|/2^(K_("bits")) in (1/16, 1]$.
+Embed the four-dimensional box $cal(B) = [0, U_1) × [0, V_1) × [0, U_2) × [0, V_2)$ into the power-of-two hypercube $Omega = {0, 1}^(K_("bits"))$ where $K_("bits") = sum_(i=1)^2 (ceil(log_2 U_i) + ceil(log_2 V_i)) = O(L_M)$. Each side covers strictly more than half its power-of-two range, so the box density satisfies $alpha_(cal(B)) = |cal(B)|/2^(K_("bits")) in (1/16, 1]$.
 
 *Crucial masking requirement.* Notice that $Psi(0, 0) = -1/2 < 0$. If one simply extended $Z_0 = Q_("err") = 0$ outside $cal(B)$ without masking the constant term $-1/2$, the global mean over $Omega$ would become $alpha_(cal(B)) bb(E)_(cal(B))[Psi] - (1/2)(1 - alpha_(cal(B)))$, which turns negative whenever $alpha_(cal(B)) < 2/3$. We therefore multiply *every* term of $Psi$ — including $-1/2$ — by the box indicator:
 $
@@ -309,10 +309,10 @@ $
 $
   Q_("Gram")^("raw")(s) := 4 d^100 (
     sum_(j " finite") bold(1)_(cal(B)_j^("raw"))(s) (Z_(1; r_j, z_j) - c_(1; r_j) Z_0)^2 / r_j
-    + sum'_(j, k : r_j ≠ r_k) bold(1)_(cal(B)_(j k)^("raw"))(s) (Z_(l_(j k); R_(j k), z_(j k)) - c_(l_(j k); R_(j k)) Z_0)^2 / R_(j k)
+    + sum'_(j, k) bold(1)_(cal(B)_(j k)^("raw"))(s) (Z_(l_(j k); R_(j k), z_(j k)) - c_(l_(j k); R_(j k)) Z_0)^2 / R_(j k)
   ),
 $
-where $R_(j k) in {1, r_j, r_k, r_j r_k}$ is the product of the distinct finite primes in $(j, k)$ (so $1/R_(j k) ≥ 1/(nu_j nu_k R_(j k)^2)$ because $nu_r ≥ 1/r$). By Lemma 5 of Preprint I (now effective by Theorem 2), $bb(E)[Q_("Gram")^("raw")] scripts(≪)_("eff") d^(-490) = o(1)$. Expanding every square produces at most $O(A^2 B^4) = exp(O(K))$ terms; each term constrains at most *2 marks* $a, a' in [A, 2A]$ (hence $≤ 4$ affine product conditions $f_(i)(a), f_(i)(a') in cal(S)$) and at most *2 linear congruences*.
+where the primed sum runs over all ordered pairs $(j, k)$ (real–real, mixed, and distinct-prime finite pairs) excluding same-prime finite pairs, and $R_(j k) in {1, r_j, r_k, r_j r_k}$ is the product of the distinct finite primes in $(j, k)$ (so $1/R_(j k) ≥ 1/(nu_j nu_k R_(j k)^2)$ because $nu_r ≥ 1/r$). On the ordinary-row event $cal(B)_(j k)$ of Preprint I, Lemma 5 (now effective by Theorem 2) gives $bb(E)[Q_("Gram")^("ord")] scripts(≪)_("eff") d^(-490)$. On the non-ordinary difference $cal(B)_(j k)^("raw") without cal(B)_(j k)$, at least one prime $r in {r_j, r_k}$ carries a repeated root ($r ∣ f_(i)(z), f'_(i)(z)$) or shared root ($r ∣ f_(1)(z), f_(2)(z)$), an event of probability $O(1/(r_j^2 r_k))$ (or $O(1/r_j^2)$ for single-prime pairs); combined with the deterministic bound $|Z_l| ≤ 2 d^40 exp(8600 K)$, summing over all pairs yields $bb(E)[Q_("Gram")^("raw") - Q_("Gram")^("ord")] ≪ d^220 exp(17200 K) B^(-1/2) ≤ exp(-10^12 K)$, hence $bb(E)[Q_("Gram")^("raw")] scripts(≪)_("eff") d^(-490) = o(1)$. Expanding every square produces at most $O(A^2 B^4) = exp(O(K))$ terms; each term constrains at most *2 marks* $a, a' in [A, 2A]$ (hence $≤ 4$ affine product conditions $f_(i)(a), f_(i)(a') in cal(S)$) and at most *2 linear congruences*.
 
 *3. Smoothness-free deletion majorant $Q_("del")^("pure")(s)$.* In Preprint I, Section 8, a marked column $a$ is deleted if some $r in cal(J)$ satisfies either ($r ∣ c$ and $r ∣ f_(i)(a)$), or a repeated root ($r ∣ f_(i)(a)$ and $r ∣ f'_(i)(a)$), or a shared root ($r ∣ f_(1)(a)$ and $r ∣ f_(2)(a)$). Because every valid weight satisfies $W_a ≤ exp(8600 K)$ and every column hits at most $O(d)$ finite rows, the post-deletion matrix change $cal(A)^("del") = cal(A)^("raw") - cal(A)$ satisfies deterministically
 $
@@ -336,11 +336,11 @@ still satisfies $bb(E)[Q_("del")^("pure")] ≤ exp(17200 K + O(ln d) - b/2) ≤ 
 
 Suppose $s_star in Omega$ satisfies $tilde(Psi)(s_star) > 0$. By Proposition 3.2(1), $s_star in cal(B)$, $1/2 < Z_(0)(s_star) < 16 ≤ d$, and $Q_("mass")(s_star) + Q_("Gram")^("raw")(s_star) + Q_("del")^("pure")(s_star) < 1/2$. Then:
 1. $M_i^("raw")(s_star) < 3 y$ for both fields $i = 1, 2$.
-2. Same-prime distinct ordinary rows ($r_j = r_k, z_j ≠ z_k$) have zero empirical entry and deterministic squared discrepancy $O(Z_0^2 d^4 / sqrt(B)) ≪ d^(-500)$, and the extra diagonal comparison term $O(Z_0 nu_j^2)$ contributes $O(Z_0^2 sum nu_j^3) = O(Z_0^2 d^3 / B) ≪ d^(-500)$.
-3. By $(u - v)^2 ≤ 2 u^2 + 2 v^2$, the post-deletion discrepancy $Delta = cal(A) - Z_0 cal(G)$ obeys
+2. Same-prime distinct ordinary rows ($r_j = r_k, z_j ≠ z_k$) have zero empirical entry and deterministic squared discrepancy $O(Z_0^2 d^4 (ln d)^2 / sqrt(B)) ≪ d^(-500)$, and the extra diagonal comparison term $O(Z_0 nu_j^2)$ contributes $O(Z_0^2 sum nu_j^3) = O(Z_0^2 d^4 (ln d)^3 / B) ≪ d^(-500)$.
+3. By $(a - b - c)^2 ≤ 3(a^2 + b^2 + c^2)$ on the finite diagonal (combining the raw discrepancy, the deletion change, and the extra $O(Z_0 nu_j^2)$ comparison term) and $(u - v)^2 ≤ 2 u^2 + 2 v^2$ off the diagonal, the post-deletion discrepancy $Delta = cal(A) - Z_0 cal(G)$ obeys
    $
      sum_(j " finite") (Delta_(j j)^2)/nu_j + sum'_(j, k) (Delta_(j k)^2)/(nu_j nu_k)
-     ≤ 2 (Q_("Gram")^("raw")(s_star) + Q_("del")^("pure")(s_star))/(4 d^100) + O(d^4/sqrt(B))
+     ≤ 3 (Q_("Gram")^("raw")(s_star) + Q_("del")^("pure")(s_star))/(4 d^100) + O(d^4 (ln d)^2/sqrt(B))
      < d^(-100).
    $
 4. By discrete Cauchy–Schwarz,
@@ -352,19 +352,23 @@ Suppose $s_star in Omega$ satisfies $tilde(Psi)(s_star) > 0$. By Proposition 3.2
 
 == Exact half-integer Taylor evaluator for $psi(y)$ and recursive normalizers
 
-The coefficients $c_j$ in $tilde(Psi)(s) = sum_(j in J_0) c_j I_(j)(s)$ satisfy $|J_0| ≤ O(A^2 B^4) ≤ exp(85 b)$ and $|c_j| ≤ exp(17200 K + O(ln d)) ≪ exp(b)$ (since $b ≥ 10^13 K$). To guarantee $|J_0| epsilon ≤ 1/320$, it suffices to compute every $tilde(c)_j$ to absolute error $epsilon = 2^(-ceil(100 b))$, requiring $O(b) = O(K)$ bits per coefficient. Each $c_j$ is an explicit finite combination of:
+The coefficients $c_j$ in $tilde(Psi)(s) = sum_(j in J_0) c_j I_(j)(s)$ satisfy $|J_0| ≤ O(A^2 B^4) ≤ exp(85 b) < 2^(123 b)$ and $|c_j| ≤ exp(17200 K + O(ln d)) ≪ exp(b)$ (since $b ≥ 10^13 K$). To guarantee $|J_0| epsilon ≤ 1/320$, we compute every $tilde(c)_j$ to absolute error $epsilon := 2^(-ceil(140 b)) < exp(-97 b)$ (so $|J_0| epsilon ≤ exp(-12 b) ≪ 1/320$), requiring $O(b) = O(K)$ bits per coefficient. Each $c_j$ is an explicit finite combination of:
 - *The convolution density $psi(y)$ and integrals $c_l = integral_1^2 l(x) C_(1)(D_1, x) C_(2)(D_2, x) dif x$:* Recall from Preprint I, Section 5 that $psi(x) = 0$ for $x < 1/2$, $psi(x) = 1/x$ for $1/2 ≤ x ≤ 1$, and $x psi(x) = integral_(1/2)^1 psi(x - t) dif t$ for $x > 1$. Differentiating on each open half-integer block $I_k = (k/2, (k+1)/2)$ ($k ≥ 2$) yields the linear delay ODE
   $
     x psi'(x) + psi(x) = psi(x - 1/2) - psi(x - 1),
   $
   with a single jump discontinuity $psi(1^+) = 0 ≠ 1 = psi(1^-)$ at $x = 1$ (since $w(x)$ drops to $0$ and $w^(ast 2)(1) = 0$) and continuity at every $x = k/2$ for $k ≥ 3$. Expand $psi(m_k + u) = sum_(r ≥ 0) a_(k, r) u^r$ around the midpoint $m_k = (2 k + 1)/4$ of $I_k$ ($|u| ≤ 1/4$). Because $m_k - 1/2 = m_(k-1)$ and $m_k - 1 = m_(k-2)$ align *exactly* on the half-integer grid with zero re-centering, comparing coefficients of $u^r$ gives the exact two-term recurrence
   $
-    m_k (r + 1) a_(k, r+1) + (r + 1) a_(k, r) = a_(k-1, r) - a_(k-2, r) quad (r ≥ 0),
+    m_k (r + 1) a_(k, r+1) + (r + 1) a_(k, r) = a_(k-1, r) - a_(k-2, r) quad (r ≥ 0).
   $
-  with $a_(k, 0)$ fixed by the left-endpoint value $psi(k/2^+) = 0$ for $k = 2$ and $psi(k/2) = sum_(r ≥ 0) a_(k-1, r) (1/4)^r$ for $k ≥ 3$. By induction on $k$, the analytic continuation of $psi|_(I_k)$ has singularities only at ${0, 1/2, dots.c, (k-1)/2}$, whose nearest point to $m_k$ is always $(k-1)/2$ at distance $3/4$. Thus the Taylor series converges geometrically on $|u| ≤ 1/4$ with ratio $≤ (1/4)/(3/4) = 1/3$ for every $k ≥ 1$, while $|a_(k, r)| ≤ C dot 2^k (4/3 + o(1))^r$.   Stepping across the $O(d)$ blocks up to $y = 4040 d$ (storing only blocks $k - 2, k - 1, k$ at any time) with $R = ceil(200 b)$ terms and $P_("prec") = ceil(400 b)$ fixed-point bits yields $psi(x)$ to relative error $≤ exp(-90 b)$ (since $psi(y) ≥ exp(-4300 K) ≫ exp(-b)$) in $pp(b) = pp(n)$ bit operations and $pp(n)$ space. Because $|Y_(i)(x) - y| = O(d/b) ≪ 1/100$ on $[1, 2]$, each argument $Y_(i)(x)$ and $Y_(i)(x) - (ln D_i)/b$ crosses at most one half-integer breakpoint; splitting $[1, 2]$ into at most $5$ smooth subintervals and applying $O(b)$-node Gauss–Legendre or Clenshaw–Curtis quadrature computes every $c_l$ (and the Gram–Schmidt orthonormal basis $v(x)$) to error $exp(-O(b))$ in $pp(n)$ time and space.
-- *The arithmetic normalizers $delta_(i a) = phi(6 P_(i)(a))/(6 P_(i)(a))$:* For each $a in [A, 2A]$, the factors $|m - a|$ and $|H_(i)(a)|$ have bit length $O(L) = O(n^(2/3)(ln n)^(1/3))$. Instead of calling Cogentic's $exp(O((ln x)^(3/4)))$ algorithm (as in [2, Section 5.2], which would blow up the $L_(N)[1/3]$ workspace), we factor each integer $x$ recursively using *unmodified, now-effective Preprint I* (Corollary 1.2) plus AKS [11] in depth-first traversal:
-  - *Time per mark:* $L_(x)[2/3, O(1)] = exp(O(L^(2/3)(ln L)^(1/3))) = exp(O(n^(4/9)(ln n)^(5/9)))$. Even summed over all $A = exp(O(K))$ marks this is $exp(O(n^(4/9)(ln n)^(5/9))) ≪ exp(O(n^(2/3)(ln n)^(1/6)))$.
-  - *Workspace per mark:* $L_(x)[1/3, O(1)] = exp(O(L^(1/3)(ln L)^(2/3))) = exp(O(n^(2/9)(ln n)^(7/9))) ≪ exp(O(K)) = L_(N)[1/3, O(1)]$.
+  By linearity, $a_(k, r) = (-m_k)^(-r) a_(k, 0) + d_(k, r)$ where $d_(k, 0) = 0$ and $d_(k, r+1) = ((a_(k-1, r) - a_(k-2, r))/(r + 1) - d_(k, r))/m_k$. Matching the left-endpoint value $L_k := psi(k/2^+) = 0$ ($k = 2$) or $L_k := sum_(r ≥ 0) a_(k-1, r) (1/4)^r$ ($k ≥ 3$) at $u = -1/4$ fixes the midpoint value explicitly by
+  $
+    a_(k, 0) = (L_k - sum_(r ≥ 1) d_(k, r) (-1/4)^r) / (sum_(r ≥ 0) (4 m_k)^(-r)) = (1 - 1/(4 m_k)) (L_k - sum_(r ≥ 1) d_(k, r) (-1/4)^r).
+  $
+  By induction on $k$, the analytic continuation of $psi|_(I_k)$ has singularities only at ${0, 1/2, dots.c, (k-1)/2}$, whose nearest point to $m_k$ is always $(k-1)/2$ at distance $3/4$. Applying Cauchy's estimate on the fixed closed disk $|u| ≤ 2/3 < 3/4$ yields $|a_(k, r)| ≤ C_0 dot 2^k (3/2)^r$ with an explicit absolute constant $C_0$, hence geometric tail ratio $(1/4)/(2/3) = 3/8$ on $|u| ≤ 1/4$ and truncation error $≤ C_0 2^k (3/8)^R$. Stepping across the $O(d)$ blocks up to $y = 4040 d$ (storing only blocks $k - 2, k - 1, k$ at any time; rounding errors amplify by at most a bounded factor per block, hence $2^(O(d)) ≪ 2^(0.001 b)$ in total since $b ≥ 10^13 d ln d$) with $R = ceil(250 b)$ terms (tail $≤ (3/8)^(250 b) < exp(-245 b)$) and $P_("prec") = ceil(500 b)$ fixed-point bits yields $psi(x)$ to relative error $≤ exp(-110 b)$ (since $psi(y) ≥ exp(-4300 K) ≫ exp(-b)$) in $pp(b) = pp(n)$ bit operations and $pp(n)$ space. Because $|Y_(i)(x) - y| = O(d/b) ≪ 1/100$ on $[1, 2]$, each argument $Y_(i)(x)$ and $Y_(i)(x) - (ln D_i)/b$ crosses at most one half-integer breakpoint; splitting $[1, 2]$ into at most $5$ smooth subintervals and applying $O(b)$-node Gauss–Legendre or Clenshaw–Curtis quadrature computes every $c_l$ (and the Gram–Schmidt orthonormal basis $v(x)$) to error $≪ 2^(-ceil(140 b))$ in $pp(n)$ time and space.
+- *The arithmetic normalizers $delta_(i a) = phi(6 P_(i)(a))/(6 P_(i)(a))$:* For each $a in [A, 2A]$, the factors $|m - a|$ and $|H_(i)(a)|$ have bit length $O(L_M) = O(n^(2/3)(ln n)^(1/3))$. Instead of calling Cogentic's $exp(O((ln x)^(3/4)))$ algorithm (as in [2, Section 5.2], which would blow up the $L_(N)[1/3]$ workspace), we factor each integer $x$ recursively using *unmodified, now-effective Preprint I* (Corollary 1.2) plus AKS [11] in depth-first traversal:
+  - *Time per mark:* $L_(x)[2/3, O(1)] = exp(O(L_M^(2/3)(ln L_M)^(1/3))) = exp(O(n^(4/9)(ln n)^(5/9)))$. Even summed over all $A = exp(O(K))$ marks this is $exp(O(n^(4/9)(ln n)^(5/9))) ≪ exp(O(n^(2/3)(ln n)^(1/6)))$.
+  - *Workspace per mark:* $L_(x)[1/3, O(1)] = exp(O(L_M^(1/3)(ln L_M)^(2/3))) = exp(O(n^(2/9)(ln n)^(7/9))) ≪ exp(O(K)) = L_(N)[1/3, O(1)]$.
 
 This completes the proof of Theorem 3. #h(0.6em)#h(1fr)#box[$square$]
 
@@ -374,16 +378,16 @@ We now assemble Theorem 2, Theorem 3, Shunia's exact counting theorem [2, Theore
 
 == Verification of all hypotheses of Shunia's Theorem 2.1 and workspace
 
-In each prescribed-base call $(u, m)$ of Preprint I, Section 3, set $W := ceil(200 L) = Theta(n^(2/3)(ln n)^(1/3))$. For every term $j in J_0$ in the expansion $tilde(Psi)(s) = sum_(j in J_0) c_j I_(j)(s)$ and every binary prefix $pi in {0, 1}^(≤ K_("bits"))$:
-1. *Dimension and arity:* The box dimension is $4$ (constant). Each indicator $I_(j)(s)$ is a conjunction of the $4$ box-interval tests $0 ≤ s_i < U_i$, $0 ≤ v_i < V_i$, the pinned prefix bits $pi$, at most $2$ linear congruences modulo $r_j, r_k ≤ B$, and at most $4$ product conditions $f_(i)(a), f_(i)(a') in cal(S)$ on the integer affine forms $f_(i)(a) = g_(i)(a) + 6(a - m) H_(i)(a)(s_i + v_i a)$ (which are deterministically positive on $cal(B)$).
-2. *Bit sizes and band cutoff:* All box coordinates, affine coefficients, moduli, and affine values have $O(L) = O(W)$ bits. The band parameter $h = ceil(log_2 B) = Theta(K) = Theta(n^(1/3)(ln n)^(2/3)) = Theta(W^(1/2)(ln W)^(1/2))$ satisfies $h ≤ W^(9/10)$ effectively for all large $n$.
-3. *Prime-set membership and polynomial workspace:* The allowed prime set is all primes in $[sqrt(B), B]$. Membership of a prime $p$ requires only comparing $sqrt(B) ≤ p ≤ B$ in $O(h)$ time and space. In Shunia [2, Sections 2.1 and 4.1], a nonempty block predicate divides its $O(W/m)$-bit block product by primes up to $B$ sequentially (testing each candidate integer for primality in $O(h)$-bit space without storing a sieve table), direct group-entry summation runs in polynomial workspace, and Liu–Zhang–Ren's scalar contraction [4, Lemma 5.2] uses $(beta + L)^(O(1)) = pp(W)$ bits of workspace. Therefore, *every single call to Theorem 2.1 computes $C_(j)(pi)$ deterministically in $2^(O(W/(log W)^(1/6))) = exp(O(L^(2/3)(ln L)^(1/6)))$ bit operations and $pp(W) = pp(n)$ work bits.*
+In each prescribed-base call $(u, m)$ of Preprint I, Section 3, set $W := ceil(200 L_M) = Theta(n^(2/3)(ln n)^(1/3))$. For every term $j in J_0$ in the expansion $tilde(Psi)(s) = sum_(j in J_0) c_j I_(j)(s)$ and every binary prefix $pi in {0, 1}^(≤ K_("bits"))$:
+1. *Dimension and arity:* The box dimension is $4$ (constant). Each indicator $I_(j)(s)$ is a conjunction of the $4$ box-interval tests $0 ≤ s_i < U_i$, $0 ≤ v_i < V_i$, the pinned prefix bits $pi$, at most $2$ linear congruences modulo $r_j, r_k ≤ B$, and at most $4$ squarefree band-product conditions $f_(i)(a), f_(i)(a') in cal(S)$ on the integer affine forms $f_(i)(a) = g_(i)(a) + 6(a - m) H_(i)(a)(s_i + v_i a)$ (which are deterministically positive on $cal(B)$).
+2. *Bit sizes and band cutoff:* All box coordinates, affine coefficients, moduli, and affine values have $O(L_M) = O(W)$ bits. The band parameter $h = ceil(log_2 B) = Theta(K) = Theta(n^(1/3)(ln n)^(2/3)) = Theta(W^(1/2)(ln W)^(1/2))$ satisfies $h ≤ W^(9/10)$ effectively for all large $n$.
+3. *Prime-set membership and polynomial workspace:* The allowed prime set is all primes in $[sqrt(B), B]$ (requiring only the comparison $sqrt(B) ≤ p ≤ B$ in $O(h)$ time and space), matching the squarefree product-condition interface of Shunia [2, Theorem 2.1] (which uses no GRH — unlike Shunia's Theorem 1.1). Assuming Theorem 2.1 of [2] together with polynomial workspace $pp(W)$ across its block-predicate, Cauchy–Hermite [3, Appendix D], and Liu–Zhang–Ren scalar-contraction [4, Lemma 5.2] stages, *every single call to Theorem 2.1 computes $C_(j)(pi)$ deterministically in $2^(O(W/(log W)^(1/6))) = exp(O(L^(2/3)(ln L)^(1/6)))$ bit operations and $pp(W) = pp(n)$ work bits.*
 
 == Streaming bit-fixing and end-to-end cost
 
-*Proof of Theorem 1.* At each bit step $t = 0, dots.c, K_("bits") - 1$ of a base call $(u, m)$ and for $b in {0, 1}$, we evaluate $S(pi b) = 2^(|pi| + 1 - K_("bits")) sum_(j in J_0) tilde(c)_j C_(j)(pi b)$ *in streaming fashion*: iterate sequentially over $j in J_0$ (generating the index tuples $(a, a', r_j, z_j, r_k, z_k)$ in deterministic order with $O(L)$ counter bits), compute $tilde(c)_j$ to precision $2^(-ceil(100 b))$ using Section 4.3, call Theorem 2.1 to obtain $C_(j)(pi b)$, and add $tilde(c)_j C_(j)(pi b)$ into a single running dyadic accumulator of $O(b + L) = O(L)$ bits. No array indexed by $J_0$ is ever stored.
+*Proof of Theorem 1.* At each bit step $t = 0, dots.c, K_("bits") - 1$ of a base call $(u, m)$ and for $b in {0, 1}$, we evaluate $S(pi b) = 2^(|pi| + 1 - K_("bits")) sum_(j in J_0) tilde(c)_j C_(j)(pi b)$ *in streaming fashion*: iterate sequentially over $j in J_0$ (generating the index tuples $(a, a', r_j, z_j, r_k, z_k)$ in deterministic order with $O(L_M)$ counter bits), compute $tilde(c)_j$ to precision $2^(-ceil(140 b))$ using Section 4.3, call Theorem 2.1 to obtain $C_(j)(pi b)$, and add $tilde(c)_j C_(j)(pi b)$ into a single running dyadic accumulator of $O(b + L_M) = O(L_M)$ bits. No array indexed by $J_0$ is ever stored.
 
-- *Time per base call:* $2 K_("bits") |J_0| = O(L) exp(O(K))$ calls to Theorem 2.1 plus normalizer evaluations, totaling
+- *Time per base call:* $2 K_("bits") |J_0| = O(L_M) exp(O(K))$ calls to Theorem 2.1 plus normalizer evaluations, totaling
   $
     exp(O(K + n^(4/9)(ln n)^(5/9) + L^(2/3)(ln L)^(1/6))) = exp(O(L^(2/3)(ln L)^(1/6))).
   $
@@ -399,7 +403,7 @@ Why does Theorem 1 stop at $exp(O(L^(2/3)(ln L)^(1/6)))$ instead of breaking $ex
 
 In OpenAI's Cauchy–Hermite compression [3, Appendix D] and Liu–Zhang–Ren [4, Lemma 5.1(iii)], one recursion level partitions a wire network of $M = W r_b$ wires into $m_1 = 2^(r_1)$ groups and duplicates edges across the split by a factor $upright("dup") = 2$. At recursion depth $d ≥ 1$ with group counts $(2^(s_1), dots.c, 2^(s_d))$ and valuation parameters $(u_1, dots.c, u_d)$, keeping the contracted wire count $O(W)$ at level $j$ requires $u_j ≥ upright("dup")^(2(j-1)) r_b^2$ (for $upright("dup") = 2$, $u_j ≥ 4^(j-1) r_b^2$). Writing $s_j = c_j (lambda / u_j)$ under the joint label-degree cap $sum u_j s_j ≤ c_1 lambda$, balancing the degree drop across all $d$ levels yields a total log-group saving proportional to
 $
-  G(d, upright("dup")) := sum_(j=1)^d (upright("dup") - 1) / (upright("dup")^(2 j) - 1)
+  G(d, upright("dup")) := sum_(j=1)^d (upright("dup")^2 - 1) / (upright("dup")^(2 j) - 1)
   quad ("so at " upright("dup") = 2: quad G(d, 2) = sum_(j=1)^d 3/(4^j - 1)).
 $
 
@@ -430,10 +434,7 @@ $
 $
   F_(kappa)(r_b, r_g, u) ≥ rho^(-1/2) + sqrt(2/(c_1 lambda)) dot rho^kappa.
 $
-Minimizing $g_(kappa)(rho) = rho^(-1/2) + alpha rho^kappa$ ($alpha := sqrt(2/(c_1 lambda))$) over $rho > 0$ gives the unique stationary point $rho_star = (1/(2 kappa alpha))^(2/(2 kappa + 1)) = Theta(lambda^(1/(2 kappa + 1)))$ and optimal value
-$
-  g_(kappa)(rho_star) = Theta(lambda^(-1/(2(2 kappa + 1)))).
-$
+For $kappa > 0$, minimizing $g_(kappa)(rho) = rho^(-1/2) + alpha rho^kappa$ ($alpha := sqrt(2/(c_1 lambda))$) over $rho > 0$ gives the unique stationary point $rho_star = (1/(2 kappa alpha))^(2/(2 kappa + 1)) = Theta(lambda^(1/(2 kappa + 1)))$ and optimal value $g_(kappa)(rho_star) = Theta(lambda^(-1/(2(2 kappa + 1))))$; at the boundary $kappa = 0$, $g_(0)(rho) = rho^(-1/2) + alpha$ is strictly decreasing and attains its minimum on the feasible domain $rho ≤ lambda/10$ at the right endpoint $rho_star = lambda/10$ with $g_(0)(rho_star) = Theta(lambda^(-1/2))$, matching the same exponent formula at $kappa = 0$.
 Multiplying by the two-field bit height $W = Theta(L^(2/3)(ln L)^(1/3))$ — which in any scalar two-field polynomial sieve of degree $D$ and smoothness band $b$ is bounded below by $min_(D, b) max(L/D, D(b + 2 u ln u)) = ((8/3)^(1/3) + o(1)) L^(2/3)(ln L)^(1/3)$ with $u = L/(D b)$ (cf. Preprint I [1, Section 12.1]) — produces the exact log-time exponent
 $
   W dot g_(kappa)(rho_star) = Theta(L^(2/3) (ln L)^(1/3 - 1/(2(2 kappa + 1)))).
