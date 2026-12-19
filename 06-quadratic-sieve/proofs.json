@@ -1,7 +1,7 @@
 {
   "title": "Unconditional smooth relation counts, exact kernel dimension, and the three-class splitting obstruction for the deterministic quadratic sieve",
   "reference": "https://arturkorb3.github.io/faktorisierung-1/06-quadratic-sieve/quadratic-sieve.pdf",
-  "pdf_sha256": "0c6ad1374e2d53ae786ceee4f794ecf32a30b7c4f382e8cafed4f140c94bed24",
+  "pdf_sha256": "0d1b1d698ef7dbb1d2852881887c246ea253260482dd151eea36322aebf61ab6",
   "modules": [
     "RootKernel",
     "ScholzBarrier",

@@ -1,6 +1,6 @@
 # Unconditional smooth relation counts, exact kernel dimension, and the three-class splitting obstruction for the deterministic quadratic sieve
 
-Preprint VI · Working draft 1.0 · 18 December 2026
+Preprint VI · Working draft 1.3 · 19 December 2026
 
 Project curator · [arturkorb3 (Artur Korb)](https://github.com/arturkorb3) · AI-assisted mathematics · Not peer reviewed
 
@@ -12,7 +12,7 @@ Unconditional (GRH-free) circle-method smooth relation counts, exact asymptotic 
 
 Section 1 states Theorems 1–5. Section 2 proves Theorem 1 (parity-filtered two-block circle method, exact kernel dimension $(\lambda + \sqrt{\lambda^2 - 1})/2$ above $\lambda_* = 5/(2\sqrt 6)$, zero-relation ceiling $\lambda < \sqrt{2/3}$, and deterministic relation generation at $3/(2\sqrt 2)$). Section 3 proves Theorem 2 (uniform Jacobi factorization on even rows, root-kernel equivalence $\Delta_N = 0 \iff \mathbf 1 \in \operatorname{im}(q\vert_{\ker\widetilde E})$, extended multi-multiplier Prime Barrier `PB-2` via Scholz reciprocity, $(1,1)$-semiprime real-valued order-$4$ character product, and Gauss–Rédei odd class number for Blum semiprimes). Section 4 proves Theorems 3, 4, and 5 (symmetric-sieve public genus/pseudo-square/$\mathrm{Cl}(-4N)^2$ decoding, one-row word repair and sieve-internal pseudo-square multiplier flip, and unconditional odd-periodic exclusion of large fixed sign libraries). Section 5 documents the Lean 4.37.0 verification and end-to-end checks.
 
-**Scope.** Theorems 1, 2, 3, 4(2), and 5 are unconditional (no GRH). Only the density estimate $1 - B^{-5/36 + o(1)}$ for even-weight word hits in Theorem 4(1) uses Dirichlet-GRH; the algebraic coset annihilation itself is completely unconditional. Theorem 1(3) produces certified square congruences (not guaranteed proper factors) for almost all balanced semiprimes. No priority claim is made.
+**Scope.** Theorems 1, 2, 3, 4(2), and 5 are unconditional (no GRH), as is the pigeonhole existence of a 2-prime repair row for $|\mathcal{P}| \ge 5$ in Theorem 4(1). Only the supplementary word-hit density lower bound of at least $1 - B^{-5/36 + o(1)}$ at dyadic scale $\ln B \sim 3 S$ in Theorem 4(1) uses Dirichlet-GRH. Theorem 1(3) produces certified square congruences (not guaranteed proper factors) for almost all balanced semiprimes. No priority claim is made.
 
 ## Lean verification · Edition 1.0
 
