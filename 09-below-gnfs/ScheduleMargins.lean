@@ -117,14 +117,14 @@ theorem phase2_terminal_cost_lt_A :
   decide
 
 /-- Phase 2 exact lower bound `c_hi > 9/10` (used to certify `phase2_mesh_gt_six_fifths` with no gap):
-    since `c_hi = (1/(3*dh)*(1/P_mid + 1/A) + dh/6) / (1 - dh/(6*A))`, `c_hi > 9/10` is equivalent to
-    `10 * (1/(3*dh)*(1/P_mid + 1/A) + dh/6) > 9 * (1 - dh/(6*A))`. -/
+    since `c_hi = (1/(3*dh)*(1/P_mid + 1/A) + dh/6) / (1 - dh/(6*A)) = (2*s^3*(a+p) + d^2*a*p) / (s*d*p*(6*a - d))`,
+    `c_hi > 9/10` is equivalent to `9 * (6*a - d) * d * p * s < 10 * (2*(a+p)*s^3 + d^2*a*p)`. -/
 theorem phase2_chi_gt_nine_tenths :
     let a : Nat := 1905
     let p : Nat := 2050
     let d : Nat := 2840
     let s : Nat := 2000
-    9 * (6 * a - d) * d * p * s < 10 * (2 * (a + p) * s ^ 2 + d ^ 2 * a * p) * s := by
+    9 * (6 * a - d) * d * p * s < 10 * (2 * (a + p) * s ^ 3 + d ^ 2 * a * p) := by
   decide
 
 /-- Phase 2 contraction slope `< 1/2`: `3 * dh^2 * A < 6 + dh^3`. -/

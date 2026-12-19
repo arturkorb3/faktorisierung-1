@@ -34,7 +34,7 @@ PASS ResultantEntropy.lean
 'ResultantEntropy.pow_superadditive_step' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ResultantEntropy.prime2_cosine_dominates_all_p' depends on axioms: [propext, Classical.choice, Quot.sound]
 PASS axiom checks for 29 declarations
-Lean export: 5626236 bytes, SHA-256 b4c69f21db9a5961112bda65c43d0ff48eb98b492bcbaec661c5ed7a74991814
+Lean export: 5626059 bytes, SHA-256 f60c1c419afb25fbedd255ed029126e267fbe86c469e6d18fc0c5f77b186dd1c
 PASS leanchecker (proof.ndjson) | Lean default kernel accepts the solution
 PASS leanchecker-paranoid (proof.ndjson) | Lean default kernel accepts the solution
 PASS con-ron (proof.ndjson) | con-ron: accepted 1572 declarations (--verified)

@@ -1,6 +1,15 @@
-# Welche GRH-Nachweise sind für die vier Arbeiten verwendbar?
+# Welche GRH-Nachweise sind für die zehn Arbeiten verwendbar?
 
-Stand 16. Dezember 2026. Diese Notiz unterscheidet den publizierten mathematischen Eingang von den in diesem Paket lokal nachgeprüften Beweisketten. Sie ist selbst keine zusätzliche Lean-Datei.
+Stand 19. Dezember 2026 (Edition 1.6 · Preprints I–X). Diese Notiz unterscheidet den publizierten mathematischen Eingang von den in diesem Paket lokal nachgeprüften Beweisketten. Sie ist selbst keine zusätzliche Lean-Datei.
+
+## 0. Übersicht nach Preprints (I–X)
+
+| Preprints | GRH / RH-Status | Erläuterung |
+|---|---|---|
+| **I, III (Satz 1 & (10)), V, VIII, X (6.29 / 7.29 / 8.72)** | **Vollständig GRH- und RH-frei** | Nutzen ausschließlich klassische effektive unbedingte Eingänge (Khale, Page 1935, Großes Sieb, Heath-Brown 1995, Rosser–Iwaniec, Brox `U14.1`). Preprint V (Thm. 1) und VIII (Thm. 2(b)) nutzen zusätzlich Shunias Zählnetz-Satz (`2612.03218v1`), bleiben aber komplett ohne GRH. Preprint X trennt die Cureton–Thorner-Erweiterung (`5.32`, `2610.00200v2`) ausdrücklich von den klassisch-unbedingten Schedules. |
+| **VI (Quadratisches Sieb)** | **Überwiegend GRH-frei** | Sätze 1, 2, 3, 4(2) und 5 benötigen keine GRH; nur die Worttreffer-Dichte in Satz 4(1) verwendet Dirichlet-GRH. |
+| **II, III (Kalibrierung (11)), IV, VII** | **Dirichlet-GRH** (bzw. **Hypothese C** in IV) | Nutzen die unten diskutierten Primzahlsummen- bzw. Chebotarev-Schnittstellen. |
+| **IX (`1.9050 < (64/9)^(1/3)`)** | **RH + Dirichlet-GRH** (Thm. 1–2) · **Unbedingt** (Thm. 3) | Theorems 1–2 importieren dieselben RH- und Dirichlet-GRH-Eingänge wie Browns `OneNorm` (`2612.02791v1`). Alle drei strukturellen Barrieren in Theorem 3 (Gitter-Konvexität $\gamma \le 1$, Resultanten-Entropie $k = 2$, LSH-/Kosinus-Kollaps) sind vollständig unbedingt. |
 
 ## 1. Was extern verifiziert wurde
 
@@ -8,7 +17,7 @@ Stand 16. Dezember 2026. Diese Notiz unterscheidet den publizierten mathematisch
 
 Der [separate MIT-Bericht zur erweiterten Fassung](https://math.mit.edu/~drew/erh/) behandelt insbesondere die erweiterte Aussage für Dedekind-Zetafunktionen von Zahlkörpern. Der Bericht hält die erfolgreiche Prüfung der angegebenen formalen Aussagen und die Frage nach ihrer mathematischen Interpretation auseinander. Das Gleiche gilt für die in dieser Beilage formalisierten Sätze.
 
-Diese externen Bibliotheken wurden hier weder neu gebaut noch in einen der vier lokalen Beweisexporte aufgenommen. Keiner der lokalen Endpunkte enthält eine als zusätzliches Axiom eingeführte GRH.
+Diese externen Bibliotheken wurden hier weder neu gebaut noch in einen der zehn lokalen Beweisexporte aufgenommen. Keiner der lokalen Endpunkte enthält eine als zusätzliches Axiom eingeführte GRH.
 
 ## 2. Die Übertragung auf die Primzahlsummen
 
@@ -29,4 +38,4 @@ Der [kombinierte Build des int-fac-Projekts](https://github.com/gldanoob/int-fac
 
 ## 4. Konsequenz für die Publikationsangabe
 
-Die bereits formal belegte Dirichlet-GRH sollte als solcher Eingang benannt werden. Die Hypothesen (PS), (11), C und D beschreiben die konkret verwendeten analytischen Schnittstellen. Die analytischen Folgerungen und deren Anwendungen sind in dieser Edition weiterhin außerhalb der eigenen Lean-Exporte. Paper III, Theorem 1, und die Rangaussage (10) benötigen keine davon. Paper I hat eine andere, klassische analytische Beweisroute.
+Die bereits formal belegte Dirichlet-GRH sollte als solcher Eingang benannt werden. Die Hypothesen (PS), (11), C und D (sowie die analogen Primzahl- bzw. `OneNorm`-Eingänge in VI § 4(1), VII und IX Thm. 1–2) beschreiben die konkret verwendeten analytischen Schnittstellen. Die analytischen Folgerungen und deren Anwendungen sind in dieser Edition weiterhin außerhalb der eigenen Lean-Exporte. Paper I, Paper III (Theorem 1 & Rangaussage (10)), Paper V, Paper VI (Sätze 1–3, 4(2), 5), Paper VIII, Paper IX (Theorem 3) und Paper X (klassische Schedules `6.29`, `7.29`, `8.72`) benötigen keine GRH.

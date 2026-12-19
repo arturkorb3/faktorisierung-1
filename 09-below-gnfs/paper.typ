@@ -199,10 +199,10 @@ In particular, across all 16 steps the concentration excess obeys $beta_("bud") 
 #table(columns:(0.55fr,1.35fr,0.8fr,0.8fr,0.65fr,0.85fr,0.85fr,1.05fr),align:center,inset:4.2pt,
  table.header(table.cell(fill:pale)[*$ell$*],table.cell(fill:pale)[*$P_(ell-1) -> P_ell$*],table.cell(fill:pale)[*$b_(2, ell)$*],table.cell(fill:pale)[*$kappa_ell$*],table.cell(fill:pale)[*$delta_ell$*],table.cell(fill:pale)[*$s_(R, ell)$*],table.cell(fill:pale)[*$s_(A, ell)$*],table.cell(fill:pale)[*$s_R + s_A - kappa$*]),
  [1],[1.0250 $->$ 1.0233],[0.832],[0.1205],[1.35],[0.2413],[0.8315],[0.9523],
- [4],[1.0190 $->$ 1.0164],[0.832],[0.1205],[1.36],[0.2411],[0.8316],[0.9522],
- [8],[1.0062 $->$ 1.0018],[0.830],[0.1225],[1.37],[0.2429],[0.8319],[0.9523],
- [12],[0.9853 $->$ 0.9785],[0.828],[0.1245],[1.38],[0.2469],[0.8299],[0.9523],
- [16],[0.9543 $->$ 0.9525],[0.826],[0.1265],[1.40],[0.2500],[0.8268],[0.9503],
+ [4],[1.0190 $->$ 1.0164],[0.832],[0.1205],[1.36],[0.2411],[0.8317],[0.9523],
+ [8],[1.0062 $->$ 1.0018],[0.830],[0.1225],[1.37],[0.2429],[0.8320],[0.9523],
+ [12],[0.9853 $->$ 0.9785],[0.828],[0.1245],[1.38],[0.2469],[0.8300],[0.9523],
+ [16],[0.9543 $->$ 0.9525],[0.826],[0.1265],[1.40],[0.2500],[0.8269],[0.9503],
 )
 ]
 *(Selected rows of the 16-step ladder; all 16 consecutive steps are certified in exact integer arithmetic in Section 5.)*
