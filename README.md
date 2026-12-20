@@ -1,12 +1,12 @@
 # Integer factorization
 
-Ten independent preprints · Working drafts v1.0 · 19 December 2026
+Ten independent preprints · Working drafts · 20 December 2026
 
 Project curator · [arturkorb3 (Artur Korb)](https://github.com/arturkorb3) · AI-assisted mathematics. These drafts have not undergone peer review. No priority claim is made. Each paper contains its own definitions, arguments, qualifications and bibliography. The Lean supplement proves Theorem 1 of Paper III and selected finite algebraic, combinatorial and threshold results across all ten papers. It does not certify every claim in these manuscripts.
 
 [Read on GitHub Pages](https://arturkorb3.github.io/faktorisierung-1/) · [Peer feedback (Discussions)](https://github.com/arturkorb3/faktorisierung-1/discussions) · [Download all ten preprints](https://arturkorb3.github.io/faktorisierung-1/packages/Semiprimen-Preprints.zip) · [Lean supplement 1.6](https://arturkorb3.github.io/faktorisierung-1/packages/Lean-Preprints-1.6.zip) · [SHA-256 checksums](SHA256SUMS)
 
-Each package can be extracted and used by itself. The ten manuscripts cover 121 pages. The 50 Lean modules use only the standard library (`Std`). The 263 axiom checks include supporting lemmas.
+Each package can be extracted and used by itself. The ten manuscripts cover 123 pages. The 50 Lean modules use only the standard library (`Std`). The 263 axiom checks include supporting lemmas.
 
 ## I · [Deterministic integer factorization in two-thirds time and one-third space](https://arturkorb3.github.io/faktorisierung-1/01-time-space/)
 
@@ -70,13 +70,13 @@ Theorem 1 assumes Shunia's exact counting theorem together with the classical ef
 
 ## VI · [Unconditional smooth relation counts, exact kernel dimension, and the three-class splitting obstruction for the deterministic quadratic sieve](https://arturkorb3.github.io/faktorisierung-1/06-quadratic-sieve/)
 
-Proves unconditional (GRH-free) circle-method smooth relation counts, the exact asymptotic F₂-kernel dimension above λ_* = 5/(2√6) via Harper's weighted L^p restriction theorem and Fourier dilation, deterministic relation generation at 3/(2√2) ≈ 1.061, and the root-branch right-kernel three-class signature separating primes P ≡ 1 mod 4 (Scholz reciprocity), (1,1)-semiprimes, and Blum semiprimes (Gauss–Rédei odd class number), along with a symmetric public pseudo-square decoder, two one-row splitting repairs (unconditional pigeonhole for d ≥ 5 plus Dirichlet-GRH density ≥ 1 − B^(−5/36 + o(1)) at ln B ~ 3S), and odd-periodic exclusion of large fixed sign libraries.
+Version 1.4 proves unconditional logarithmic smooth-row counts and the exact logarithmic F₂-kernel dimension for λ ≥ 5/(2√6) outside the stated exceptional sets. It gives a deterministic relation-generation exponent of 3/(2√2) ≈ 1.061, rank-conditional root-branch signatures, a full-rank symmetric decoder, one-row repair criteria on a fixed factor base, and bounds against fixed sign libraries.
 
 Theorems 1, 2, 3, 4(2) and 5, as well as pigeonhole existence in Theorem 4(1) for d ≥ 5, require no GRH; only the supplementary word-hit density lower bound at ln B ~ 3S in Theorem 4(1) uses Dirichlet-GRH. Theorem 1(3) produces certified square congruences rather than guaranteed proper factors.
 
 [PDF](https://arturkorb3.github.io/faktorisierung-1/06-quadratic-sieve/quadratic-sieve.pdf) · [Package](https://arturkorb3.github.io/faktorisierung-1/packages/Preprint-VI.zip) · [Guide and reproduction](06-quadratic-sieve/README.md) · [Typst](06-quadratic-sieve/paper.typ) · [Lean 1.0](https://arturkorb3.github.io/faktorisierung-1/packages/Preprint-VI-Lean-1.0.zip) · [Statements](06-quadratic-sieve/statements.txt) · [Audit](06-quadratic-sieve/lean-report.txt)
 
-**Checked in Lean.** Four modules (26 axiom checks) certify root-kernel equivalence and the single-prime witness criterion, the extended multi-multiplier Prime Barrier PB-2, real-valuedness of Ψ = ψ_{p₁}ψ_{p₂}, Rédei parity, symmetric uniqueness and Fredholm alternative, one-row coset annihilation and prime zero-density impossibility, and all threshold identities of Theorem 1.
+**Checked in Lean.** Four modules (26 axiom checks) verify finite root-kernel and character-sign implications, symmetric uniqueness, fixed-width one-row coset annihilation, and threshold identities. The analytic bounds and the application of the algebraic hypotheses to the arithmetic rows are outside these formal checks.
 
 **Still open in Lean.** The circle-method and large-sieve estimates of Theorems 1 and 5, quadratic reciprocity and genus theory over ℚ(√N), and the GRH word-density bound remain outside the checked proof.
 

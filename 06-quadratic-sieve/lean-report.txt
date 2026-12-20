@@ -31,7 +31,7 @@ PASS SieveThresholds.lean
 'SieveThresholds.algorithm_constant_w1' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SieveThresholds.proper_divisor_from_split' depends on axioms: [propext, Classical.choice, Quot.sound]
 PASS axiom checks for 26 declarations
-Lean export: 7511233 bytes, SHA-256 cc4f883bb6c0184b7d72d0074e0ab98cc9a41513451b894a9d7a060c4eaec0e3
+Lean export: 7514411 bytes, SHA-256 580556905631a17ebc756959b0b9d0f6ebc02052a687249ab6cd2c58c1c26663
 PASS leanchecker (proof.ndjson) | Lean default kernel accepts the solution
 PASS leanchecker-paranoid (proof.ndjson) | Lean default kernel accepts the solution
 PASS con-ron (proof.ndjson) | con-ron: accepted 1895 declarations (--verified)

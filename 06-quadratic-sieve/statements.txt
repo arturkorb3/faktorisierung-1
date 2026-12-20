@@ -49,13 +49,14 @@ ScholzBarrier.symmetric_fredholm_unsolvable (E_sym : List (List Bool)) (rhs lam 
   ¬∃ c, RootKernel.matVec2 E_sym c = rhs
 OneRowRepair.one_row_kills_coset (E : List (List Bool)) (y s cp v : List Bool) (b : Bool)
   (hs_len : s.length = cp.length)
-  (hsat : ∀ (x : List Bool), RootKernel.matVec2 E x = y → x = s ∨ x = RootKernel.xorVec s cp)
-  (hcp : RootKernel.dot2 v cp = false) (hflip : RootKernel.dot2 v s ≠ b) : ¬∃ x, RootKernel.matVec2 (v :: E) x = b :: y
+  (hsat : ∀ (x : List Bool), x.length = s.length → RootKernel.matVec2 E x = y → x = s ∨ x = RootKernel.xorVec s cp)
+  (hcp : RootKernel.dot2 v cp = false) (hflip : RootKernel.dot2 v s ≠ b) :
+  ¬∃ x, x.length = s.length ∧ RootKernel.matVec2 (v :: E) x = b :: y
 OneRowRepair.one_word_row_splits (E : List (List Bool)) (y s cp v : List Bool) (target : Bool)
   (hs_len : s.length = cp.length) (hv_len : v.length = s.length)
-  (hsat : ∀ (x : List Bool), RootKernel.matVec2 E x = y → x = s ∨ x = RootKernel.xorVec s cp)
+  (hsat : ∀ (x : List Bool), x.length = s.length → RootKernel.matVec2 E x = y → x = s ∨ x = RootKernel.xorVec s cp)
   (hsupp : OneRowRepair.supportedOnHalf target v s) (heven : OneRowRepair.weightParity v = false)
-  (hcp : RootKernel.dot2 v cp = false) : ¬∃ x, RootKernel.matVec2 (v :: E) x = true :: y
+  (hcp : RootKernel.dot2 v cp = false) : ¬∃ x, x.length = s.length ∧ RootKernel.matVec2 (v :: E) x = true :: y
 OneRowRepair.prime_zero_repair_density (target : Bool) (v sigmaP : List Bool) (hlen : v.length = sigmaP.length)
   (hsupp : OneRowRepair.supportedOnHalf target v sigmaP) (heven : OneRowRepair.weightParity v = false) :
   RootKernel.dot2 v sigmaP ≠ true

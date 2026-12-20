@@ -11,6 +11,8 @@ Verifies:
      tables, plus algebraic zero-hit verification on the neighbor prime 36097.
   4. Threshold constants of Theorem 1 (sqrt(2/3), 1, 5/(2 sqrt 6), 3/(2 sqrt 2))
      and Gauss-Redei parity checks.
+  5. Scope counterexamples for MPQS parities, fixed-width repair, and the
+     distinction between the canonical prime sign vector and other solutions.
 """
 
 import math
@@ -157,7 +159,7 @@ def check_three_class_signature() -> None:
     print("== Check 1: Three-class root-kernel signature (Theorem 2 / QS-1 & PB-2) ==")
     cases = [
         ("Prime 1 mod 8", 1000033, 80, 6000, 0, 1, 0),
-        ("Prime 5 mod 8", 1000037, 80, 6000, 0, 1, 0),
+        ("Prime 5 mod 8", 1000037, 80, 6000, 0, 2, 0),
         ("Blum 1019*1031", 1019 * 1031, 80, 6000, 1, 1, 1),
         ("Semiprime (1,1) 1009*1033", 1009 * 1033, 80, 6000, 1, 2, 0),
     ]
@@ -165,7 +167,7 @@ def check_three_class_signature() -> None:
         primes, rows = collect_even_rows(N, B, win, sign=1)
         active = [j for j in range(len(primes)) if any(e[j] % 2 == 1 for _, _, e in rows)]
         act_primes = [primes[j] for j in active]
-        # Build E and E_tilde restricted to active columns
+        # Use active primes and retain both branch columns of each split prime.
         E_rows = []
         y_bits = []
         # Map active primes into split columns
@@ -197,31 +199,22 @@ def check_three_class_signature() -> None:
             E_rows.append(rmask)
             Et_rows.append(tmask)
             y_bits.append(1 if jacobi(x, N) == -1 else 0)
-        # Drop inactive split columns
-        act_tcols = [c for c in range(len(split_cols)) if any((m >> c) & 1 for m in Et_rows)]
-        Et_compact = []
-        for m in Et_rows:
-            cm = 0
-            for new_c, old_c in enumerate(act_tcols):
-                if (m >> old_c) & 1:
-                    cm |= 1 << new_c
-            Et_compact.append(cm)
         rk_E = gf2_rank(E_rows)
-        rk_Et = gf2_rank(Et_compact)
+        rk_Et = gf2_rank(Et_rows)
         dim_ker_E = len(act_primes) - rk_E
-        dim_ker_Et = len(act_tcols) - rk_Et
+        dim_ker_Et = len(split_cols) - rk_Et
         sol = gf2_solve(E_rows, y_bits, len(act_primes))
         delta = 0 if sol is not None else 1
         # Verify single-prime witnesses e_(l,+) + e_(l,-) in row space of E_tilde
-        pos_in_compact = {old_c: new_c for new_c, old_c in enumerate(act_tcols)}
+        nonzero_cols = {c for c in range(len(split_cols)) if any((m >> c) & 1 for m in Et_rows)}
         p3_both = [
             j for j, r in enumerate(act_primes)
-            if r % 4 == 3 and col_map[(j, 1)] in pos_in_compact and col_map[(j, -1)] in pos_in_compact
+            if r % 4 == 3 and col_map[(j, 1)] in nonzero_cols and col_map[(j, -1)] in nonzero_cols
         ]
         witnesses = 0
         for j in p3_both:
-            pair_vec = (1 << pos_in_compact[col_map[(j, 1)]]) | (1 << pos_in_compact[col_map[(j, -1)]])
-            if gf2_rank(Et_compact + [pair_vec]) == rk_Et:
+            pair_vec = (1 << col_map[(j, 1)]) | (1 << col_map[(j, -1)])
+            if gf2_rank(Et_rows + [pair_vec]) == rk_Et:
                 witnesses += 1
         assert dim_ker_E == exp_kE and dim_ker_Et == exp_kEt and delta == exp_delta
         if exp_delta == 1:
@@ -230,7 +223,7 @@ def check_three_class_signature() -> None:
             assert witnesses == 0
         print(
             f"  {label:26s}: rows={len(rows):2d}, dim_kerE={dim_ker_E}, dim_kerEt={dim_ker_Et}, "
-            f"Delta={delta}, witnesses={witnesses}/{len(p3_both)}"
+            f"Delta={delta}, witnesses={witnesses}/{len(p3_both)}, zero branches={len(split_cols)-len(nonzero_cols)}"
         )
 
 
@@ -241,25 +234,19 @@ def check_symmetric_decoder() -> None:
         primes, pos_rows = collect_even_rows(N, 70, 2000, sign=1)
         _, neg_rows = collect_even_rows(N, 70, 2000, sign=-1)
         all_rows = pos_rows + neg_rows
-        active = [j for j in range(len(primes)) if any(e[j] & 1 for _, _, e in all_rows)]
-        act_primes = [primes[j] for j in active]
         masks = []
         rhs = []
         for idx, (_, _, exps) in enumerate(all_rows):
-            m = 0
-            for a, j in enumerate(active):
-                if exps[j] & 1:
-                    m |= 1 << a
-            masks.append(m)
+            masks.append(sum((e & 1) << j for j, e in enumerate(exps)))
             rhs.append(0 if idx < len(pos_rows) else 1)
-        assert gf2_rank(masks) == len(act_primes), "Expected full column rank"
-        cp_pub = gf2_solve(masks, rhs, len(act_primes))
+        assert gf2_rank(masks) == len(primes), "Expected full column rank"
+        cp_pub = gf2_solve(masks, rhs, len(primes))
         assert cp_pub is not None
-        cp_true = [1 if jacobi(r, p) == -1 else 0 for r in act_primes]
+        cp_true = [1 if jacobi(r, p) == -1 else 0 for r in primes]
         assert cp_pub == cp_true
-        cl_hits = sum(1 for a, r in enumerate(act_primes) if r % 4 == 1)
+        cl_hits = sum(r % 4 == 1 for r in primes)
         print(
-            f"  Blum N={N:5d} ({p}*{q}): full rank on {len(act_primes)} primes -> "
+            f"  Blum N={N:5d} ({p}*{q}): full rank on {len(primes)} primes -> "
             f"100% pseudo-square & Cl(-4N)^2 match ({cl_hits} primes 1 mod 4)."
         )
 
@@ -485,7 +472,38 @@ def check_thresholds_and_redei() -> None:
         redei_prod = jacobi(-p, q) * jacobi(-q, p)
         assert redei_prod == -1
     print("  Gauss-Redei product (-p/q)(-q/p) = -1 verified on all Blum test pairs.")
-    print("All end-to-end quadratic-sieve checks passed.")
+
+
+def check_scope_counterexamples() -> None:
+    print("== Check 5: Parity and fixed-base scope counterexamples ==")
+    p = 29
+    for a, b, x, z in ((5, 3, 1, 7), (5, 2, 2, 23)):
+        root = a * x + b
+        assert root * root == p + a * z and jacobi(root, p) == -1
+        assert pow(z, (p - 1) // 4, p) == 1
+        assert pow(a * z, (p - 1) // 4, p) == p - 1
+    print("  MPQS P=29: z-only rows fail; including the parity of A fixes both examples.")
+
+    n = 1457
+    primes, rows = collect_even_rows(n, 30, 2)
+    assert primes == [7, 11, 13, 23, 29] and len(rows) == 1
+    x, z, exps = rows[0]
+    assert (x, z) == (40, 11 * 13) and jacobi(x, n) == -1
+    old = sum((e & 1) << j for j, e in enumerate(exps))
+    assert old.bit_count() - gf2_rank([old]) == 1
+    assert len(primes) - gf2_rank([old]) == 4
+    assert 68**2 % n == 11 * 23 and jacobi(68, n) == -1
+    append = (1 << primes.index(11)) | (1 << primes.index(23))
+    assert gf2_solve([old, append], [1, 1], len(primes)) == [0, 0, 1, 1, 0]
+    print("  Blum N=1457: active nullity 1, full nullity 4; adding the word does not split.")
+
+    primes = [5, 7, 13]
+    assert 22**2 - p == math.prod(primes) and jacobi(22, p) == 1
+    assert 8**2 % p == (5 * 7) % p and jacobi(8, p) == -1
+    sigma = [int(pow(r, (p - 1) // 4, p) == p - 1) for r in primes]
+    assert gf2_solve([0b111], [0], len(primes)) == [0, 0, 0]
+    assert sum(sigma) % 2 == 0 and sum(sigma[:2]) % 2 == 1
+    print("  Prime P=29: a word rejects the zero solution but preserves the canonical solution.")
 
 
 def main() -> None:
@@ -493,6 +511,8 @@ def main() -> None:
     check_symmetric_decoder()
     check_one_row_repairs()
     check_thresholds_and_redei()
+    check_scope_counterexamples()
+    print("All end-to-end quadratic-sieve checks passed.")
 
 
 if __name__ == "__main__":

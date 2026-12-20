@@ -101,7 +101,7 @@
 </head>
 <body><header><div><span>Faktorisierung 1 &nbsp; / &nbsp; Preprints</span><span>19 December 2026 &nbsp; · &nbsp; Papers 1.0 · Lean 1.6</span></div>
 <h1>Integer factorization</h1>
-<p>Ten independent working papers curated by Artur Korb (121 pages, 50 Std-only Lean 4.37.0 modules, 263 axiom checks). Papers I–VIII develop unconditional and deterministic subexponential factorization; Papers IX–X push rigorous randomized L<sub>N</sub>[1/3] factoring strictly below (64/9)<sup>1/3</sup> under RH+GRH and down to L<sub>N</sub>[1/3, 6.29] (and 7.29 with pure U14.1 uniform windows) unconditionally. All drafts await independent peer review.</p>
+<p>Ten independent working papers curated by Artur Korb (123 pages, 50 Std-only Lean 4.37.0 modules, 263 axiom checks). Papers I–VIII develop unconditional and deterministic subexponential factorization; Papers IX–X push rigorous randomized L<sub>N</sub>[1/3] factoring strictly below (64/9)<sup>1/3</sup> under RH+GRH and down to L<sub>N</sub>[1/3, 6.29] (and 7.29 with pure U14.1 uniform windows) unconditionally. All drafts await independent peer review.</p>
 <nav class="collection-nav" aria-label="Collection">
 <a class="pdf" href="packages/Semiprimen-Preprints.zip" download>Download all ten · ZIP</a>
 <a href="https://github.com/arturkorb3/faktorisierung-1">GitHub repository</a>
@@ -192,15 +192,15 @@
 <article id="paper-VI" aria-labelledby="paper-title-VI">
    <div aria-hidden="true" class="num">VI</div>
    <div>
-   <p class="label">Quadratic sieve theory <span> / </span> 12 pages</p>
+   <p class="label">Quadratic sieve theory <span> / </span> 14 pages · v1.4</p>
    <h2 id="paper-title-VI"><a href="06-quadratic-sieve/">Unconditional smooth relation counts, exact kernel dimension, and the three-class splitting obstruction for the deterministic quadratic sieve</a></h2>
-   <p>Proves unconditional (GRH-free) smooth relation counts, exact asymptotic F<sub>2</sub>-kernel dimension above λ<sub>*</sub> = 5/(2√6) via Harper's weighted L<sup>p</sup> restriction theorem and Fourier dilation, deterministic relation generation at 3/(2√2) ≈ 1.061, and the root-branch right-kernel three-class signature with public pseudo-square decoding, one-row repairs (unconditional pigeonhole for d ≥ 5 plus GRH density ≥ 1 − B<sup>−5/36+o(1)</sup> at ln B ~ 3S), and odd-periodic exclusion of large fixed sign libraries.</p>
+   <p>Proves unconditional logarithmic smooth-row counts and the exact logarithmic F<sub>2</sub>-kernel dimension for λ ≥ 5/(2√6) outside the stated exceptional sets. Gives deterministic relation generation at 3/(2√2) ≈ 1.061, rank-conditional root-branch signatures, a full-rank symmetric decoder, one-row repair criteria on a fixed factor base, and bounds against fixed sign libraries.</p>
    <p class="scope">Theorems 1, 2, 3, 4(2) and 5, as well as pigeonhole existence in Theorem 4(1) for d ≥ 5, require no GRH; only the supplementary word-hit density lower bound at ln B ~ 3S in Theorem 4(1) uses Dirichlet-GRH. Theorem 1(3) certifies nonempty square congruences rather than guaranteed proper factors.</p>
    <nav aria-label="Files for preprint VI"><a class="pdf" href="06-quadratic-sieve/quadratic-sieve.pdf">Read PDF</a>
    <a href="06-quadratic-sieve/">Abstract &amp; reference</a>
    <a href="packages/Preprint-VI.zip" download>Full package ↓</a><a href="06-quadratic-sieve/paper.typ" download>Typst source</a><a href="06-quadratic-sieve/#checks">Lean proofs</a></nav>
    <details><summary>Lean 1.0 · 26 axiom checks</summary>
-   <p><strong>Root-kernel equivalence, Scholz barrier, one-row repair &amp; thresholds</strong></p><p>Four Std-only modules certify root-kernel equivalence and the single-prime witness criterion, the extended multi-multiplier Prime Barrier PB-2, real-valuedness of Ψ = ψ<sub>p₁</sub>ψ<sub>p₂</sub>, Rédei parity, symmetric uniqueness/Fredholm, one-row coset annihilation and all threshold identities of Theorem 1.</p><p>The circle-method and large-sieve estimates, quadratic reciprocity and genus theory over ℚ(√N), and the GRH word-density bound remain outside Lean.</p>
+   <p><strong>Root-kernel equivalence, sign identities, one-row repair &amp; thresholds</strong></p><p>Four Std-only modules verify finite root-kernel and character-sign implications, symmetric uniqueness, fixed-width one-row coset annihilation, and threshold identities. The analytic estimates and the application of the hypotheses to arithmetic rows are outside these checks.</p>
    <nav aria-label="Proofs for preprint VI"><a href="06-quadratic-sieve/#checks">Proofs and scope</a><a href="06-quadratic-sieve/statements.txt">Exact statements</a>
    <a href="06-quadratic-sieve/lean-report.txt">Audit log</a><a href="packages/Preprint-VI-Lean-1.0.zip" download>Lean package ↓</a></nav></details>
    </div>

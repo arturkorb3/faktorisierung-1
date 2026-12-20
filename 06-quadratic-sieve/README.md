@@ -1,18 +1,18 @@
 # Unconditional smooth relation counts, exact kernel dimension, and the three-class splitting obstruction for the deterministic quadratic sieve
 
-Preprint VI · Working draft 1.3 · 19 December 2026
+Preprint VI · Working draft 1.4 · 20 December 2026
 
 Project curator · [arturkorb3 (Artur Korb)](https://github.com/arturkorb3) · AI-assisted mathematics · Not peer reviewed
 
 [Read the paper](quadratic-sieve.pdf) · [Single-file Typst source](paper.typ) · [Check report](lean-report.txt)
 
-Unconditional (GRH-free) circle-method smooth relation counts, exact asymptotic $\mathbb F_2$-kernel dimension, deterministic relation generation in $\exp((3/(2\sqrt 2) + \epsilon) S)$, and the complete algebraic theory of the root-branch right-kernel splitting obstruction for the quadratic sieve.
+Unconditional logarithmic smooth-row counts and kernel-dimension bounds for actual quadratic-sieve windows, deterministic relation generation in $\exp((3/(2\sqrt 2)+\epsilon)S)$, and an algebraic characterization of the Jacobi-sign obstruction. The three-class table describes conditional rank signatures; it is not a theorem that those ranks are attained.
 
 ## Reading guide
 
-Section 1 states Theorems 1–5. Section 2 proves Theorem 1 (parity-filtered two-block circle method, exact kernel dimension $(\lambda + \sqrt{\lambda^2 - 1})/2$ above $\lambda_* = 5/(2\sqrt 6)$, zero-relation ceiling $\lambda < \sqrt{2/3}$, and deterministic relation generation at $3/(2\sqrt 2)$). Section 3 proves Theorem 2 (uniform Jacobi factorization on even rows, root-kernel equivalence $\Delta_N = 0 \iff \mathbf 1 \in \operatorname{im}(q\vert_{\ker\widetilde E})$, extended multi-multiplier Prime Barrier `PB-2` via Scholz reciprocity, $(1,1)$-semiprime real-valued order-$4$ character product, and Gauss–Rédei odd class number for Blum semiprimes). Section 4 proves Theorems 3, 4, and 5 (symmetric-sieve public genus/pseudo-square/$\mathrm{Cl}(-4N)^2$ decoding, one-row word repair and sieve-internal pseudo-square multiplier flip, and unconditional odd-periodic exclusion of large fixed sign libraries). Section 5 documents the Lean 4.37.0 verification and end-to-end checks.
+Section 2 gives the two-block circle-method estimates, the kernel upper bounds via pair and three-star counts (including the boundary cases), and the cost of relation generation. Section 3 proves the root-kernel equivalence, states the prime barrier using the full signed right-hand side of each congruence, and separates the classical Blum class-number facts from the matrix-rank conditions. Section 4 gives the full-rank decoder, word and multiplier repair on a fixed full base, and the exclusion of fixed sign libraries. Section 5 states what the Lean and finite checks cover.
 
-**Scope.** Theorems 1, 2, 3, 4(2), and 5 are unconditional (no GRH), as is the pigeonhole existence of a 2-prime repair row for $|\mathcal{P}| \ge 5$ in Theorem 4(1). Only the supplementary word-hit density lower bound of at least $1 - B^{-5/36 + o(1)}$ at dyadic scale $\ln B \sim 3 S$ in Theorem 4(1) uses Dirichlet-GRH. Theorem 1(3) produces certified square congruences (not guaranteed proper factors) for almost all balanced semiprimes. No priority claim is made.
+**Scope.** Only the supplementary word-hit density bound in Theorem 4(1), at least $1-B^{-5/36+o(1)}$ at dyadic scale $\ln B\sim3S$, uses Dirichlet-GRH. Existence of a word is not a bound for finding it. Theorem 1(3) returns a verified proper divisor or a certified square congruence for almost all balanced semiprimes, not necessarily a proper factor. No priority claim is made.
 
 ## Lean verification · Edition 1.0
 
@@ -21,8 +21,8 @@ Section 1 states Theorems 1–5. Section 2 proves Theorem 1 (parity-filtered two
 Four standalone Lean 4.37.0 (`import Std` only, no Mathlib) modules certify 26 declarations, replayed by `leanchecker`, `leanchecker-paranoid`, `con-ron`, `con-leche`, and `nanoda_bin`:
 
 - `RootKernel.lean` (7 checks): Duality of $\iota : \ker E \hookrightarrow \ker\widetilde E$, full root-kernel equivalence (`root_kernel_equiv`), dimension-1 splitting (`zero_diff_kernel_forces_split`), and dual single-prime witness (`single_prime_witness_forces_split`).
-- `ScholzBarrier.lean` (6 checks): Extended Prime Barrier (`prime_barrier_pb2`), real-valuedness & multiplicativity of $\Psi = \psi_{p_1}\psi_{p_2}$ (`one_one_product_is_real`, `realSignBit_add`), Rédei parity (`redei_blum_obstruction`), and symmetric uniqueness & Fredholm alternative (`symmetric_unique_solution`, `symmetric_fredholm_unsolvable`).
-- `OneRowRepair.lean` (6 checks): Majority-half pigeonhole, even-word vanishing on constant halves, one-row coset annihilation (`one_row_kills_coset`, `one_word_row_splits`), and prime zero-density impossibility (`prime_zero_repair_density`).
+- `ScholzBarrier.lean` (6 checks): Finite sign identities, assembly of prime row equations from row hypotheses, symmetric uniqueness, and the implication from a dual witness to inconsistency.
+- `OneRowRepair.lean` (6 checks): Majority-half pigeonhole, fixed-width one-row coset annihilation (`one_row_kills_coset`, `one_word_row_splits`), and even-word vanishing for a constant canonical prime sign.
 - `SieveThresholds.lean` (7 checks): Relation-excess minimum $1$, kernel-dimension fixed point $b_+(\lambda)$, exact meeting & monotonicity at $\lambda_* = 5/(2\sqrt 6)$, algorithm constant $W_1 = 3/(2\sqrt 2)$, and proper gcd extraction (`proper_divisor_from_split`).
 
 ## Evidence and reproduction
@@ -35,4 +35,4 @@ python verify.py --lean PATH_TO_LEAN
 python verify.py --full --lean PATH_TO_LEAN --typst PATH_TO_TYPST
 ```
 
-The standalone check `qs_check.py` (standard library only, reference output `qs_check.txt`) verifies the three-class signature, symmetric public decoding, both one-row repairs on three saturated failed Blum tables, the multi-multiplier prime countercheck on $P = 36097$, and the threshold constants.
+The standalone check `qs_check.py` (standard library only, reference output `qs_check.txt`) covers root-branch examples with zero columns retained, the full-base decoder, both one-row repairs on saturated Blum tables, threshold constants, and the MPQS and repair-scope counterexamples. Neither the finite examples nor the Lean checks certify the analytic estimates or the algorithmic cost analysis.

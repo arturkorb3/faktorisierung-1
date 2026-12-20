@@ -76,23 +76,24 @@ theorem even_word_dot_zero (target : Bool) (v s : List Bool)
     dot2 v s = false := by
   rw [dot2_on_half target v s hlen hsupp, heven, Bool.and_false]
 
-/-- Theorem 4a & 4b (One-Row Coset Annihilation — QS-4 & Q-3b):
-    Let (E, y) be a saturated failed Blum table whose entire solution set
+/-- Theorem 4 (one-row coset annihilation on the fixed factor base):
+    Let (E, y) be a saturated failed Blum table whose solution set at width s.length
     is the 2-element coset {s, s xor c_p}. If ONE single new row (v, b)
     satisfies dot2 v c_p = false (automatic from z_new ≡ x^2 mod p!) and
-    dot2 v s ≠ b, then the extended system (E :: v, y :: b) has NO solution
+    dot2 v s ≠ b, then the extended system (v :: E, b :: y) has no solution at that width
     (both s and s xor c_p are falsified simultaneously, flipping Δ_N = 0 -> 1). -/
 theorem one_row_kills_coset (E : List (List Bool)) (y s cp v : List Bool) (b : Bool)
     (hs_len : s.length = cp.length)
-    (hsat : ∀ x : List Bool, matVec2 E x = y → x = s ∨ x = xorVec s cp)
+    (hsat : ∀ x : List Bool, x.length = s.length →
+        matVec2 E x = y → x = s ∨ x = xorVec s cp)
     (hcp : dot2 v cp = false)
     (hflip : dot2 v s ≠ b) :
-    ¬ ∃ x : List Bool, matVec2 (v :: E) x = b :: y := by
-  rintro ⟨x, hx⟩
+    ¬ ∃ x : List Bool, x.length = s.length ∧ matVec2 (v :: E) x = b :: y := by
+  rintro ⟨x, hlen, hx⟩
   simp only [matVec2, List.map_cons] at hx
   have hrow : dot2 v x = b := (List.cons.inj hx).1
   have hold : matVec2 E x = y := (List.cons.inj hx).2
-  rcases hsat x hold with rfl | rfl
+  rcases hsat x hlen hold with rfl | rfl
   · exact hflip hrow
   · rw [dot2_xorVec_right v s cp hs_len, hcp, xor_false_bool] at hrow
     exact hflip hrow
@@ -103,11 +104,12 @@ theorem one_row_kills_coset (E : List (List Bool)) (y s cp v : List Bool) (b : B
 theorem one_word_row_splits (E : List (List Bool)) (y s cp v : List Bool) (target : Bool)
     (hs_len : s.length = cp.length)
     (hv_len : v.length = s.length)
-    (hsat : ∀ x : List Bool, matVec2 E x = y → x = s ∨ x = xorVec s cp)
+    (hsat : ∀ x : List Bool, x.length = s.length →
+        matVec2 E x = y → x = s ∨ x = xorVec s cp)
     (hsupp : supportedOnHalf target v s)
     (heven : weightParity v = false)
     (hcp : dot2 v cp = false) :
-    ¬ ∃ x : List Bool, matVec2 (v :: E) x = true :: y := by
+    ¬ ∃ x : List Bool, x.length = s.length ∧ matVec2 (v :: E) x = true :: y := by
   have h0 : dot2 v s = false := even_word_dot_zero target v s hv_len hsupp heven
   exact one_row_kills_coset E y s cp v true hs_len hsat hcp (by rw [h0]; decide)
 
