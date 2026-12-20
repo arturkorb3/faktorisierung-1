@@ -1,7 +1,7 @@
 {
-  "title": "Effective unconditional deterministic integer factorization in exp(O((log N)^(2/3)(log log N)^(1/6))) time and L[1/3] space",
+  "title": "Effective band-phase suppression in deterministic integer factorization",
   "reference": "https://arturkorb3.github.io/faktorisierung-1/05-log-saving/log-saving.pdf",
-  "pdf_sha256": "2e072a6ed03af01117bb353dca4649902f520d7519abbb889e601b58119d1860",
+  "pdf_sha256": "15c8acc7bfa93d1425b86cb994a44a6b9138238fbcc0ac36b0b093885c826752",
   "modules": [
     "PaleyZygmund",
     "ErrorTransfer",

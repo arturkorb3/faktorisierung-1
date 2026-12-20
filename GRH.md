@@ -1,12 +1,12 @@
 # Welche GRH-Nachweise sind für die zehn Arbeiten verwendbar?
 
-Stand 19. Dezember 2026 (Edition 1.6 · Preprints I–X). Diese Notiz unterscheidet den publizierten mathematischen Eingang von den in diesem Paket lokal nachgeprüften Beweisketten. Sie ist selbst keine zusätzliche Lean-Datei.
+Stand 20. Dezember 2026 (Edition 1.6 · Preprints I–X). Diese Notiz unterscheidet den publizierten mathematischen Eingang von den in diesem Paket lokal nachgeprüften Beweisketten. Sie ist selbst keine zusätzliche Lean-Datei.
 
 ## 0. Übersicht nach Preprints (I–X)
 
 | Preprints | GRH / RH-Status | Erläuterung |
 |---|---|---|
-| **I, III (Satz 1 & (10)), V, VIII, X (6.29 / 7.29 / 8.72)** | **Vollständig GRH- und RH-frei** | Nutzen ausschließlich klassische effektive unbedingte Eingänge (Khale, Page 1935, Großes Sieb, Heath-Brown 1995, Rosser–Iwaniec, Brox `U14.1`). Preprint V (Thm. 1) und VIII (Thm. 2(b)) nutzen zusätzlich Shunias Zählnetz-Satz (`2612.03218v1`), bleiben aber komplett ohne GRH. Preprint X trennt die Cureton–Thorner-Erweiterung (`5.32`, `2610.00200v2`) ausdrücklich von den klassisch-unbedingten Schedules. |
+| **I, III (Satz 1 & (10)), V (v1.3), VIII, X (6.29 / 7.29 / 8.72)** | **Vollständig GRH- und RH-frei** | Nutzen ausschließlich klassische effektive unbedingte Eingänge (Khale, Davenport/Page 1935, Großes Sieb, Heath-Brown 1995, Rosser–Iwaniec, Brox `U14.1`). Preprint V v1.3 entfernt den in v1.0 enthaltenen Shunia-Widerspruch (Appendix C) und beweist die effektive Bandphasen-Unterdrückung und Übertragung auf Preprint I (`2612.04828v1`) rein klassisch ohne GRH und ohne Siegel. Preprint X trennt die Cureton–Thorner-Erweiterung (`5.32`, `2610.00200v2`) ausdrücklich von den klassisch-unbedingten Schedules. |
 | **VI (Quadratisches Sieb)** | **Überwiegend GRH-frei** | Sätze 1, 2, 3, 4(2) und 5 benötigen keine GRH; nur die Worttreffer-Dichte in Satz 4(1) verwendet Dirichlet-GRH. |
 | **II, III (Kalibrierung (11)), IV, VII** | **Dirichlet-GRH** (bzw. **Hypothese C** in IV) | Nutzen die unten diskutierten Primzahlsummen- bzw. Chebotarev-Schnittstellen. |
 | **IX (`1.9050 < (64/9)^(1/3)`)** | **RH + Dirichlet-GRH** (Thm. 1–2) · **Unbedingt** (Thm. 3) | Theorems 1–2 importieren dieselben RH- und Dirichlet-GRH-Eingänge wie Browns `OneNorm` (`2612.02791v1`). Alle drei strukturellen Barrieren in Theorem 3 (Gitter-Konvexität $\gamma \le 1$, Resultanten-Entropie $k = 2$, LSH-/Kosinus-Kollaps) sind vollständig unbedingt. |

@@ -6,7 +6,7 @@ Project curator · [arturkorb3 (Artur Korb)](https://github.com/arturkorb3) · A
 
 [Read on GitHub Pages](https://arturkorb3.github.io/faktorisierung-1/) · [Peer feedback (Discussions)](https://github.com/arturkorb3/faktorisierung-1/discussions) · [Download all ten preprints](https://arturkorb3.github.io/faktorisierung-1/packages/Semiprimen-Preprints.zip) · [Lean supplement 1.6](https://arturkorb3.github.io/faktorisierung-1/packages/Lean-Preprints-1.6.zip) · [SHA-256 checksums](SHA256SUMS)
 
-Each package can be extracted and used by itself. The ten manuscripts cover 123 pages. The 50 Lean modules use only the standard library (`Std`). The 263 axiom checks include supporting lemmas.
+Each package can be extracted and used by itself. The ten manuscripts cover 125 pages. The 50 Lean modules use only the standard library (`Std`). The 263 axiom checks include supporting lemmas.
 
 ## I · [Deterministic integer factorization in two-thirds time and one-third space](https://arturkorb3.github.io/faktorisierung-1/01-time-space/)
 
@@ -56,17 +56,17 @@ The curve bound of Theorem 1 uses the Chebotarev hypothesis C. The cyclic cases 
 
 **Still open in Lean.** The arithmetic and geometry that supply the traces and witnesses, the prime estimates and the full cost theorems remain outside the checked proof.
 
-## V · [Effective unconditional deterministic integer factorization in exp(O((log N)^(2/3)(log log N)^(1/6))) time and L[1/3] space](https://arturkorb3.github.io/faktorisierung-1/05-log-saving/)
+## V · [Effective band-phase suppression in deterministic integer factorization](https://arturkorb3.github.io/faktorisierung-1/05-log-saving/)
 
-Combines the unconditional two-field time–space architecture of Paper I with Shunia's exact counting-network contraction (`2612.03218v1`) to achieve simultaneous worst-case bounds T(N) ≤ exp(O((ln N)^(2/3)(ln ln N)^(1/6))) and S(N) ≤ L[1/3, O(1)] with no GRH and no Siegel ineffectiveness, and establishes structural sharpness bounds for binary-tree and Cauchy–Hermite contractions.
+Version 1.3 supersedes draft 1.0 (whose Theorem 1 combined Preprint I's exhaustive prime scan through Z = ⌊M^(1/8)⌋ and resident certificate V = D!E with a sub-L[2/3] time claim, ruled out by Appendix C). Proves an effective approximation for twisted prime sums on [√B, B] at polynomial conductors allowing an exceptional real zero, constructs common conductor weights of polynomial mass via uniform band-phase suppression and an integrated multiplicative large sieve, and establishes an effective form of Preprint I's smooth-window distribution estimate (D1) — and conditionally the effective onset of Preprint I (`hexagon:2612.04828v1`) — without Siegel's theorem. Supplementary Appendices A–D treat masked finite-moment certificates, absolute finite-precision Taylor bounds for the convolution density ψ, the shared-cutoff resource trade-off, and abstract structural model bounds.
 
-Theorem 1 assumes Shunia's exact counting theorem together with the classical effective inputs of Paper I. Corollary 1.2 removes Siegel ineffectiveness from Paper I via uniform Siegel-zero band-phase suppression with no external counting-network input.
+Sections 2–3 use classical effective zero-free regions (Khale, Davenport) and Harcos's large sieve with no GRH and no Siegel theorem. Corollary 4.1 imports listed effective inputs of Preprint I (`hexagon:2612.04828v1`); Corollary 4.2 additionally assumes the remaining proofs of Preprint I.
 
-[PDF](https://arturkorb3.github.io/faktorisierung-1/05-log-saving/log-saving.pdf) · [Package](https://arturkorb3.github.io/faktorisierung-1/packages/Preprint-V.zip) · [Guide and reproduction](05-log-saving/README.md) · [Typst](05-log-saving/paper.typ) · [Lean 1.0](https://arturkorb3.github.io/faktorisierung-1/packages/Preprint-V-Lean-1.0.zip) · [Statements](05-log-saving/statements.txt) · [Audit](05-log-saving/lean-report.txt)
+[PDF](https://arturkorb3.github.io/faktorisierung-1/05-log-saving/log-saving.pdf) · [Package](https://arturkorb3.github.io/faktorisierung-1/packages/Preprint-V.zip) · [Guide and reproduction](05-log-saving/README.md) · [Typst](05-log-saving/paper.typ) · [Auxiliary Lean 1.0](https://arturkorb3.github.io/faktorisierung-1/packages/Preprint-V-Lean-1.0.zip) · [Statements](05-log-saving/statements.txt) · [Audit](05-log-saving/lean-report.txt)
 
-**Checked in Lean.** Four modules (29 axiom checks) certify the pointwise Paley–Zygmund double implication, box-masked greedy bit-fixing induction, finite Gram error transfer and discrete Cauchy–Schwarz, the Siegel band-phase polynomial and universal Euler product C'₀ = 4, and the all-depth Cauchy–Hermite, Kraft, s²-FFT, and binary-tree sharpness bounds.
+**Auxiliary Lean archive (not claimed by the v1.3 manuscript).** Draft 1.3 itself claims no Lean verification. The four modules (29 axiom checks) carried over from draft 1.0 remain reproducibly verifiable as auxiliary checks of finite algebraic/combinatorial inequalities related to Lemmas 2.1–2.2, Appendix A, and Appendix D.
 
-**Still open in Lean.** Perron contour integration, Khale, Page, the large sieve, Paper I's analytic lemmas, Shunia's Theorem 2.1, and Turing-machine bit-cost accounting remain outside the checked proof.
+**Outside the auxiliary Lean archive.** All analytic proofs in Sections 2–4 (Perron contour integration, Khale, Davenport, Harcos's large sieve, transfer to Preprint I), Appendix B's complex block and Taylor error bounds, and Appendix C's shared-cutoff trade-off remain outside Lean.
 
 ## VI · [Unconditional smooth relation counts, exact kernel dimension, and the three-class splitting obstruction for the deterministic quadratic sieve](https://arturkorb3.github.io/faktorisierung-1/06-quadratic-sieve/)
 
