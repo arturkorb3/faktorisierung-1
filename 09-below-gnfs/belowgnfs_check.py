@@ -1,18 +1,19 @@
-"""Reproducible exact rational and numerical checks for Preprint IX v1.1 (09-below-gnfs).
+"""Reproducible exact rational and numerical checks for Preprint IX v1.2 (09-below-gnfs).
 
 Python 3.10+, standard library only. Verifies:
 1. Full 10-inequality exact rational audit at A_col = 9529/10000 (2*A_col = 1.9058,
-   hard trial clock 1.9060 < (64/9)^(1/3) = 1.92299943), including strict Brown height
-   guards 2*kappa > 1 and delta_u = 1.43 > 1.424 = 2*x, exact Brown 1.415 elliptic
-   constant, explicit zeta_main = 10^-4, K = 12 window-level clearance, the complete
-   13-box Phase-2 finite contraction trajectory (R = 1024 -> A_col, T_raw(A_col) = 0.9518),
-   and the complete 17-step Phase-3 pure-rational fan ladder (1.0160 -> 0.9529).
+   hard trial clock 1.9060 < (64/9)^(1/3) = 1.92299943, 9*1906^3 = 62317668744 < 64e9),
+   including strict Brown height guards 2*kappa > 1 and delta_u = 1.43 > 1.424 = 2*x,
+   exact Brown 1.415 elliptic constant, explicit zeta_main = 10^-4, K = 12 window-level
+   clearance, the complete 13-box Phase-2 finite contraction trajectory (R = 1024 -> A_col,
+   T_raw(A_col) = 0.9518), and the complete 17-step Phase-3 pure-rational fan ladder
+   (1.0160 -> 0.9529).
 2. Numerical bisection estimates (clearly distinguished from proved schedules) for both
-   strict delta_u > 2*x and relaxed delta_u regimes, plus repaired Prop D.2 scale checks
-   and finite strip primitivity verification (0 < a < b).
+   strict delta_u >= 1.43 and relaxed delta_u regimes, plus finite prime-denominator strip
+   primitivity (0 < a < b) and deterministic raw-strip bound |Omega| <= 32 V^2 / p.
 3. Theorem 3 verification: exact Q-ranks of 2D SWAP and 3-cube identity on 256 states,
-   minimax simplex vs. unbalanced (1/4, 3/4) profile at gamma = 2, ternary counterexample
-   (1 + ln 2 / ln 3 = 1.6309 < 2) showing sharpness of d1 + d2 = o(L / ln L), and
+   minimax simplex vs. unbalanced (1/4, 3/4) profile at gamma = 2, base-3 ternary
+   polynomial construction (1 + ln 2 / ln 3 = 1.6309 < 2) at linear degree, and
    Hildebrand-Tenenbaum LSH / expected centered cosine bounds.
 """
 from fractions import Fraction
@@ -237,8 +238,8 @@ def check_two_tier_onenorm() -> None:
     c_num_strict = bisect_model(1.43)
     c_num_free = bisect_model(1.30)
 
-    print("1. Two-Tier Multi-Field OneNorm v1.1 audit (Theorem 1 & Theorem 2):")
-    print(f"   c_GNFS = {c_gnfs:.8f},  c_MNFS = {c_mnfs:.8f}")
+    print("1. Two-Tier Multi-Field OneNorm v1.2 audit (Theorem 1 & Theorem 2):")
+    print(f"   c_GNFS = {c_gnfs:.8f},  c_MNFS = {c_mnfs:.8f},  9*1906^3 = {9 * 1906**3} < 64000000000")
     print(f"   PROVED explicit rational schedule: A_col = 9529/10000 = 0.9529, 2*A_col = 1.9058, hard clock = 1.9060 (< c_GNFS)")
     print(f"   Numerical model bisection (non-certified exploration): strict d>=1.43 -> ~{c_num_strict:.6f}; relaxed d -> ~{c_num_free:.6f}")
     print(f"   Brown height guards: x=0.712 (2x=1.424 < 1.43 = dh = d_ell), delta=0.815 (2*kappa={float(2*kappa):.4f} > 1)")
@@ -331,7 +332,7 @@ def check_obstructions() -> None:
     print("2. Obstruction checks (Theorem 3):")
     print("   3-cube identity T_diag == I_ax3 - 2*S1I2 - 2*I1S2 + 4*S1S2: exact on 256/256 states.")
     print("   Simplex minimax (D=2..5): gamma=1 hits 1-k/D; unbalanced (1/4,3/4) hits 1 at gamma=2.")
-    print(f"   Ternary sharpness counterexample (d2={d2_t} ~ L/ln 3): ratio = {ratio_t:.4f} (asymp 1+ln2/ln3 = {1+math.log(2)/math.log(3):.4f} < 2).")
+    print(f"   Ternary linear-degree construction (d2={d2_t} ~ L/ln 3): ratio = {ratio_t:.4f} (asymp 1+ln2/ln3 = {1+math.log(2)/math.log(3):.4f} < 2).")
     for nb, sig, rcos, sav in rows:
         print(f"   LSH/expected-cosine n={nb:5d} bits: sigma=rho_LSH={sig:.5f}, E[rho_cos]<={rcos:.5f}, A^(1-sig)={sav:.1f}")
     print("ALL CHECKS PASSED.")

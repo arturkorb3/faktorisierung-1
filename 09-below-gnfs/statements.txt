@@ -29,6 +29,8 @@ FanPoisson.strip_forces_pos_lt_den (M Q rf V b : Nat) (a : Int) (hM : 0 < M) (hV
   (hs1 : ↑M * ↑V ≤ 16 * (↑rf * ↑b - ↑Q * a)) (hs2 : 16 * (↑rf * ↑b - ↑Q * a) ≤ 2 * (↑M * ↑V)) : 0 < a ∧ a < ↑b
 FanPoisson.nonempty_even_private_support (priv : List Bool) (hpar : FanPoisson.xorList priv = false)
   (hnonempty : 0 < FanPoisson.countTrue priv) : FanPoisson.countTrue priv % 2 = 0 ∧ 2 ≤ FanPoisson.countTrue priv
+FanPoisson.strip_lattice_count_le (V p : Nat) (hp : 0 < p) (hVp : p ≤ V * V) :
+  3 * (8 * (V * V) / p + 1) ≤ 32 * (V * V) / p
 GridConvexity.sum_kSubsets_weights (k : Nat) (u : List Nat) :
   GridConvexity.sumList (List.map GridConvexity.sumList (GridConvexity.kSubsets (k + 1) u)) =
     GridConvexity.binom (u.length - 1) k * GridConvexity.sumList u

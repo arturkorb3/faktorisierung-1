@@ -1,4 +1,4 @@
-Complete integer factorization strictly below the heuristic GNFS constant (64/9)^(1/3) under RH and Dirichlet GRH: two-tier multi-field OneNorm cascade, repaired character probes, independent-fan Poisson collapse, and scoped structural obstructions
+Complete integer factorization strictly below the heuristic GNFS constant (64/9)^(1/3) under RH and Dirichlet GRH: two-tier multi-field OneNorm cascade, independent-fan Poisson collapse, and scoped structural obstructions
 Lean (version 4.37.0, x86_64-w64-windows-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
 PASS ScheduleMargins.lean
 PASS FanPoisson.lean
@@ -24,6 +24,7 @@ PASS ResultantEntropy.lean
 'FanPoisson.triangular_pivot_unique_nonzero' depends on axioms: [propext]
 'FanPoisson.strip_forces_pos_lt_den' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FanPoisson.nonempty_even_private_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FanPoisson.strip_lattice_count_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GridConvexity.length_kSubsets' depends on axioms: [propext]
 'GridConvexity.sum_kSubsets_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GridConvexity.strict_power_lt_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -35,12 +36,12 @@ PASS ResultantEntropy.lean
 'ResultantEntropy.weighted_average_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ResultantEntropy.pow_superadditive_step' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ResultantEntropy.prime2_cosine_dominates_all_p' depends on axioms: [propext, Classical.choice, Quot.sound]
-PASS axiom checks for 31 declarations
-Lean export: 6312258 bytes, SHA-256 e33789d74d4e711a8c6207146ff1f0ac2a746b8769a01c37fe45b8cc64b69f61
+PASS axiom checks for 32 declarations
+Lean export: 6434306 bytes, SHA-256 72cdae3bfc90e56ce73dcde1c9d656eec5e294f11a19533409e942446662b0fa
 PASS leanchecker (proof.ndjson) | Lean default kernel accepts the solution
 PASS leanchecker-paranoid (proof.ndjson) | Lean default kernel accepts the solution
-PASS con-ron (proof.ndjson) | con-ron: accepted 1680 declarations (--verified)
-PASS con-leche (proof.ndjson) | con-leche: accepted 1680 declarations (--verified)
+PASS con-ron (proof.ndjson) | con-ron: accepted 1716 declarations (--verified)
+PASS con-leche (proof.ndjson) | con-leche: accepted 1716 declarations (--verified)
 PASS nanoda_bin (proof.ndjson) | exit 0
 PASS belowgnfs_check.py (reproducible rational & finite checks)
 PASS isolated manuscript build with typst 0.15.1 (9dfd3a08)

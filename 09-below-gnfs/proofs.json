@@ -1,7 +1,7 @@
 {
-  "title": "Complete integer factorization strictly below the heuristic GNFS constant (64/9)^(1/3) under RH and Dirichlet GRH: two-tier multi-field OneNorm cascade, repaired character probes, independent-fan Poisson collapse, and scoped structural obstructions",
+  "title": "Complete integer factorization strictly below the heuristic GNFS constant (64/9)^(1/3) under RH and Dirichlet GRH: two-tier multi-field OneNorm cascade, independent-fan Poisson collapse, and scoped structural obstructions",
   "reference": "https://arturkorb3.github.io/faktorisierung-1/09-below-gnfs/below-gnfs.pdf",
-  "pdf_sha256": "7aa425765f97949e28f821ae335894b842df7732a2704cab84acd955e8ef33c9",
+  "pdf_sha256": "ac4e124a5e4c88b18f16e8edbdf01612f22835b2bba849ee495f65a9d4750111",
   "modules": [
     "ScheduleMargins",
     "FanPoisson",
@@ -29,6 +29,7 @@
     "FanPoisson.triangular_pivot_unique_nonzero",
     "FanPoisson.strip_forces_pos_lt_den",
     "FanPoisson.nonempty_even_private_support",
+    "FanPoisson.strip_lattice_count_le",
     "GridConvexity.length_kSubsets",
     "GridConvexity.sum_kSubsets_weights",
     "GridConvexity.strict_power_lt_linear",
@@ -54,6 +55,7 @@
     "FanPoisson.triangular_pivot_unique_nonzero",
     "FanPoisson.strip_forces_pos_lt_den",
     "FanPoisson.nonempty_even_private_support",
+    "FanPoisson.strip_lattice_count_le",
     "GridConvexity.sum_kSubsets_weights",
     "GridConvexity.rational_gamma_gt_one_strict",
     "GridConvexity.swap_2d_singlet_identity",

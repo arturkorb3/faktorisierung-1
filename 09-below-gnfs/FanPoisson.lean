@@ -241,4 +241,28 @@ theorem nonempty_even_private_support (priv : List Bool)
     contradiction
   omega
 
+/-- Deterministic raw-strip upper bound (`|Omega| <= 32 * V^2 / p`):
+    when `p <= V^2` and `<= 8 * V^2 / p + 1` parallel lines of the congruence lattice
+    each meet the prime-denominator strip in at most `3` points, the total raw strip
+    cardinality is at most `27 * V^2 / p <= 32 * V^2 / p` (valid even when `p > V`). -/
+theorem strip_lattice_count_le (V p : Nat) (hp : 0 < p) (hVp : p ≤ V * V) :
+    3 * (8 * (V * V) / p + 1) ≤ 32 * (V * V) / p := by
+  have hq : 1 ≤ V * V / p := (Nat.le_div_iff_mul_le hp).mpr (by simpa using hVp)
+  have h1 : 8 * (V * V) / p + 1 ≤ 9 * (V * V) / p := by
+    have hmul : 8 * (V * V) + p ≤ 9 * (V * V) := by omega
+    have hdiv : (8 * (V * V) + p) / p ≤ 9 * (V * V) / p := Nat.div_le_div_right hmul
+    rw [Nat.add_div_right _ hp] at hdiv
+    exact hdiv
+  have h2 : 3 * (9 * (V * V) / p) ≤ 27 * (V * V) / p := by
+    have hmod : p * (9 * (V * V) / p) ≤ 9 * (V * V) := Nat.mul_div_le (9 * (V * V)) p
+    have hmul3 : p * (3 * (9 * (V * V) / p)) ≤ 27 * (V * V) := by
+      have h3 : p * (3 * (9 * (V * V) / p)) = 3 * (p * (9 * (V * V) / p)) := by
+        rw [Nat.mul_left_comm]
+      rw [h3]
+      omega
+    exact (Nat.le_div_iff_mul_le hp).mpr (by rw [Nat.mul_comm]; exact hmul3)
+  have h3 : 27 * (V * V) / p ≤ 32 * (V * V) / p :=
+    Nat.div_le_div_right (by omega)
+  exact Nat.le_trans (Nat.mul_le_mul_left 3 h1) (Nat.le_trans h2 h3)
+
 end FanPoisson
