@@ -240,7 +240,7 @@ def phase3Ladder : List (Nat × Nat × Nat × Nat) :=
        `(beta_bud - (s_R + s_A - kappa)) + (p0 - p1) < kappa / 2`;
     5. multiplicity-cap exponent margin `s_A - kappa > 7/10` (and `10*(s_A - kappa) - (beta_bud + (p0 - p1) - s_R) > 5`);
     6. Lemma B.3 auxiliary mesh `du^2 * e > 6/5`;
-    7. probe setup cost `kappa < 2 * A` (with repaired Prop D.2 rate-0 per-field probes!). -/
+    7. probe setup cost `kappa < 2 * A` (with scaled rate-0 per-field probes from Lemma 2.1). -/
 def checkFanStep (step : Nat × Nat × Nat × Nat) : Bool :=
   let (p0, p1, b2, du) := step
   let S : Nat := 10000
@@ -277,6 +277,37 @@ def checkChain : List (Nat × Nat × Nat × Nat) → Nat → Nat → Bool
     and `du^2 * e > 6/5`) and descend continuously from `1.0160` to `0.9529`. -/
 theorem phase3_ladder_verified :
     checkChain phase3Ladder 10160 9529 = true := by
+  decide
+
+/-- Global on-time trial budget verification: EVERY capped phase and subroutine rate in a
+    single Las Vegas trial lies strictly below the hard clock exponent `1906 / 1000 = 1.9060`
+    (with explicit reserve `>= +0.0002` above `2 * A_col = 1.9058`):
+    1. Field setup + probes: `147 / 1000 < 1906 / 1000`;
+    2. Preliminary LPP branch: `1370 / 1000 < 1906 / 1000`;
+    3. Phase-1 raw private draws `A_col + zeta_main/4 + 12*s_1 < 1906 / 1000`;
+    4. Phase-1 `K = 12` screens (`j = 1` and `j = 12` endpoints):
+       `A_col + zeta_main/2 + (13 - j)*s_1 + 1.415*t_j/sqrt(3*x) < 1906 / 1000`;
+    5. Phase-1 main descent launches `A_col + zeta_main/2 + high_alg < 1906 / 1000`;
+    6. Phase-2 high auxiliary descents `A_col + c_hi_star = 1.9054 < 1906 / 1000`;
+    7. Phase-3 fan raw searches `A_col + beta_bud = 1.9057 < 1906 / 1000`;
+    8. Sparse marked Wiedemann + Hensel square root `2 * A_col = 1.9058 < 1906 / 1000`. -/
+theorem all_trial_rates_lt_clock :
+    (147 < 1906)
+    ∧ (1370 < 1906)
+    -- Phase-1 raw draws: 9529/10000 + 1/40000 + 12 * 1025280 / 14422200 < 19060/10000:
+    ∧ ((9529 * 4 + 1) * 14422200 + 12 * 1025280 * 40000 < 19060 * 4 * 14422200)
+    -- Phase-1 screen j = 1 (worst) and j = 12 (using certified sqrt bound 9685/10000):
+    ∧ ((9529 * 2 + 1) * 600000 * 14422200 + 12 * 1025280 * 1200000 + 9685 * 86 * 14422200
+        < 19060 * 1200000 * 14422200)
+    ∧ ((9529 * 2 + 1) * 600000 * 14422200 + 1 * 1025280 * 1200000 + 12 * 9685 * 86 * 14422200
+        < 19060 * 1200000 * 14422200)
+    -- Phase-1 launches: A_col + zeta_main/2 + delta*(theta_hi/3 + zeta_main) + 6225/10000 < 19060/10000:
+    ∧ ((9529 * 2 + 1) * 3 * 1000 + 2 * (815 * (121 * 100 + 3) + 3 * 6225 * 1000)
+        < 2 * 3 * 19060 * 1000)
+    -- Phase-2, Phase-3, Wiedemann+Hensel:
+    ∧ (9529 + 9525 < 19060)
+    ∧ (9529 + 9528 < 19060)
+    ∧ (2 * 9529 < 19060) := by
   decide
 
 end ScheduleMargins

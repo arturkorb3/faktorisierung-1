@@ -265,4 +265,123 @@ theorem strip_lattice_count_le (V p : Nat) (hp : 0 < p) (hVp : p ≤ V * V) :
     Nat.div_le_div_right (by omega)
   exact Nat.le_trans (Nat.mul_le_mul_left 3 h1) (Nat.le_trans h2 h3)
 
+/-- Quantitative strip ratio separation (`1/4 < a/b < 8/9`):
+    in Brown's prime-denominator strip (`3M < 4Q <= 4M`, `2M < 4rf <= 3M`, `2V < 4b <= 3V`,
+    `MV <= 16(rf*b - Q*a) <= 2MV`), every pair `(a, b)` satisfies `b < 4*a` and `9*a < 8*b`,
+    simultaneously guaranteeing `0 < a < b` and Brown's Lemma B.7 angle guard that `a/b`
+    remains strictly bounded away from `1`. -/
+theorem strip_ratio_bounded_away_from_one (M Q rf V b : Nat) (a : Int)
+    (hM : 0 < M) (_hV : 0 < V)
+    (hQ1 : 3 * M < 4 * Q) (hQ2 : 4 * Q ≤ 4 * M)
+    (hrf1 : 2 * M < 4 * rf) (hrf2 : 4 * rf ≤ 3 * M)
+    (hb1 : 2 * V < 4 * b) (hb2 : 4 * b ≤ 3 * V)
+    (hs1 : (M * V : Int) ≤ 16 * ((rf : Int) * b - (Q : Int) * a))
+    (hs2 : 16 * ((rf : Int) * b - (Q : Int) * a) ≤ 2 * (M * V : Int)) :
+    (b : Int) < 4 * a ∧ 9 * a < 8 * (b : Int) := by
+  have hQpos : 0 < Q := by omega
+  have hbpos : 0 < b := by omega
+  -- Lower bound: 16*Q*a >= 16*rf*b - 2*M*V > 8*M*b - 4*M*b = 4*M*b >= 4*Q*b  =>  b < 4*a
+  have hrfb_lo : 8 * (M * b) < 16 * (rf * b) := by
+    have h1 : (2 * M) * (4 * b) < (4 * rf) * (4 * b) :=
+      Nat.mul_lt_mul_of_pos_right hrf1 (by omega)
+    have h2 : (2 * M) * (4 * b) = 8 * (M * b) := by
+      calc (2 * M) * (4 * b) = 2 * (M * (4 * b)) := Nat.mul_assoc 2 M (4 * b)
+        _ = 2 * (4 * (M * b)) := by rw [Nat.mul_left_comm M 4 b]
+        _ = 8 * (M * b) := by rw [← Nat.mul_assoc]
+    have h3 : (4 * rf) * (4 * b) = 16 * (rf * b) := by
+      calc (4 * rf) * (4 * b) = 4 * (rf * (4 * b)) := Nat.mul_assoc 4 rf (4 * b)
+        _ = 4 * (4 * (rf * b)) := by rw [Nat.mul_left_comm rf 4 b]
+        _ = 16 * (rf * b) := by rw [← Nat.mul_assoc]
+    omega
+  have hMV_hi : 2 * (M * V) < 4 * (M * b) := by
+    have h1 : M * (2 * V) < M * (4 * b) := Nat.mul_lt_mul_of_pos_left hb1 hM
+    have h2 : M * (2 * V) = 2 * (M * V) := by rw [Nat.mul_left_comm]
+    have h3 : M * (4 * b) = 4 * (M * b) := by rw [Nat.mul_left_comm]
+    omega
+  have hQb_le_Mb : 4 * (Q * b) ≤ 4 * (M * b) := by
+    have h1 : (4 * Q) * b ≤ (4 * M) * b := Nat.mul_le_mul_right b hQ2
+    simpa [Nat.mul_assoc] using h1
+  have hQb_lt_Qa : (4 * Q : Int) * (b : Int) < (4 * Q : Int) * (4 * a) := by
+    have hrfb_z : (8 * ((M : Int) * b)) < 16 * ((rf : Int) * b) := by
+      simpa [Int.natCast_mul] using Int.ofNat_lt.mpr hrfb_lo
+    have hMV_z : 2 * ((M : Int) * V) < 4 * ((M : Int) * b) := by
+      simpa [Int.natCast_mul] using Int.ofNat_lt.mpr hMV_hi
+    have hQb_z : 4 * ((Q : Int) * b) ≤ 4 * ((M : Int) * b) := by
+      simpa [Int.natCast_mul] using Int.ofNat_le.mpr hQb_le_Mb
+    have hlhs : (4 * Q : Int) * (b : Int) = 4 * ((Q : Int) * b) := by rw [Int.mul_assoc]
+    have hrhs : (4 * Q : Int) * (4 * a) = 16 * ((Q : Int) * a) := by
+      calc (4 * Q : Int) * (4 * a) = 4 * ((Q : Int) * (4 * a)) := Int.mul_assoc 4 (Q : Int) (4 * a)
+        _ = 4 * (4 * ((Q : Int) * a)) := by rw [Int.mul_left_comm (Q : Int) 4 a]
+        _ = 16 * ((Q : Int) * a) := by rw [← Int.mul_assoc]; rfl
+    omega
+  have hlow : (b : Int) < 4 * a := by
+    by_cases h : (b : Int) < 4 * a
+    · exact h
+    · have hge : 4 * a ≤ (b : Int) := by omega
+      have hQnn : (0 : Int) ≤ (4 * Q : Int) := by omega
+      have h2 := Int.mul_le_mul_of_nonneg_left hge hQnn
+      omega
+  -- Upper bound: 144*Q*a <= 144*rf*b - 9*M*V <= 108*M*b - 12*M*b = 96*M*b < 128*Q*b  =>  9*a < 8*b
+  have hrfb_hi : 144 * (rf * b) ≤ 108 * (M * b) := by
+    have h1 : (4 * rf) * (36 * b) ≤ (3 * M) * (36 * b) := Nat.mul_le_mul_right (36 * b) hrf2
+    have h2 : (4 * rf) * (36 * b) = 144 * (rf * b) := by
+      calc (4 * rf) * (36 * b) = 4 * (rf * (36 * b)) := Nat.mul_assoc 4 rf (36 * b)
+        _ = 4 * (36 * (rf * b)) := by rw [Nat.mul_left_comm rf 36 b]
+        _ = 144 * (rf * b) := by rw [← Nat.mul_assoc]
+    have h3 : (3 * M) * (36 * b) = 108 * (M * b) := by
+      calc (3 * M) * (36 * b) = 3 * (M * (36 * b)) := Nat.mul_assoc 3 M (36 * b)
+        _ = 3 * (36 * (M * b)) := by rw [Nat.mul_left_comm M 36 b]
+        _ = 108 * (M * b) := by rw [← Nat.mul_assoc]
+    omega
+  have hMV_lo : 12 * (M * b) ≤ 9 * (M * V) := by
+    have h1 : (3 * M) * (4 * b) ≤ (3 * M) * (3 * V) := Nat.mul_le_mul_left (3 * M) hb2
+    have h2 : (3 * M) * (4 * b) = 12 * (M * b) := by
+      calc (3 * M) * (4 * b) = 3 * (M * (4 * b)) := Nat.mul_assoc 3 M (4 * b)
+        _ = 3 * (4 * (M * b)) := by rw [Nat.mul_left_comm M 4 b]
+        _ = 12 * (M * b) := by rw [← Nat.mul_assoc]
+    have h3 : (3 * M) * (3 * V) = 9 * (M * V) := by
+      calc (3 * M) * (3 * V) = 3 * (M * (3 * V)) := Nat.mul_assoc 3 M (3 * V)
+        _ = 3 * (3 * (M * V)) := by rw [Nat.mul_left_comm M 3 V]
+        _ = 9 * (M * V) := by rw [← Nat.mul_assoc]
+    omega
+  have hMb_lt_Qb : 96 * (M * b) < 128 * (Q * b) := by
+    have h1 : (3 * M) * (32 * b) < (4 * Q) * (32 * b) :=
+      Nat.mul_lt_mul_of_pos_right hQ1 (by omega)
+    have h2 : (3 * M) * (32 * b) = 96 * (M * b) := by
+      calc (3 * M) * (32 * b) = 3 * (M * (32 * b)) := Nat.mul_assoc 3 M (32 * b)
+        _ = 3 * (32 * (M * b)) := by rw [Nat.mul_left_comm M 32 b]
+        _ = 96 * (M * b) := by rw [← Nat.mul_assoc]
+    have h3 : (4 * Q) * (32 * b) = 128 * (Q * b) := by
+      calc (4 * Q) * (32 * b) = 4 * (Q * (32 * b)) := Nat.mul_assoc 4 Q (32 * b)
+        _ = 4 * (32 * (Q * b)) := by rw [Nat.mul_left_comm Q 32 b]
+        _ = 128 * (Q * b) := by rw [← Nat.mul_assoc]
+    omega
+  have hQa_lt_Qb : (16 * Q : Int) * (9 * a) < (16 * Q : Int) * (8 * (b : Int)) := by
+    have hrfb_z : 144 * ((rf : Int) * b) ≤ 108 * ((M : Int) * b) := by
+      simpa [Int.natCast_mul] using Int.ofNat_le.mpr hrfb_hi
+    have hMV_z : 12 * ((M : Int) * b) ≤ 9 * ((M : Int) * V) := by
+      simpa [Int.natCast_mul] using Int.ofNat_le.mpr hMV_lo
+    have hMb_z : 96 * ((M : Int) * b) < 128 * ((Q : Int) * b) := by
+      simpa [Int.natCast_mul] using Int.ofNat_lt.mpr hMb_lt_Qb
+    have hlhs : (16 * Q : Int) * (9 * a) = 9 * (16 * ((Q : Int) * a)) := by
+      calc (16 * Q : Int) * (9 * a) = 16 * ((Q : Int) * (9 * a)) := Int.mul_assoc 16 (Q : Int) (9 * a)
+        _ = 16 * (9 * ((Q : Int) * a)) := by rw [Int.mul_left_comm (Q : Int) 9 a]
+        _ = 9 * (16 * ((Q : Int) * a)) := by rw [Int.mul_left_comm]
+    have hrhs : (16 * Q : Int) * (8 * (b : Int)) = 128 * ((Q : Int) * b) := by
+      calc (16 * Q : Int) * (8 * (b : Int)) = 16 * ((Q : Int) * (8 * (b : Int))) := Int.mul_assoc 16 (Q : Int) (8 * (b : Int))
+        _ = 16 * (8 * ((Q : Int) * b)) := by rw [Int.mul_left_comm (Q : Int) 8 (b : Int)]
+        _ = 128 * ((Q : Int) * b) := by rw [← Int.mul_assoc]; rfl
+    have hs1_9 : 9 * ((M : Int) * V) ≤ 9 * (16 * ((rf : Int) * b - (Q : Int) * a)) := by omega
+    have hdist : 9 * (16 * ((rf : Int) * b - (Q : Int) * a)) =
+        144 * ((rf : Int) * b) - 9 * (16 * ((Q : Int) * a)) := by omega
+    omega
+  have hhigh : 9 * a < 8 * (b : Int) := by
+    by_cases h : 9 * a < 8 * (b : Int)
+    · exact h
+    · have hge : 8 * (b : Int) ≤ 9 * a := by omega
+      have hQnn : (0 : Int) ≤ (16 * Q : Int) := by omega
+      have h2 := Int.mul_le_mul_of_nonneg_left hge hQnn
+      omega
+  exact ⟨hlow, hhigh⟩
+
 end FanPoisson

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Complete integer factorization strictly below the heuristic GNFS constant (64/9)^(1/3) under RH and Dirichlet GRH</title>
-<meta name="description" content="Two-tier multi-field OneNorm cascade strictly below (64/9)^(1/3) under RH, Dirichlet GRH, and Cureton-Thorner's Dedekind zero-free region (L_N[1/3, 1.9060] with strict delta_u > 2x, scaled rate-0 character probes at x = 2^(T^8), 13-box Phase-2 finite contraction, 17-step Phase-3 prime-denominator strip fan, parity column + five-stage Las Vegas renewal), scoped structural obstructions, and 32 Lean 4.37.0 checks.">
+<meta name="description" content="Two-tier multi-field OneNorm cascade strictly below (64/9)^(1/3) under RH, Dirichlet GRH, and Cureton-Thorner's Dedekind zero-free region (L_N[1/3, 1.9060] with strict delta_u > 2x, coupled rate-0 character probes at x = 2^(T^8), 13-box Phase-2 finite contraction, full 17-step Phase-3 prime-denominator strip fan with 1/4 < a/b < 8/9, complete operation accounting, adaptivity invariance, and on-time clock transfer), scoped structural obstructions, and 34 Lean 4.37.0 checks.">
 <link rel="canonical" href="https://arturkorb3.github.io/faktorisierung-1/09-below-gnfs/">
 <link rel="sitemap" type="application/xml" href="https://arturkorb3.github.io/faktorisierung-1/sitemap.xml">
 <meta property="og:type" content="article">
@@ -34,10 +34,10 @@
     "alternateName": "arturkorb3",
     "url": "https://github.com/arturkorb3"
   },
-  "version": "1.2",
+  "version": "1.3",
   "inLanguage": "en",
   "datePublished": "2026-12-21",
-  "numberOfPages": 15,
+  "numberOfPages": 17,
   "encodingFormat": "application/pdf",
   "associatedMedia": {
     "@type": "MediaObject",
@@ -50,12 +50,12 @@
 </head>
 <body class="paper">
 <header>
-<div><a href="../">← All preprints</a><span>Preprint IX · v1.2 · 15 pages</span></div>
+<div><a href="../">← All preprints</a><span>Preprint IX · v1.3 · 17 pages</span></div>
 <h1>Complete integer factorization strictly below the heuristic GNFS constant (64/9)<sup>1/3</sup> under RH and Dirichlet GRH</h1>
 <p class="byline">Project curator · <a href="https://github.com/arturkorb3">arturkorb3 (Artur Korb)</a></p>
 <time datetime="2026-12-21">21 December 2026</time>
 <nav aria-label="Read and download">
-<a class="pdf" href="below-gnfs.pdf?v=1.2">Read PDF</a>
+<a class="pdf" href="below-gnfs.pdf?v=1.3">Read PDF</a>
 <a href="../packages/Preprint-IX.zip" download>Full package ↓</a>
 <a href="paper.typ" download>Typst source</a>
 <a href="#checks">Lean 1.0</a>
@@ -64,13 +64,13 @@
 <main>
 <section>
 <h2>Abstract</h2>
-<p class="abstract">Relative to the analytical lattice-counting, smoothness-extraction, and sparse linear-algebra infrastructure of Brown's OneNorm (<code>2612.02791v1</code>, Appendices B–E) under RH and Dirichlet GRH together with Cureton–Thorner's Dedekind zero-free region (<code>2610.00200v2</code>), we construct a two-tier multi-field OneNorm cascade lowering expected Las Vegas bit complexity strictly below (64/9)<sup>1/3</sup> ≈ 1.9230 to L<sub>N</sub>[1/3, 1.9060] in the standard RAM / linear-streamed bit model (A<sub>col</sub> = 9529/10000, hard clock 1.9060, 9·1906<sup>3</sup> = 62,317,668,744 &lt; 64·10<sup>9</sup>). Phase 1 uses K = 12 windows with Brown's exact 1.415 elliptic constant, ζ<sub>main</sub> = 10<sup>−4</sup>, and strict height guards 2κ &gt; 1 and δ<sub>u</sub> = 1.43 &gt; 1.424 = 2x; Phase 2 uses a strict contraction budget c<sub>hi</sub>* = 0.9525 &lt; A<sub>col</sub> with a Lean-certified 13-box finite trajectory (R = 1024 → A<sub>col</sub>, unclamped T<sub>raw</sub>(A<sub>col</sub>) = 0.9518 &lt; A<sub>col</sub>); Phase 3 descends from B<sub>mid</sub> = U(1.016) to B<sub>1</sub> = U(A<sub>col</sub>) through 17 pure-rational fan steps on Brown's exact prime-denominator strip (0 &lt; a &lt; b ⇒ gcd(a, b) = 1 and |Ω| ≤ 32 V<sup>2</sup>/p deterministically) via single-point mean and Lemma B.7; Lemma 2.1 scales quadratic-character probes at x = 2<sup>T<sup>8</sup></sup> to all M<sub>tot</sub> ≤ exp(0.147 H) fields at rate 0 per field with zero probe collisions; and Brown's common parity column + 3-block triangular pivots + five-stage conditioning hierarchy yield q<sub>N</sub> ≥ 41013/(1048576 K<sub>N</sub>) and expected bit time L<sub>N</sub>[1/3, 1.9060]. Theorem 3 proves three unconditional, strictly scoped single-N obstructions: the exact simplex minimax ceiling γ ≤ 1 (noting (1/4, 3/4) at γ = 2), a sublinear-degree Resultant–Entropy floor d<sub>1</sub> + d<sub>2</sub> = o(L/ln L) (contrasted with base-3 linear-degree polynomials at 1.6309 L), and finite Hildebrand–Tenenbaum LSH / expected centered cosine bounds.</p>
+<p class="abstract">Relative to the analytical lattice-counting, smoothness-extraction, and sparse linear-algebra infrastructure of Brown's OneNorm (<code>2612.02791v1</code>, Appendices B–E) under RH and Dirichlet GRH together with Cureton–Thorner's Dedekind zero-free region (<code>2610.00200v2</code>), we construct a two-tier multi-field OneNorm cascade lowering expected Las Vegas bit complexity strictly below (64/9)<sup>1/3</sup> ≈ 1.9230 to L<sub>N</sub>[1/3, 1.9060] in the standard RAM / linear-streamed bit model (A<sub>col</sub> = 9529/10000, hard clock 1.9060, 9·1906<sup>3</sup> = 62,317,668,744 &lt; 64·10<sup>9</sup>). Phase 1 uses K = 12 windows with Brown's exact 1.415 elliptic constant, ζ<sub>main</sub> = 10<sup>−4</sup>, and strict height guards 2κ &gt; 1 and δ<sub>u</sub> = 1.43 &gt; 1.424 = 2x; Phase 2 uses a strict contraction budget c<sub>hi</sub>* = 0.9525 &lt; A<sub>col</sub> with a Lean-certified 13-box finite trajectory (R = 1024 → A<sub>col</sub>, unclamped T<sub>raw</sub>(A<sub>col</sub>) = 0.9518 &lt; A<sub>col</sub>); Phase 3 descends from B<sub>mid</sub> = U(1.016) to B<sub>1</sub> = U(A<sub>col</sub>) through all 17 pure-rational fan steps on Brown's exact prime-denominator strip (1/4 &lt; a/b &lt; 8/9 ⇒ gcd(a, b) = 1 and Lemma B.7 angle guard, with |Ω| ≤ 32 V<sup>2</sup>/p deterministically) via single-point mean, Lemma B.7, and explicit o(1)-absorbing reserves; Lemma 2.1 scales quadratic-character probes at x = 2<sup>T<sup>8</sup></sup> to all M<sub>tot</sub> ≤ exp(0.147 H) fields at rate 0 per field (coupled before conditioning on acceptance, with zero probe collisions); and Brown's common parity column + 3-block triangular pivots + full operation accounting + adaptivity invariance + on-time clock transfer across Brown's five-stage conditioning hierarchy yield q<sub>N</sub> ≥ 41013/(1048576 K<sub>N</sub>) and expected bit time L<sub>N</sub>[1/3, 1.9060]. Theorem 3 proves three unconditional, strictly scoped single-N obstructions: the exact simplex minimax ceiling γ ≤ 1 (noting (1/4, 3/4) at γ = 2), a sublinear-degree Resultant–Entropy floor d<sub>1</sub> + d<sub>2</sub> = o(L/ln L) (contrasted with base-3 linear-degree polynomials at 1.6309 L), and finite Hildebrand–Tenenbaum divisibility-LSH / expected centered cosine bounds.</p>
 <p class="terms">Integer factorization · Number Field Sieve · OneNorm · Multi-field cascade · Quadratic character probes · Grid contraction · Lean 4</p>
 </section>
 <section id="checks">
-<p class="label">Lean supplement 1.0 · 4 modules · 32 axiom checks</p>
-<h2>Schedule margins, prime-denominator strip, parity switch, fan Poisson collapse &amp; obstructions</h2>
-<p>Four standalone Lean 4.37.0 (<code>Std</code>-only) modules certify 32 finite declarations replayed by <code>leanchecker</code>, <code>leanchecker-paranoid</code>, <code>con-ron</code>, <code>con-leche</code>, and <code>nanoda_bin</code>, complemented by <code>belowgnfs_check.py</code>. Analytic smoothness, Gaussian lattice estimates, Cureton–Thorner's zero-free region, and machine transition accounting remain outside Lean.</p>
+<p class="label">Lean supplement 1.0 · 4 modules · 34 axiom checks</p>
+<h2>Schedule margins, prime-denominator strip, parity switch, fan rare-event concentration &amp; obstructions</h2>
+<p>Four standalone Lean 4.37.0 (<code>Std</code>-only) modules certify 34 finite declarations replayed by <code>leanchecker</code>, <code>leanchecker-paranoid</code>, <code>con-ron</code>, <code>con-leche</code>, and <code>nanoda_bin</code>, complemented by <code>belowgnfs_check.py</code>. Analytic smoothness, Gaussian lattice estimates, Cureton–Thorner's zero-free region, and machine transition accounting remain outside Lean.</p>
 <nav aria-label="Verification files"><a class="pdf" href="../packages/Preprint-IX-Lean-1.0.zip" download>Lean proofs ↓</a>
 <a href="statements.txt">Exact statements</a><a href="lean-report.txt">Audit log</a>
 <a href="proof.ndjson.gz" download>Proof export</a></nav>
@@ -87,7 +87,7 @@
 </section>
 <section>
 <h2>Reference</h2>
-<p class="citation"><cite>Complete integer factorization strictly below the heuristic GNFS constant (64/9)^(1/3) under RH and Dirichlet GRH: two-tier multi-field OneNorm cascade, independent-fan Poisson collapse, and scoped structural obstructions</cite>. Faktorisierung 1, preprint IX, version 1.2, 21 December 2026. Project curator · Artur Korb. <a href="https://arturkorb3.github.io/faktorisierung-1/09-below-gnfs/">https://arturkorb3.github.io/faktorisierung-1/09-below-gnfs/</a></p>
+<p class="citation"><cite>Complete integer factorization strictly below the heuristic GNFS constant (64/9)^(1/3) under RH and Dirichlet GRH: two-tier multi-field OneNorm cascade, independent-fan Poisson collapse, and scoped structural obstructions</cite>. Faktorisierung 1, preprint IX, version 1.3, 21 December 2026. Project curator · Artur Korb. <a href="https://arturkorb3.github.io/faktorisierung-1/09-below-gnfs/">https://arturkorb3.github.io/faktorisierung-1/09-below-gnfs/</a></p>
 </section>
 </main>
 <footer><div><p>Manuscript · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>

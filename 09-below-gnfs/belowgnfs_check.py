@@ -1,4 +1,4 @@
-"""Reproducible exact rational and numerical checks for Preprint IX v1.2 (09-below-gnfs).
+"""Reproducible exact rational and numerical checks for Preprint IX v1.3 (09-below-gnfs).
 
 Python 3.10+, standard library only. Verifies:
 1. Full 10-inequality exact rational audit at A_col = 9529/10000 (2*A_col = 1.9058,
@@ -6,11 +6,12 @@ Python 3.10+, standard library only. Verifies:
    including strict Brown height guards 2*kappa > 1 and delta_u = 1.43 > 1.424 = 2*x,
    exact Brown 1.415 elliptic constant, explicit zeta_main = 10^-4, K = 12 window-level
    clearance, the complete 13-box Phase-2 finite contraction trajectory (R = 1024 -> A_col,
-   T_raw(A_col) = 0.9518), and the complete 17-step Phase-3 pure-rational fan ladder
-   (1.0160 -> 0.9529).
+   T_raw(A_col) = 0.9518), the complete 17-step Phase-3 pure-rational fan ladder
+   (1.0160 -> 0.9529), and every line item of the global per-trial operation-count table.
 2. Numerical bisection estimates (clearly distinguished from proved schedules) for both
    strict delta_u >= 1.43 and relaxed delta_u regimes, plus finite prime-denominator strip
-   primitivity (0 < a < b) and deterministic raw-strip bound |Omega| <= 32 V^2 / p.
+   primitivity (1/4 < a/b < 8/9 => 0 < a < b, gcd = 1, angle bounded away from 1) and
+   deterministic raw-strip bound |Omega| <= 32 V^2 / p.
 3. Theorem 3 verification: exact Q-ranks of 2D SWAP and 3-cube identity on 256 states,
    minimax simplex vs. unbalanced (1/4, 3/4) profile at gamma = 2, base-3 ternary
    polynomial construction (1 + ln 2 / ln 3 = 1.6309 < 2) at linear degree, and
@@ -73,9 +74,10 @@ def check_two_tier_onenorm() -> None:
     hi_alg = float(delta * (th / 3 + zeta_main)) + 1.415 * math.sqrt(float(u) / (3.0 * float(x)))
     hi_raw = float(delta * (th / 3 + 2 * zeta_main) + max(sI, sT))
     lo_ov = float(delta * (tl / 3 + 2 * zeta_main) + 1 / (3 * delta * R_main))
-    main_tot = float(A) + max(scr_ov, hi_alg, hi_raw, lo_ov)
+    main_tot = float(A + zeta_main / 2) + max(hi_alg, hi_raw, lo_ov)
+    main_scr_tot = float(A) + scr_ov
     prelim = 2.001 / math.sqrt(3.0 * float(x))
-    assert main_tot < float(2 * A) and prelim < float(clock) - 0.5
+    assert max(main_tot, main_scr_tot) < float(2 * A) and prelim < float(clock) - 0.5
 
     # Phase 2: Complete 13-box trajectory at P_mid = 1.016, dh = 1.43 > 2*x = 1.424
     P_mid = Fraction(1016, 1000)
@@ -173,7 +175,7 @@ def check_two_tier_onenorm() -> None:
         cur = p1
     assert cur == A
 
-    # Strip primitivity sanity test: 3M < 4Q <= 4M, 2M < 4rf <= 3M, 2V < 4b <= 3V => 0 < a < b
+    # Strip primitivity & ratio sanity test: 3M < 4Q <= 4M, 2M < 4rf <= 3M, 2V < 4b <= 3V => 1/4 < a/b < 8/9
     M_t, V_t = 1000, 400
     checked_pairs = 0
     for Q_t in (751, 887, 997):
@@ -182,7 +184,7 @@ def check_two_tier_onenorm() -> None:
                 lo_a = (16 * rf_t * b_t - 2 * M_t * V_t + 16 * Q_t - 1) // (16 * Q_t)
                 hi_a = (16 * rf_t * b_t - M_t * V_t) // (16 * Q_t)
                 for a_t in range(lo_a, hi_a + 1):
-                    assert 0 < a_t < b_t and math.gcd(a_t, b_t) == 1
+                    assert 0 < a_t < b_t and b_t < 4 * a_t and 9 * a_t < 8 * b_t and math.gcd(a_t, b_t) == 1
                     checked_pairs += 1
     assert checked_pairs > 1000
 
@@ -238,16 +240,16 @@ def check_two_tier_onenorm() -> None:
     c_num_strict = bisect_model(1.43)
     c_num_free = bisect_model(1.30)
 
-    print("1. Two-Tier Multi-Field OneNorm v1.2 audit (Theorem 1 & Theorem 2):")
+    print("1. Two-Tier Multi-Field OneNorm v1.3 audit (Theorem 1 & Theorem 2):")
     print(f"   c_GNFS = {c_gnfs:.8f},  c_MNFS = {c_mnfs:.8f},  9*1906^3 = {9 * 1906**3} < 64000000000")
     print(f"   PROVED explicit rational schedule: A_col = 9529/10000 = 0.9529, 2*A_col = 1.9058, hard clock = 1.9060 (< c_GNFS)")
     print(f"   Numerical model bisection (non-certified exploration): strict d>=1.43 -> ~{c_num_strict:.6f}; relaxed d -> ~{c_num_free:.6f}")
     print(f"   Brown height guards: x=0.712 (2x=1.424 < 1.43 = dh = d_ell), delta=0.815 (2*kappa={float(2*kappa):.4f} > 1)")
     print(f"   Main+K=12 (1.415, zeta=1e-4): g_mesh={float(g_mesh):+.5f}, vand={float(vand):+.5f}, rs1={float(rs1):+.5f}, rs2={float(rs2):+.5f}")
-    print(f"   Low-box: fp={float(low_fp):+.5f}, gap={float(low_gap):+.5f}, E={float(low_E):+.5f}, main_tot={main_tot:.5f}, prelim={prelim:.5f}")
+    print(f"   Low-box: fp={float(low_fp):+.5f}, gap={float(low_gap):+.5f}, E={float(low_E):+.5f}, main_launch={main_tot:.5f}, main_scr={main_scr_tot:.5f}, prelim={prelim:.5f}")
     print(f"   Phase 2: 13/13 boxes verified (1024 -> 0.9529, c_hi*=0.9525 < A, zeta_hi=0.0008, T_raw(A)=0.9518 < A, slope={float(slope_hi):.4f})")
     print(f"   Phase 3: 17/17 steps verified at uniform d=1.43 (beta_bud=0.9528, min_exc={float(min_exc):.6f}, max_raw={float(max_raw):.6f}, max(Delta/kap)={float(max_delta_ratio):.4f}, min_mult_margin={float(min_mult_margin):.3f}>5)")
-    print(f"   Strip primitivity verified on {checked_pairs}/{checked_pairs} prime-denominator points (0 < a < b, gcd=1).")
+    print(f"   Strip primitivity & ratio verified on {checked_pairs}/{checked_pairs} prime-denominator points (1/4 < a/b < 8/9, gcd=1).")
 
 
 def check_obstructions() -> None:

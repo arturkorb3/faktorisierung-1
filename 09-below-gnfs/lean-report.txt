@@ -17,6 +17,7 @@ PASS ResultantEntropy.lean
 'ScheduleMargins.main_overheads_lt_budget' does not depend on any axioms
 'ScheduleMargins.phase2_trajectory_verified' does not depend on any axioms
 'ScheduleMargins.phase3_ladder_verified' does not depend on any axioms
+'ScheduleMargins.all_trial_rates_lt_clock' does not depend on any axioms
 'FanPoisson.paley_zygmund_sub_unit' depends on axioms: [propext]
 'FanPoisson.listSum_le_cap_mul_countPos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FanPoisson.countPos_le_listSum' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -25,6 +26,7 @@ PASS ResultantEntropy.lean
 'FanPoisson.strip_forces_pos_lt_den' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FanPoisson.nonempty_even_private_support' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FanPoisson.strip_lattice_count_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FanPoisson.strip_ratio_bounded_away_from_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GridConvexity.length_kSubsets' depends on axioms: [propext]
 'GridConvexity.sum_kSubsets_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GridConvexity.strict_power_lt_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -36,12 +38,12 @@ PASS ResultantEntropy.lean
 'ResultantEntropy.weighted_average_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ResultantEntropy.pow_superadditive_step' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ResultantEntropy.prime2_cosine_dominates_all_p' depends on axioms: [propext, Classical.choice, Quot.sound]
-PASS axiom checks for 32 declarations
-Lean export: 6434306 bytes, SHA-256 72cdae3bfc90e56ce73dcde1c9d656eec5e294f11a19533409e942446662b0fa
+PASS axiom checks for 34 declarations
+Lean export: 6870724 bytes, SHA-256 c16c2df2fbb77ea2a07f299cb94de1ecbdde5d5bd81cbb2aae6e8af9d5204c8c
 PASS leanchecker (proof.ndjson) | Lean default kernel accepts the solution
 PASS leanchecker-paranoid (proof.ndjson) | Lean default kernel accepts the solution
-PASS con-ron (proof.ndjson) | con-ron: accepted 1716 declarations (--verified)
-PASS con-leche (proof.ndjson) | con-leche: accepted 1716 declarations (--verified)
+PASS con-ron (proof.ndjson) | con-ron: accepted 1746 declarations (--verified)
+PASS con-leche (proof.ndjson) | con-leche: accepted 1746 declarations (--verified)
 PASS nanoda_bin (proof.ndjson) | exit 0
 PASS belowgnfs_check.py (reproducible rational & finite checks)
 PASS isolated manuscript build with typst 0.15.1 (9dfd3a08)
