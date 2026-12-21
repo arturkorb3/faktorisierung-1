@@ -1,10 +1,12 @@
 # Deterministic half-scale integer factorization for almost all composites: the L[1/2, 2] bound, Frobenius rigidity, and the l-th trace threshold
 
-Preprint VII · Working draft 1.0 · 18 December 2026
+Preprint VII · **Early working draft 1.0** · 18 December 2026
 
 Project curator · [arturkorb3 (Artur Korb)](https://github.com/arturkorb3) · AI-assisted mathematics · Not peer reviewed
 
 [Read the paper](half-scale.pdf) · [Single-file Typst source](paper.typ) · [Check report](lean-report.txt)
+
+> **Early working draft:** This manuscript has not yet undergone iterative external review or full audit of its analytic arguments; no priority claim is made.
 
 Self-contained deterministic half-scale proper-divisor factorization for almost all composite integers in $L_N[1/2, A + \sqrt{A^2 + 4}]$ bit time (specifically $L_N[1/2, 2]$ at $A = 0$) under the Dirichlet critical-line theorem, together with exact Frobenius rigidity ($C(\eta) \ge 2$), the $\ell$-th trace threshold ($C_\ell = \sqrt{2(1 + 1/\ell)} \to \sqrt 2$, hitting $\sqrt 3$ at $\ell = 2, r = 3$) with exact 4-cycle decomposition, and the precise scope of the November 2026 GRH-free smooth-AP level $z^{5/8 - \epsilon}$.
 

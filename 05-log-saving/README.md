@@ -1,10 +1,10 @@
 # Effective band-phase suppression in deterministic integer factorization
 
-Preprint V · Working draft 1.3 · 20 December 2026
+Preprint V · Working draft 1.3 · 20 December 2026 · [hexagon:2612.04958v1](https://hexagonmath.org/2612.04958v1)
 
 Project curator · [arturkorb3 (Artur Korb)](https://github.com/arturkorb3) · AI-assisted mathematics · Not peer reviewed
 
-[Read the paper](log-saving.pdf) · [Single-file Typst source](paper.typ) · [Check report](lean-report.txt)
+[Read the paper](log-saving.pdf) · [Hexagon](https://hexagonmath.org/2612.04958v1) · [Single-file Typst source](paper.typ) · [Check report](lean-report.txt)
 
 This preprint supersedes draft 1.0 (whose Theorem 1 claimed an unconditional $\exp(O((\ln N)^{2/3}(\ln\ln N)^{1/6}))$ worst-case time bound in $L_N[1/3]$ space while retaining Preprint I's exhaustive prime scan through $Z = \lfloor M^{1/8} \rfloor$ and resident certificate $V = D!E$, a combination ruled out by Appendix C). The revised manuscript proves an effective approximation for twisted prime sums on the band $[\sqrt{B}, B]$ at polynomial conductors allowing a possible real exceptional zero, constructs common conductor weights via uniform band-phase suppression and an integrated multiplicative large sieve, and derives an effective form of Preprint I's smooth-window distribution estimate (D1) — and conditionally the effective onset of Preprint I (`hexagon:2612.04828v1`) — without Siegel's theorem.
 

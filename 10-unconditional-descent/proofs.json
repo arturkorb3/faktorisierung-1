@@ -1,7 +1,7 @@
 {
   "title": "Unconditional Las Vegas integer factorization in expected time L_N[1/3, 6.29]: Landau-Page twisted-class one-norm reduction, split high/low multilevel descent, and exact rational schedules",
   "reference": "https://arturkorb3.github.io/faktorisierung-1/10-unconditional-descent/unconditional-descent.pdf",
-  "pdf_sha256": "bfb121589782f19b62f0f2ddaa6383f7ecfbc8be6d0a530605b496947d02bdf3",
+  "pdf_sha256": "43806a341b2defbb80f06e5cbe6467332a75198cbb2290a33481c724f20e234f",
   "modules": [
     "TwistedMatching",
     "SchurSpectral",

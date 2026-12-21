@@ -1,7 +1,7 @@
 {
   "title": "Complete integer factorization strictly below the heuristic GNFS constant (64/9)^(1/3) under RH and Dirichlet GRH: two-tier multi-field OneNorm cascade, independent-fan Poisson collapse, and universal grid-contraction obstructions",
   "reference": "https://arturkorb3.github.io/faktorisierung-1/09-below-gnfs/below-gnfs.pdf",
-  "pdf_sha256": "d6cfd8333c9661cc81c2811c44b236c0b1a28c9bfe2b458ae9ca5cf1c7b97cc2",
+  "pdf_sha256": "df72b1041deb8362826d38490a298c61240b3e48aedd518726a32bde0baaa107",
   "modules": [
     "ScheduleMargins",
     "FanPoisson",

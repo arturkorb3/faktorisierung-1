@@ -1,10 +1,10 @@
 # Unconditional smooth relation counts, exact kernel dimension, and the three-class splitting obstruction for the deterministic quadratic sieve
 
-Preprint VI · Working draft 1.4 · 20 December 2026
+Preprint VI · Working draft 1.4 · 20 December 2026 · [hexagon:2612.04448v2](https://hexagonmath.org/2612.04448v2)
 
 Project curator · [arturkorb3 (Artur Korb)](https://github.com/arturkorb3) · AI-assisted mathematics · Not peer reviewed
 
-[Read the paper](quadratic-sieve.pdf) · [Single-file Typst source](paper.typ) · [Check report](lean-report.txt)
+[Read the paper](quadratic-sieve.pdf) · [Hexagon](https://hexagonmath.org/2612.04448v2) · [Single-file Typst source](paper.typ) · [Check report](lean-report.txt)
 
 Unconditional logarithmic smooth-row counts and kernel-dimension bounds for actual quadratic-sieve windows, deterministic relation generation in $\exp((3/(2\sqrt 2)+\epsilon)S)$, and an algebraic characterization of the Jacobi-sign obstruction. The three-class table describes conditional rank signatures; it is not a theorem that those ranks are attained.
 

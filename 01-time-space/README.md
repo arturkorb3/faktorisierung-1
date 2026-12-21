@@ -1,10 +1,10 @@
 # Deterministic integer factorization in two-thirds time and one-third space
 
-Preprint I · Working draft 1.0 · 16 December 2026
+Preprint I · Working draft 1.0 · 16 December 2026 · [hexagon:2612.04828v1](https://hexagonmath.org/2612.04828v1)
 
 Project curator · [arturkorb3 (Artur Korb)](https://github.com/arturkorb3) · AI-assisted mathematics · Not peer reviewed
 
-[Read the paper](time-space.pdf) · [Single-file Typst source](paper.typ) · [Check report](lean-report.txt)
+[Read the paper](time-space.pdf) · [Hexagon](https://hexagonmath.org/2612.04828v1) · [Single-file Typst source](paper.typ) · [Check report](lean-report.txt)
 
 A two-field construction aims at deterministic splitting of every composite in L[2/3, O(1)] bit time with L[1/3, O(1)] workspace. It also constructs a short common multiple of the prime predecessors unless a divisor appears first.
 

@@ -53,3 +53,5 @@ nav a{overflow-wrap:anywhere}
 #checks details{border-left:2px solid var(--line);padding-left:1rem}
 #checks>nav{margin-bottom:1.45rem}
 #checks>p.label{margin-bottom:.55rem}
+.early{color:#8c3d19;background:#f9ece4;border:1px solid #dfb9a4;padding:.08rem .42rem;border-radius:3px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.72rem;vertical-align:1px}
+.early-note{border-left:3px solid #ad5428;background:#fbf3ee;padding:.65rem .9rem;font-size:.98rem;color:#5d2b12;margin:1rem 0}

@@ -1,7 +1,7 @@
 {
   "title": "Deterministic half-scale integer factorization for almost all composites: the L[1/2, 2] bound, Frobenius rigidity, and the l-th trace threshold",
   "reference": "https://arturkorb3.github.io/faktorisierung-1/07-half-scale/half-scale.pdf",
-  "pdf_sha256": "9e4721195333a1894fb8b6565cb6980b7fc1508a8682ed3fb72aacd8a3e4cb23",
+  "pdf_sha256": "0c1833bc9d9603e8208d9b6847c105d035a1543c58db2855a2032e4672bb93da",
   "modules": [
     "FrobeniusBarrier",
     "MixedCovariance",
