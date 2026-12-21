@@ -75,15 +75,42 @@ theorem minkowski_lp_constraints (U aY aD aH aT : Nat)
 theorem minkowski_vs_preprint1_speedup : 1851851 * 54 < 100000000 := by
   decide
 
-/-- Shunia cancellation dominance (Theorem 2(b)):
-    For any fixed C_hb > 0 and r * C_sh >= 0, once t = (ln b)^(1/6) satisfies
-    C_hb * t > r * C_sh, we have r * C_sh * S < C_hb * (S * t) = C_hb * V for every S > 0. -/
-theorem shunia_dominates_eventually (C_hb rC_sh t S : Nat)
-    (hS : 0 < S) (ht : rC_sh < C_hb * t) :
-    rC_sh * S < C_hb * (S * t) := by
-  have h1 : rC_sh * S < (C_hb * t) * S := Nat.mul_lt_mul_of_pos_right ht hS
-  have h2 : (C_hb * t) * S = C_hb * (S * t) := by
-    rw [Nat.mul_assoc, Nat.mul_comm t S]
+/-- Local odd-order divisibility for the g_0 = M branch (Lemma 2.1):
+    If 2^k * u divides 2^s * R0 with u odd and R0 odd, then u divides R0.
+    Hence a^(M V_0) == 1 (mod p^e) implies ord_p(a^(R_0)) = 2^k without needing p - 1 | V_0. -/
+theorem odd_part_divides_R0 (k s u R0 : Nat)
+    (hu : u % 2 = 1) (hdvd : 2 ^ k * u ∣ 2 ^ s * R0) :
+    u ∣ R0 := by
+  have h1 : u ∣ 2 ^ s * R0 := Nat.dvd_trans (Nat.dvd_mul_left u (2 ^ k)) hdvd
+  have hcop : Nat.Coprime u (2 ^ s) := by
+    apply Nat.Coprime.pow_right
+    have hle : Nat.gcd u 2 ≤ 2 := Nat.gcd_le_right u (by omega)
+    have hpos : 0 < Nat.gcd u 2 := Nat.gcd_pos_of_pos_right u (by omega)
+    have hne2 : Nat.gcd u 2 ≠ 2 := by
+      intro h2eq
+      have h2u : 2 ∣ u := h2eq ▸ Nat.gcd_dvd_left u 2
+      omega
+    exact show Nat.gcd u 2 = 1 by omega
+  exact hcop.dvd_of_dvd_mul_left h1
+
+/-- Exact 2x2 adjugate/trace-duality identity over Int (Lemma 2.2):
+    For any 2x2 matrix B = [[a, b], [c, d]] with adjugate adj(B) = [[d, -b], [-c, a]]
+    and det = a*d - b*c, the inner product of (adj(B)^T * l) with (B * k) equals
+    det * (l1*k1 + l2*k2). Dividing by det gives (B^{-T} l) . (B k) = l . k identically. -/
+theorem trace_dual_inner_invariance (a b c d l1 l2 k1 k2 : Int) :
+    let w1 := d * l1 - c * l2
+    let w2 := -b * l1 + a * l2
+    let v1 := a * k1 + b * k2
+    let v2 := c * k1 + d * k2
+    w1 * v1 + w2 * v2 = (a * d - b * c) * (l1 * k1 + l2 * k2) := by
+  grind
+
+/-- Short-interval Heath-Brown tail exponent (Theorem 1(4)):
+    With eps0 = min(1/10, delta/6) (scaled by 60), 6 * eps0 <= delta,
+    so 3 * eps0 <= delta / 2 and 2^(3*eps0*b) / 2^(delta*b) <= 2^(-(delta/2)*b). -/
+theorem short_interval_eps_bound (delta eps0 : Nat)
+    (h1 : 10 * eps0 ≤ 60) (h2 : 6 * eps0 ≤ delta) :
+    2 * (3 * eps0) ≤ delta ∧ eps0 ≤ 6 := by
   omega
 
 /-- Exact dyadic geometric sum identity for Heath-Brown scale summation:

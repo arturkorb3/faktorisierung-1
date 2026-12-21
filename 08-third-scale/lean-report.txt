@@ -9,7 +9,9 @@ PASS EntropyBarrier.lean
 'TruncatedSplit.two_adic_val_below_max_divides_half' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TruncatedSplit.minkowski_lp_constraints' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TruncatedSplit.minkowski_vs_preprint1_speedup' does not depend on any axioms
-'TruncatedSplit.shunia_dominates_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TruncatedSplit.odd_part_divides_R0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TruncatedSplit.trace_dual_inner_invariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TruncatedSplit.short_interval_eps_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TruncatedSplit.dyadic_sum_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ScoreBounds.psi_upper_bound_seven_halves' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ScoreBounds.reverse_markov_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -17,6 +19,9 @@ PASS EntropyBarrier.lean
 'ScoreBounds.coupled_vs_decoupled_five_thirds_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ScoreBounds.one_field_three_times_gnfs' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ScoreBounds.coupled_five_times_gnfs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScoreBounds.weighted_triangle_norm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScoreBounds.brun_sieve_guarantees_candidate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScoreBounds.box_geometry_pow_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ConstantFloor.phi_cube_shift_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ConstantFloor.phi_cube_left_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ConstantFloor.phi_cube_left_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -33,12 +38,12 @@ PASS EntropyBarrier.lean
 'EntropyBarrier.vandermonde_2x2_det_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EntropyBarrier.vandermonde_full_det_blowup_m5' does not depend on any axioms
 'EntropyBarrier.vandermonde_blowup_m16' does not depend on any axioms
-PASS axiom checks for 29 declarations
-Lean export: 14416318 bytes, SHA-256 4ee4ac22a360f9b7b9d8dd4a389ea24b975787db10f57f7ebf91c03840915c8a
+PASS axiom checks for 34 declarations
+Lean export: 15196407 bytes, SHA-256 6ad9b2e4f5cf4d8ac2a5a7673354deaf0ada805da10aeed1c288c5234524388f
 PASS leanchecker (proof.ndjson) | Lean default kernel accepts the solution
 PASS leanchecker-paranoid (proof.ndjson) | Lean default kernel accepts the solution
-PASS con-ron (proof.ndjson) | con-ron: accepted 2920 declarations (--verified)
-PASS con-leche (proof.ndjson) | con-leche: accepted 2920 declarations (--verified)
+PASS con-ron (proof.ndjson) | con-ron: accepted 3048 declarations (--verified)
+PASS con-leche (proof.ndjson) | con-leche: accepted 3048 declarations (--verified)
 PASS nanoda_bin (proof.ndjson) | exit 0
 PASS thirdscale_check.py (reproducible numerical & finite checks)
 PASS isolated manuscript build with typst 0.15.1 (9dfd3a08)

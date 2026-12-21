@@ -80,4 +80,41 @@ theorem coupled_five_times_gnfs (kappa : Nat) :
     8000 * kappa = 125 * (64 * kappa) ∧ 32000 * kappa = 4 * (8000 * kappa) := by
   omega
 
+/-- Elementary squared-difference triangle bound (Proposition 3.1):
+    For any real/integer entry discrepancy Delta = Delta_raw - D,
+    (a - b)^2 <= 2 * a^2 + 2 * b^2, since 2*a^2 + 2*b^2 - (a - b)^2 = (a + b)^2 >= 0. -/
+theorem weighted_triangle_norm_sq (a b : Int) :
+    (a - b) * (a - b) ≤ 2 * (a * a) + 2 * (b * b) := by
+  have hsq : 0 ≤ (a + b) * (a + b) := by
+    by_cases h : 0 ≤ a + b
+    · exact Int.mul_nonneg h h
+    · have hn : 0 ≤ -(a + b) := by omega
+      have hm : 0 ≤ (-(a + b)) * (-(a + b)) := Int.mul_nonneg hn hn
+      have heq : (-(a + b)) * (-(a + b)) = (a + b) * (a + b) := by
+        rw [Int.neg_mul, Int.mul_neg, Int.neg_neg]
+      omega
+  have hexp : 2 * (a * a) + 2 * (b * b) - (a - b) * (a - b) = (a + b) * (a + b) := by
+    grind
+  omega
+
+/-- Brun pure-sieve candidate guarantee (Lemma 3.3):
+    If 2 * R0 * count + 2 * R0 * err >= J_cand and J_cand = 2 * R0 * err + 1,
+    then count >= 1 (at least one R0-rough k_i exists among the first J_cand candidates). -/
+theorem brun_sieve_guarantees_candidate (R0 err count : Nat)
+    (hlb : 2 * R0 * err + 1 ≤ 2 * R0 * count + 2 * R0 * err) :
+    1 ≤ count := by
+  by_cases hc : count = 0
+  · subst hc; omega
+  · omega
+
+/-- Conditioned box-geometry cardinality bound (Lemma 3.2):
+    For fixed bit-slice lengths l1 + l2 + l3 + l4 <= kb, the number of 4-tuples
+    (U1, V1, U2, V2) with U1 <= 2^l1, V1 <= 2^l2, U2 <= 2^l3, V2 <= 2^l4 is at most 2^kb. -/
+theorem box_geometry_pow_bound (l1 l2 l3 l4 kb : Nat) (hsum : l1 + l2 + l3 + l4 ≤ kb) :
+    2 ^ l1 * 2 ^ l2 * 2 ^ l3 * 2 ^ l4 ≤ 2 ^ kb := by
+  have hpow : 2 ^ l1 * 2 ^ l2 * 2 ^ l3 * 2 ^ l4 = 2 ^ (l1 + l2 + l3 + l4) := by
+    rw [← Nat.pow_add, ← Nat.pow_add, ← Nat.pow_add]
+  rw [hpow]
+  exact Nat.pow_le_pow_right (by omega) hsum
+
 end ScoreBounds

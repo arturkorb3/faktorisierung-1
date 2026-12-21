@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Effective unconditional deterministic L[1/3] integer factorization beyond the arithmetic mean: truncated Heath-Brown splitting, Xun-Zuckerman extraction, and exact RTS constant floors</title>
-<meta name="description" content="Unconditional effective deterministic L_N[1/3, O(1)] factorization with L_N[1/3] space (no GRH, no Siegel), Minkowski ideal-basis splitting for all C > 0, Shunia cancellation, Xun-Zuckerman extraction, exact dual RTS constant floors (3 c_GNFS and 5 c_GNFS), and 29 Lean 4.37.0 checks.">
+<meta name="description" content="Unconditional effective deterministic L_N[1/3, O(1)] factorization with L_N[1/3] space (no GRH, no Siegel, aligned with Preprint V v1.3), ideal-basis Poisson splitting for all C > 0, third-scale base-call preprocessing via Brun's pure sieve, validated arithmetic potential and predicate family, Xun-Zuckerman extraction, exact dual RTS model floors, and 34 Lean 4.37.0 checks.">
 <link rel="canonical" href="https://arturkorb3.github.io/faktorisierung-1/08-third-scale/">
 <link rel="sitemap" type="application/xml" href="https://arturkorb3.github.io/faktorisierung-1/sitemap.xml">
 <meta property="og:type" content="article">
@@ -14,12 +14,12 @@
 <meta name="twitter:card" content="summary">
 <link rel="alternate" type="application/pdf" title="Preprint VIII · PDF" href="https://arturkorb3.github.io/faktorisierung-1/08-third-scale/third-scale.pdf">
 <meta name="citation_title" content="Effective unconditional deterministic L[1/3] integer factorization beyond the arithmetic mean: truncated Heath-Brown splitting, Xun-Zuckerman extraction, and exact RTS constant floors">
-<meta name="citation_publication_date" content="2026/12/19">
+<meta name="citation_publication_date" content="2026/12/21">
 <meta name="citation_language" content="en">
 <meta name="citation_abstract_html_url" content="https://arturkorb3.github.io/faktorisierung-1/08-third-scale/">
 <meta name="citation_pdf_url" content="https://arturkorb3.github.io/faktorisierung-1/08-third-scale/third-scale.pdf">
 <meta name="DC.contributor" content="Korb, Artur">
-<meta name="DC.date" content="2026-12-19">
+<meta name="DC.date" content="2026-12-21">
 <meta name="DC.language" content="en">
 <script type="application/ld+json">
 {
@@ -34,10 +34,10 @@
     "alternateName": "arturkorb3",
     "url": "https://github.com/arturkorb3"
   },
-  "version": "1.0",
+  "version": "1.4",
   "inLanguage": "en",
-  "datePublished": "2026-12-19",
-  "numberOfPages": 11,
+  "datePublished": "2026-12-21",
+  "numberOfPages": 22,
   "encodingFormat": "application/pdf",
   "associatedMedia": {
     "@type": "MediaObject",
@@ -50,12 +50,12 @@
 </head>
 <body class="paper">
 <header>
-<div><a href="../">← All preprints</a><span>Preprint VIII · v1.0 · 11 pages</span></div>
+<div><a href="../">← All preprints</a><span>Preprint VIII · v1.4 · 22 pages</span></div>
 <h1>Effective unconditional deterministic L<sub>N</sub>[1/3] integer factorization beyond the arithmetic mean: truncated Heath-Brown splitting, Xun–Zuckerman extraction, and exact RTS constant floors</h1>
 <p class="byline">Project curator · <a href="https://github.com/arturkorb3">arturkorb3 (Artur Korb)</a></p>
-<time datetime="2026-12-19">19 December 2026</time>
+<time datetime="2026-12-21">21 December 2026</time>
 <nav aria-label="Read and download">
-<a class="pdf" href="third-scale.pdf">Read PDF</a>
+<a class="pdf" href="third-scale.pdf?v=1.4">Read PDF</a>
 <a href="../packages/Preprint-VIII.zip" download>Full package ↓</a>
 <a href="paper.typ" download>Typst source</a>
 <a href="#checks">Lean 1.0</a>
@@ -64,13 +64,13 @@
 <main>
 <section>
 <h2>Abstract</h2>
-<p class="abstract">We establish the first unconditional, completely effective deterministic L<sub>N</sub>[1/3, O(1)] complete prime-factorization framework with simultaneous worst-case workspace L<sub>N</sub>[1/3, O(1)] on every integer N ≥ 2 (using no GRH and no Siegel ineffectiveness), covering all fixed r-th moments on [2<sup>b−1</sup>, 2<sup>b</sup>), every short interval [X, X + X<sup>δ</sup>], balanced rough integers and RSA semiprimes up to 2<sup>(1−(1−3ε)η)b</sup> exceptions, and adversarial worst-case batches. Combining truncated factorial saturation (for every fixed C &gt; 0), Minkowski-reduced ideal-basis splitting (1.88 × 10<sup>6</sup>-fold sharper, with dynamic Heath-Brown band W<sub>HB</sub> and Shunia cancellation eliminating splitting overhead), GUV and Xun–Zuckerman extraction, and pure-algebraic proofs yields exact dual RTS constant floors 3 c<sub>GNFS</sub>(m<sub>f</sub><sup>2</sup> κ)<sup>1/3</sup> (decoupled) and 5 c<sub>GNFS</sub>(m<sub>f</sub><sup>2</sup> κ)<sup>1/3</sup> (coupled Gram scaling), alongside sharp black-box min-entropy, polynomial-width, and dual Vandermonde barriers.</p>
+<p class="abstract">Relative to published Preprint I (<code>hexagon:2612.04828v1</code>) and Preprint V v1.3, we establish an unconditional, completely effective deterministic L<sub>N</sub>[1/3, O(1)] complete prime-factorization framework with simultaneous worst-case workspace L<sub>N</sub>[1/3, O(1)] on every integer N ≥ 2 (using no GRH, no Siegel ineffectiveness, and no counting-network assumptions), covering every fixed r-th moment on [2<sup>b−1</sup>, 2<sup>b</sup>), every short interval [X, X + X<sup>δ</sup>], rough integers and balanced RSA semiprimes up to 2<sup>(1−(1−3ε)η')b</sup> exceptions, and adversarial worst-case batches after bit-length preprocessing (no unconditional single-input worst-case L<sub>N</sub>[1/3] bound is claimed). Working draft 1.4 closes all third-review minor-revision points: dedicated GRHSplit(M, E) with Bach's unit-witness Theorem 3 on (ℤ/6Qℤ)<sup>×</sup>, exact ordinary-row conditioning B<sub>j</sub><sup>ord</sup>, Lemma 3.3 Brun-sieve base-call preprocessing, sequential AKS prime enumeration, exact |g<sub>i</sub>(a)| ≤ 2<sup>d+1</sup>X bound, rational parameter computability, and explicit predicate recognition in Theorem 4(3).</p>
 <p class="terms">Integer factorization · Deterministic L[1/3] · Heath-Brown quadratic large sieve · Xun–Zuckerman averaging sampler · RTS constant floors · Lean 4</p>
 </section>
 <section id="checks">
-<p class="label">Lean supplement 1.0 · 4 modules · 29 axiom checks</p>
+<p class="label">Lean supplement 1.0 · 4 modules · 34 axiom checks</p>
 <h2>Truncated splitting, score bounds, dual RTS constant floors and entropy barriers</h2>
-<p>Four standalone Lean 4.37.0 (<code>Std</code>-only) modules certify 29 declarations replayed by <code>leanchecker</code>, <code>leanchecker-paranoid</code>, <code>con-ron</code>, <code>con-leche</code>, and <code>nanoda_bin</code>, complemented by <code>thirdscale_check.py</code>.</p>
+<p>Four standalone Lean 4.37.0 (<code>Std</code>-only) modules certify 34 declarations replayed by <code>leanchecker</code>, <code>leanchecker-paranoid</code>, <code>con-ron</code>, <code>con-leche</code>, and <code>nanoda_bin</code>, complemented by <code>thirdscale_check.py</code>.</p>
 <nav aria-label="Verification files"><a class="pdf" href="../packages/Preprint-VIII-Lean-1.0.zip" download>Lean proofs ↓</a>
 <a href="statements.txt">Exact statements</a><a href="lean-report.txt">Audit log</a>
 <a href="proof.ndjson.gz" download>Proof export</a></nav>
@@ -87,7 +87,7 @@
 </section>
 <section>
 <h2>Reference</h2>
-<p class="citation"><cite>Effective unconditional deterministic L[1/3] integer factorization beyond the arithmetic mean: truncated Heath-Brown splitting, Xun-Zuckerman extraction, and exact RTS constant floors</cite>. Faktorisierung 1, preprint VIII, version 1.0, 19 December 2026. Project curator · Artur Korb. <a href="https://arturkorb3.github.io/faktorisierung-1/08-third-scale/">https://arturkorb3.github.io/faktorisierung-1/08-third-scale/</a></p>
+<p class="citation"><cite>Effective unconditional deterministic L[1/3] integer factorization beyond the arithmetic mean: truncated Heath-Brown splitting, Xun-Zuckerman extraction, and exact RTS constant floors</cite>. Faktorisierung 1, preprint VIII, version 1.4, 21 December 2026. Project curator · Artur Korb. <a href="https://arturkorb3.github.io/faktorisierung-1/08-third-scale/">https://arturkorb3.github.io/faktorisierung-1/08-third-scale/</a></p>
 </section>
 </main>
 <footer><div><p>Manuscript · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>

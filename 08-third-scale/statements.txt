@@ -1,13 +1,25 @@
 TruncatedSplit.small_prime_rules_out_gcd_one (p x M : Nat) (hp : 1 < p) (hpM : p ∣ M) (hpx : p ∣ x) : x.gcd M ≠ 1
 TruncatedSplit.two_adic_val_below_max_divides_half (d s sp R0 u : Nat) (hoddR : R0 % 2 = 1) (hs : s < sp)
   (hdV : d ∣ 2 ^ s * R0) (hdP : d ∣ 2 ^ sp * u) : d ∣ 2 ^ (sp - 1) * u
+TruncatedSplit.odd_part_divides_R0 (k s u R0 : Nat) (hu : u % 2 = 1) (hdvd : 2 ^ k * u ∣ 2 ^ s * R0) : u ∣ R0
+TruncatedSplit.trace_dual_inner_invariance (a b c d l1 l2 k1 k2 : Int) :
+  have w1 := d * l1 - c * l2;
+  have w2 := -b * l1 + a * l2;
+  have v1 := a * k1 + b * k2;
+  have v2 := c * k1 + d * k2;
+  w1 * v1 + w2 * v2 = (a * d - b * c) * (l1 * k1 + l2 * k2)
 TruncatedSplit.minkowski_lp_constraints (U aY aD aH aT : Nat) (hU : 0 < U) (haY : U ≤ aY) (haD : aD = 4 * aY)
   (haH : aD < aH) (haT : 2 * (aD + 5 * aH + aY + U) ≤ aT) : aD + 2 * U < 2 * aH ∧ 2 * U + 8 * aH < aT ∧ 52 * U ≤ aT
-TruncatedSplit.shunia_dominates_eventually (C_hb rC_sh t S : Nat) (hS : 0 < S) (ht : rC_sh < C_hb * t) :
-  rC_sh * S < C_hb * (S * t)
+TruncatedSplit.short_interval_eps_bound (delta eps0 : Nat) (h1 : 10 * eps0 ≤ 60) (h2 : 6 * eps0 ≤ delta) :
+  2 * (3 * eps0) ≤ delta ∧ eps0 ≤ 6
 ScoreBounds.psi_upper_bound_seven_halves (z q : Int) (hq : 0 ≤ q) : 16 * z - z * z - 8 - 128 * q ≤ 56
 ScoreBounds.reverse_markov_one_over_280 (L : List Int) (hub : ∀ (x : Int), x ∈ L → x ≤ 56)
   (hmean : 16 * ↑L.length ≤ 80 * ScoreBounds.listSum L) : ↑L.length ≤ 280 * ↑(ScoreBounds.posCount L)
+ScoreBounds.weighted_triangle_norm_sq (a b : Int) : (a - b) * (a - b) ≤ 2 * (a * a) + 2 * (b * b)
+ScoreBounds.brun_sieve_guarantees_candidate (R0 err count : Nat)
+  (hlb : 2 * R0 * err + 1 ≤ 2 * R0 * count + 2 * R0 * err) : 1 ≤ count
+ScoreBounds.box_geometry_pow_bound (l1 l2 l3 l4 kb : Nat) (hsum : l1 + l2 + l3 + l4 ≤ kb) :
+  2 ^ l1 * 2 ^ l2 * 2 ^ l3 * 2 ^ l4 ≤ 2 ^ kb
 ScoreBounds.one_field_three_times_gnfs (kappa : Nat) :
   9 * (192 * kappa) = 27 * (64 * kappa) ∧ 768 * kappa = 4 * (192 * kappa)
 ScoreBounds.coupled_five_times_gnfs (kappa : Nat) :
