@@ -14,13 +14,15 @@ Formal verification of Theorem 3(b)–(c):
 
 namespace ResultantEntropy
 
-/-- Theorem 3(b): Universal two-sided Resultant-Entropy `k = 2` floor. -/
-theorem resultant_entropy_k2_floor (d1 d2 h1 h2 L : Nat)
-    (hres : L ≤ d2 * h1 + d1 * h2)
-    (hent : L ≤ (d1 + 1) * h1 + (d2 + 1) * h2) :
-    2 * L ≤ (d1 + d2 + 1) * (h1 + h2) := by
-  have hsum : 2 * L ≤ (d2 * h1 + d1 * h2) + ((d1 + 1) * h1 + (d2 + 1) * h2) := by
-    omega
+/-- Theorem 3(b): Non-asymptotic two-sided Resultant–Entropy inequality with explicit
+    Sylvester (`E1`) and coefficient-counting (`E2`) error terms:
+    adding `L <= d2 * h1 + d1 * h2 + E1` and `L <= (d1 + 1) * h1 + (d2 + 1) * h2 + E2`
+    yields `2 * L <= (d1 + d2 + 1) * (h1 + h2) + E1 + E2`. When `d1 + d2 = o(L / ln L)`,
+    `E1 + E2 = o(L)`, recovering the `k = 2` floor `(d1 + d2 + 1)(h1 + h2) >= (2 - o(1)) L`. -/
+theorem resultant_entropy_k2_with_errors (d1 d2 h1 h2 L E1 E2 : Nat)
+    (hres : L ≤ d2 * h1 + d1 * h2 + E1)
+    (hent : L ≤ (d1 + 1) * h1 + (d2 + 1) * h2 + E2) :
+    2 * L ≤ (d1 + d2 + 1) * (h1 + h2) + E1 + E2 := by
   have hid : (d2 * h1 + d1 * h2) + ((d1 + 1) * h1 + (d2 + 1) * h2) =
       (d1 + d2 + 1) * (h1 + h2) := by
     have e1 : (d1 + d2 + 1) * (h1 + h2) = (d1 + d2 + 1) * h1 + (d1 + d2 + 1) * h2 :=
@@ -32,8 +34,15 @@ theorem resultant_entropy_k2_floor (d1 d2 h1 h2 L : Nat)
     have e4 : (d1 + 1) * h1 = d1 * h1 + h1 := by rw [Nat.add_mul, Nat.one_mul]
     have e5 : (d2 + 1) * h2 = d2 * h2 + h2 := by rw [Nat.add_mul, Nat.one_mul]
     omega
-  rw [← hid]
-  exact hsum
+  omega
+
+/-- Zero-error specialization of the Resultant–Entropy `k = 2` floor. -/
+theorem resultant_entropy_k2_floor (d1 d2 h1 h2 L : Nat)
+    (hres : L ≤ d2 * h1 + d1 * h2)
+    (hent : L ≤ (d1 + 1) * h1 + (d2 + 1) * h2) :
+    2 * L ≤ (d1 + d2 + 1) * (h1 + h2) := by
+  have h := resultant_entropy_k2_with_errors d1 d2 h1 h2 L 0 0 (by omega) (by omega)
+  omega
 
 /-- Weighted sum of a list of pairs `(weight, value)`. -/
 def wSum : List (Nat × Nat) → Nat

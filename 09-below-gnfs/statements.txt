@@ -1,16 +1,20 @@
-ScheduleMargins.total_rate_cube_lt_gnfs : 1905 ^ 3 * 9 < 64 * 1000 ^ 3
+ScheduleMargins.total_rate_cube_lt_gnfs : 1906 ^ 3 * 9 < 64 * 1000 ^ 3
+ScheduleMargins.brown_height_guards : 815 < 2 * 712 ∧ 2 * 712 < 143 * 10
 ScheduleMargins.main_mesh_margin_pos :
-  have den := 100 * 2000 * 400 * 41;
-  have lhs := 15 * (den + 1001 * 17 * 50 * 100 * 20 + 101 * 1905 * 289 * 41);
-  have rhs := 33 * den;
-  rhs < lhs
-ScheduleMargins.phase2_terminal_cost_lt_A :
-  have a := 1905;
-  have p := 2050;
-  have d := 2840;
-  have s := 2000;
-  (a + p) * s ^ 2 + d ^ 2 * p * a < 3 * d * p * a ^ 2
-ScheduleMargins.phase3_ladder_verified : ScheduleMargins.checkChain ScheduleMargins.phase3Ladder 10250 9525 = true
+  have scale := 712 * 10 ^ 13;
+  have ab_d_over_x := 5001 * 815 * 10 ^ 9;
+  have w_A_d2 := 1005 * 9529 * 815 * 815 * 712;
+  have zeta_d3 := 815 ^ 3 * 712;
+  33 * scale + 48 * zeta_d3 < 15 * (scale + ab_d_over_x + w_A_d2)
+ScheduleMargins.main_windows_clear :
+  (ScheduleMargins.windowLevels.all fun p => ScheduleMargins.checkWindowLevel p.fst p.snd) = true
+ScheduleMargins.phase2_trajectory_verified :
+  ScheduleMargins.checkPhase2Chain true ScheduleMargins.phase2Boxes 10240000 9529 = true ∧
+    9525 < 9529 ∧
+      9529 + 9525 < 19060 ∧
+        14300 * 14300 * 10160 + 10000 ^ 3 < 3 * (9525 - 8) * 14300 * 10160 ∧
+          ScheduleMargins.checkPhase2Box false (9529, 9518, 9531) = true
+ScheduleMargins.phase3_ladder_verified : ScheduleMargins.checkChain ScheduleMargins.phase3Ladder 10160 9529 = true
 FanPoisson.paley_zygmund_sub_unit (p M1 M2 D C : Nat) (hM1 : 0 < M1) (hpz : M1 * M1 ≤ M2 * p)
   (hvar : M2 ≤ M1 * (D + C * M1)) : M1 ≤ p * (D + C * M1)
 FanPoisson.listSum_le_cap_mul_countPos (K0 : Nat) (ns : List Nat) :
@@ -20,6 +24,11 @@ FanPoisson.listSumSq_le_sq_listSum (xs : List Nat) :
 FanPoisson.triangular_pivot_unique_nonzero {n : Nat} (c : Fin n → Bool) (P : Fin n → Fin n → Bool)
   (hdiag : ∀ (i : Fin n), P i i = true) (htri : ∀ (i j : Fin n), ↑i < ↑j → P j i = false) (i : Fin n) (hci : c i = true)
   (hbelow : ∀ (j : Fin n), ↑j < ↑i → c j = false) (j : Fin n) : (c j && P j i) = decide (j = i)
+FanPoisson.strip_forces_pos_lt_den (M Q rf V b : Nat) (a : Int) (hM : 0 < M) (hV : 0 < V) (hQ1 : 3 * M < 4 * Q)
+  (_hQ2 : 4 * Q ≤ 4 * M) (hrf1 : 2 * M < 4 * rf) (hrf2 : 4 * rf ≤ 3 * M) (hb1 : 2 * V < 4 * b) (_hb2 : 4 * b ≤ 3 * V)
+  (hs1 : ↑M * ↑V ≤ 16 * (↑rf * ↑b - ↑Q * a)) (hs2 : 16 * (↑rf * ↑b - ↑Q * a) ≤ 2 * (↑M * ↑V)) : 0 < a ∧ a < ↑b
+FanPoisson.nonempty_even_private_support (priv : List Bool) (hpar : FanPoisson.xorList priv = false)
+  (hnonempty : 0 < FanPoisson.countTrue priv) : FanPoisson.countTrue priv % 2 = 0 ∧ 2 ≤ FanPoisson.countTrue priv
 GridConvexity.sum_kSubsets_weights (k : Nat) (u : List Nat) :
   GridConvexity.sumList (List.map GridConvexity.sumList (GridConvexity.kSubsets (k + 1) u)) =
     GridConvexity.binom (u.length - 1) k * GridConvexity.sumList u
@@ -31,7 +40,8 @@ GridConvexity.swap_2d_singlet_identity (a b c d : Bool) :
   have v1 := if (a == b) = true then 0 else if a = true then 1 else -1;
   have v2 := if (c == d) = true then 0 else if c = true then 1 else -1;
   sw = id - v1 * v2
-ResultantEntropy.resultant_entropy_k2_floor (d1 d2 h1 h2 L : Nat) (hres : L ≤ d2 * h1 + d1 * h2)
-  (hent : L ≤ (d1 + 1) * h1 + (d2 + 1) * h2) : 2 * L ≤ (d1 + d2 + 1) * (h1 + h2)
+GridConvexity.unbalanced_vs_balanced_gamma2 : 1 + 3 = 2 * 2 ∧ Nat.min 1 3 = 1 ∧ 2 + 2 = 2 * 2 ∧ 1 < Nat.min 2 2
+ResultantEntropy.resultant_entropy_k2_with_errors (d1 d2 h1 h2 L E1 E2 : Nat) (hres : L ≤ d2 * h1 + d1 * h2 + E1)
+  (hent : L ≤ (d1 + 1) * h1 + (d2 + 1) * h2 + E2) : 2 * L ≤ (d1 + d2 + 1) * (h1 + h2) + E1 + E2
 ResultantEntropy.prime2_cosine_dominates_all_p (a b k p : Nat) (hp : 2 ≤ p) (h2 : 2 * a ^ k ≤ (a + b) ^ k) :
   p * a ^ k ≤ (a + (p - 1) * b) ^ k

@@ -1,13 +1,17 @@
-1. Two-Tier Multi-Field OneNorm audit (Theorem 1 & Theorem 2):
-   c_GNFS = 1.92299943,  c_MNFS = 1.90188361,  c_TT* = 1.90381358
-   Explicit rational schedule A_col = 1905/2000 = 0.9525  =>  2*A_col = 1.905000
-   Main+K=12: g_mesh=+0.01059, vand=+0.01221, rs1=+0.23444, rs2=+0.29936
-   Low-box:   fp=+0.02578, gap=+0.01916, E=+0.06255, main_tot=1.87569, prelim=1.27579
-   Phase 2:   P_mid=1.025, dh=1.42, c_hi=0.94757 (<A), slope=0.3294, dh^2*e=1.9157
-   Phase 3:   16/16 rational steps verified (beta_bud=0.9524, min_exc=0.000073>0.00005, max_raw=0.952327<A, max(Delta/kap)=0.0705<0.5, min(sA-kap)=0.7004>0.7, max RAM probe=0.5932)
+1. Two-Tier Multi-Field OneNorm v1.1 audit (Theorem 1 & Theorem 2):
+   c_GNFS = 1.92299943,  c_MNFS = 1.90188361
+   PROVED explicit rational schedule: A_col = 9529/10000 = 0.9529, 2*A_col = 1.9058, hard clock = 1.9060 (< c_GNFS)
+   Numerical model bisection (non-certified exploration): strict d>=1.43 -> ~1.905026; relaxed d -> ~1.903815
+   Brown height guards: x=0.712 (2x=1.424 < 1.43 = dh = d_ell), delta=0.815 (2*kappa=1.7472 > 1)
+   Main+K=12 (1.415, zeta=1e-4): g_mesh=+0.00725, vand=+0.00277, rs1=+0.20897, rs2=+0.28026
+   Low-box: fp=+0.00066, gap=+0.00603, E=+0.01697, main_tot=1.90413, prelim=1.36914
+   Phase 2: 13/13 boxes verified (1024 -> 0.9529, c_hi*=0.9525 < A, zeta_hi=0.0008, T_raw(A)=0.9518 < A, slope=0.3300)
+   Phase 3: 17/17 steps verified at uniform d=1.43 (beta_bud=0.9528, min_exc=0.000050, max_raw=0.952750, max(Delta/kap)=0.0757, min_mult_margin=6.365>5)
+   Strip primitivity verified on 1296/1296 prime-denominator points (0 < a < b, gcd=1).
 2. Obstruction checks (Theorem 3):
    3-cube identity T_diag == I_ax3 - 2*S1I2 - 2*I1S2 + 4*S1S2: exact on 256/256 states.
-   D-grid convexity (D=2..5): gamma=1 hits 1-k/D exactly; gamma=1.05 strictly violates.
-   LSH/cosine n= 2048 bits: sigma=rho_LSH=0.90335, rho_cos<=0.06929, A^(1-sig)=50.2
-   LSH/cosine n=65536 bits: sigma=rho_LSH=0.96876, rho_cos<=0.02189, A^(1-sig)=183.4
+   Simplex minimax (D=2..5): gamma=1 hits 1-k/D; unbalanced (1/4,3/4) hits 1 at gamma=2.
+   Ternary sharpness counterexample (d2=30 ~ L/ln 3): ratio = 1.7131 (asymp 1+ln2/ln3 = 1.6309 < 2).
+   LSH/expected-cosine n= 2048 bits: sigma=rho_LSH=0.90335, E[rho_cos]<=0.06929, A^(1-sig)=50.2
+   LSH/expected-cosine n=65536 bits: sigma=rho_LSH=0.96876, E[rho_cos]<=0.02189, A^(1-sig)=183.4
 ALL CHECKS PASSED.

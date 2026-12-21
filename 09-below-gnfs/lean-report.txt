@@ -1,11 +1,11 @@
-Complete integer factorization strictly below the heuristic GNFS constant (64/9)^(1/3) under RH and Dirichlet GRH: two-tier multi-field OneNorm cascade, independent-fan Poisson collapse, and universal grid-contraction obstructions
+Complete integer factorization strictly below the heuristic GNFS constant (64/9)^(1/3) under RH and Dirichlet GRH: two-tier multi-field OneNorm cascade, repaired character probes, independent-fan Poisson collapse, and scoped structural obstructions
 Lean (version 4.37.0, x86_64-w64-windows-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
 PASS ScheduleMargins.lean
 PASS FanPoisson.lean
 PASS GridConvexity.lean
 PASS ResultantEntropy.lean
 'ScheduleMargins.total_rate_cube_lt_gnfs' does not depend on any axioms
-'ScheduleMargins.threshold_rate_cube_lt_gnfs' does not depend on any axioms
+'ScheduleMargins.brown_height_guards' does not depend on any axioms
 'ScheduleMargins.main_vandermonde_margin_pos' does not depend on any axioms
 'ScheduleMargins.main_mesh_margin_pos' does not depend on any axioms
 'ScheduleMargins.main_rs1_margin_pos' does not depend on any axioms
@@ -13,32 +13,34 @@ PASS ResultantEntropy.lean
 'ScheduleMargins.main_low_fixedpoint_pos' does not depend on any axioms
 'ScheduleMargins.main_low_gap_pos' does not depend on any axioms
 'ScheduleMargins.main_low_energy_pos' does not depend on any axioms
+'ScheduleMargins.main_windows_clear' does not depend on any axioms
 'ScheduleMargins.main_overheads_lt_budget' does not depend on any axioms
-'ScheduleMargins.phase2_terminal_cost_lt_A' does not depend on any axioms
-'ScheduleMargins.phase2_chi_gt_nine_tenths' does not depend on any axioms
-'ScheduleMargins.phase2_slope_lt_half' does not depend on any axioms
-'ScheduleMargins.phase2_mesh_gt_six_fifths' does not depend on any axioms
+'ScheduleMargins.phase2_trajectory_verified' does not depend on any axioms
 'ScheduleMargins.phase3_ladder_verified' does not depend on any axioms
 'FanPoisson.paley_zygmund_sub_unit' depends on axioms: [propext]
 'FanPoisson.listSum_le_cap_mul_countPos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FanPoisson.countPos_le_listSum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FanPoisson.listSumSq_le_sq_listSum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FanPoisson.triangular_pivot_unique_nonzero' depends on axioms: [propext]
+'FanPoisson.strip_forces_pos_lt_den' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FanPoisson.nonempty_even_private_support' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GridConvexity.length_kSubsets' depends on axioms: [propext]
 'GridConvexity.sum_kSubsets_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GridConvexity.strict_power_lt_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GridConvexity.rational_gamma_gt_one_strict' depends on axioms: [propext]
 'GridConvexity.swap_2d_singlet_identity' does not depend on any axioms
+'GridConvexity.unbalanced_vs_balanced_gamma2' does not depend on any axioms
+'ResultantEntropy.resultant_entropy_k2_with_errors' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ResultantEntropy.resultant_entropy_k2_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ResultantEntropy.weighted_average_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ResultantEntropy.pow_superadditive_step' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ResultantEntropy.prime2_cosine_dominates_all_p' depends on axioms: [propext, Classical.choice, Quot.sound]
-PASS axiom checks for 29 declarations
-Lean export: 5626059 bytes, SHA-256 f60c1c419afb25fbedd255ed029126e267fbe86c469e6d18fc0c5f77b186dd1c
+PASS axiom checks for 31 declarations
+Lean export: 6312258 bytes, SHA-256 e33789d74d4e711a8c6207146ff1f0ac2a746b8769a01c37fe45b8cc64b69f61
 PASS leanchecker (proof.ndjson) | Lean default kernel accepts the solution
 PASS leanchecker-paranoid (proof.ndjson) | Lean default kernel accepts the solution
-PASS con-ron (proof.ndjson) | con-ron: accepted 1572 declarations (--verified)
-PASS con-leche (proof.ndjson) | con-leche: accepted 1572 declarations (--verified)
+PASS con-ron (proof.ndjson) | con-ron: accepted 1680 declarations (--verified)
+PASS con-leche (proof.ndjson) | con-leche: accepted 1680 declarations (--verified)
 PASS nanoda_bin (proof.ndjson) | exit 0
 PASS belowgnfs_check.py (reproducible rational & finite checks)
 PASS isolated manuscript build with typst 0.15.1 (9dfd3a08)

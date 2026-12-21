@@ -146,4 +146,14 @@ theorem swap_2d_singlet_identity :
       sw = id - v1 * v2 := by
   decide
 
+/-- Quantifier-boundary witness at `D = 2, k = 1, u1 = u2 = 1/2, gamma = 2` (scaled by `4`):
+    the unbalanced profile `(c1, c2) = (1/4, 3/4)` satisfies `(c1 + c2)/2 = 1/2` AND
+    `min(c1 / (1/2)^2, c2 / (1/2)^2) = 1 <= 1`, whereas the balanced profile `(1/2, 1/2)`
+    has `min(c1 / (1/2)^2, c2 / (1/2)^2) = 2 > 1`. This cleanly separates the minimax
+    ceiling over the simplex `C_{D,k}` from individual unbalanced profiles. -/
+theorem unbalanced_vs_balanced_gamma2 :
+    (1 + 3 = 2 * 2) ∧ (Nat.min 1 3 = 1)
+    ∧ (2 + 2 = 2 * 2) ∧ (1 < Nat.min 2 2) := by
+  decide
+
 end GridConvexity
