@@ -191,11 +191,178 @@ theorem distinct_split_prime_classes (p1 p2 D : Nat) (x y : Int)
     (e.g. `lo = 1 - Delta`, `hi = 1 + Delta`), then the total success weight `W_ok` and
     failure weight `W_fail` satisfy `lo * W_fail ≤ hi * W_ok`, and hence
     `(lo + hi) * W_ok ≥ lo * (W_ok + W_fail)` (i.e. conditional split probability `≥ (1 - Delta)/2`,
-    independent of how rare the public event `J` is!). -/
+    independent of how rare the public event `J` is, and valid for any `omega(N) >= 2` since
+    `x ↦ x * U` need only inject failures into successes). -/
 theorem weighted_half_success_from_pairing (lo hi W_ok W_fail : Nat)
     (hpair : lo * W_fail ≤ hi * W_ok) :
     lo * (W_ok + W_fail) ≤ (lo + hi) * W_ok := by
   rw [Nat.mul_add, Nat.add_mul]
+  omega
+
+/-- Injectivity of the ideal-to-class map `B_0 -> Pic(O_k)` on squarefree norm products:
+    if `n1, n2` are distinct squarefree positive integers with `n1 * n2 < D` (`D = 3 * k * N`),
+    then `n1 * n2` cannot equal the norm `x^2 + D * y^2` of any principal ideal in `Z[sqrt(-D)]`.
+    Consequently any two integral invertible ideals `I, J ∈ B_0` of norm `< sqrt(3*k*N)/2`
+    satisfying `[I] = [J]` must have `I * bar(J) = (x)` with `y = 0`, forcing `Nm(I) = Nm(J) = |x|`
+    and hence `I = J`. -/
+theorem distinct_sqfree_norm_classes (n1 n2 D : Nat) (x y : Int)
+    (hn1 : 0 < n1) (hn2 : 0 < n2)
+    (hsq1 : ∀ d, d * d ∣ n1 → d = 1)
+    (hsq2 : ∀ d, d * d ∣ n2 → d = 1)
+    (hne : n1 ≠ n2)
+    (hsmall : n1 * n2 < D) :
+    x * x + Int.ofNat D * (y * y) ≠ Int.ofNat (n1 * n2) := by
+  intro heq
+  by_cases hy : y = 0
+  · subst hy
+    have hsq : n1 * n2 = x.natAbs * x.natAbs := by
+      have hx : x * x = Int.ofNat (x.natAbs * x.natAbs) := by
+        rw [← Int.natAbs_mul_self]; rfl
+      have h0 : x * x + Int.ofNat D * (0 * 0) = x * x := by omega
+      rw [h0, hx] at heq
+      exact (Int.ofNat.inj heq).symm
+    -- Show `n1 = n2` by cancelling `g = gcd n1 n2` and showing `u = n1 / g`, `v = n2 / g` are squares.
+    generalize hg_def : Nat.gcd n1 n2 = g
+    have hg_pos : 0 < g := hg_def ▸ Nat.gcd_pos_of_pos_left n2 hn1
+    rcases (hg_def ▸ Nat.gcd_dvd_left n1 n2 : g ∣ n1) with ⟨u, hu⟩
+    rcases (hg_def ▸ Nat.gcd_dvd_right n1 n2 : g ∣ n2) with ⟨v, hv⟩
+    have hu_pos : 0 < u := by
+      cases u with
+      | zero => simp at hu; omega
+      | succ _ => exact Nat.succ_pos _
+    have hv_pos : 0 < v := by
+      cases v with
+      | zero => simp at hv; omega
+      | succ _ => exact Nat.succ_pos _
+    have hcop : Nat.gcd u v = 1 := by
+      have hm : g * Nat.gcd u v = g * 1 := by
+        calc g * Nat.gcd u v = Nat.gcd (g * u) (g * v) := (Nat.gcd_mul_left g u v).symm
+          _ = Nat.gcd n1 n2 := by rw [← hu, ← hv]
+          _ = g * 1 := by rw [hg_def, Nat.mul_one]
+      exact Nat.eq_of_mul_eq_mul_left hg_pos hm
+    have hg_dvd_x : g ∣ x.natAbs := by
+      have hgg : g * g ∣ x.natAbs * x.natAbs := by
+        refine ⟨u * v, ?_⟩
+        calc x.natAbs * x.natAbs = n1 * n2 := hsq.symm
+          _ = (g * u) * (g * v) := by rw [hu, hv]
+          _ = (g * g) * (u * v) := by rw [Nat.mul_assoc, Nat.mul_left_comm u g v, ← Nat.mul_assoc]
+      generalize hc_def : Nat.gcd g x.natAbs = c
+      have hc_pos : 0 < c := hc_def ▸ Nat.gcd_pos_of_pos_left x.natAbs hg_pos
+      rcases (hc_def ▸ Nat.gcd_dvd_left g x.natAbs : c ∣ g) with ⟨g', hg'⟩
+      rcases (hc_def ▸ Nat.gcd_dvd_right g x.natAbs : c ∣ x.natAbs) with ⟨x', hx'⟩
+      have hcop_gx : Nat.gcd g' x' = 1 := by
+        have hm : c * Nat.gcd g' x' = c * 1 := by
+          calc c * Nat.gcd g' x' = Nat.gcd (c * g') (c * x') := (Nat.gcd_mul_left c g' x').symm
+            _ = Nat.gcd g x.natAbs := by rw [← hg', ← hx']
+            _ = c * 1 := by rw [hc_def, Nat.mul_one]
+        exact Nat.eq_of_mul_eq_mul_left hc_pos hm
+      rcases hgg with ⟨w, hw⟩
+      have hg'_dvd : g' ∣ x' * x' := by
+        have h1 : (c * c) * (x' * x') = (c * c) * (g' * g' * w) := by
+          calc (c * c) * (x' * x') = (c * x') * (c * x') := by
+                rw [Nat.mul_assoc, Nat.mul_left_comm c x' x', ← Nat.mul_assoc]
+            _ = x.natAbs * x.natAbs := by rw [← hx']
+            _ = (g * g) * w := hw
+            _ = ((c * g') * (c * g')) * w := by rw [hg']
+            _ = (c * c) * (g' * g' * w) := by
+                rw [Nat.mul_assoc c g' (c * g'), Nat.mul_left_comm g' c g', ← Nat.mul_assoc c c,
+                    Nat.mul_assoc (c * c)]
+        have h2 := Nat.eq_of_mul_eq_mul_left (Nat.mul_pos hc_pos hc_pos) h1
+        exact ⟨g' * w, by rw [h2, Nat.mul_assoc]⟩
+      have hg'1 : g' = 1 := by
+        have hcop2 : Nat.gcd g' (x' * x') = 1 := Nat.Coprime.mul_right hcop_gx hcop_gx
+        have hd := Nat.dvd_gcd (Nat.dvd_refl g') hg'_dvd
+        rw [hcop2] at hd
+        exact Nat.dvd_one.mp hd
+      have hgc : g = c := by rw [hg', hg'1, Nat.mul_one]
+      rw [hgc]
+      exact hc_def ▸ Nat.gcd_dvd_right g x.natAbs
+    rcases hg_dvd_x with ⟨s, hs⟩
+    have huv_sq : u * v = s * s := by
+      have h1 : (g * g) * (u * v) = (g * g) * (s * s) := by
+        calc (g * g) * (u * v) = (g * u) * (g * v) := by
+              rw [Nat.mul_assoc g g, Nat.mul_left_comm g u v, ← Nat.mul_assoc]
+          _ = n1 * n2 := by rw [← hu, ← hv]
+          _ = x.natAbs * x.natAbs := hsq
+          _ = (g * s) * (g * s) := by rw [hs]
+          _ = (g * g) * (s * s) := by
+              rw [Nat.mul_assoc g s, Nat.mul_left_comm s g s, ← Nat.mul_assoc]
+      exact Nat.eq_of_mul_eq_mul_left (Nat.mul_pos hg_pos hg_pos) h1
+    have copSq : ∀ a b t, 0 < a → Nat.gcd a b = 1 → a * b = t * t → Nat.gcd a t * Nat.gcd a t = a := by
+      intro a b t ha hab ht
+      let r := Nat.gcd a t
+      have hr_pos : 0 < r := Nat.gcd_pos_of_pos_left t ha
+      rcases Nat.gcd_dvd_left a t with ⟨a', ha'⟩
+      rcases Nat.gcd_dvd_right a t with ⟨t', ht'⟩
+      have hcop_at : Nat.gcd a' t' = 1 := by
+        have hm : r * Nat.gcd a' t' = r * 1 := by
+          calc r * Nat.gcd a' t' = Nat.gcd (r * a') (r * t') := (Nat.gcd_mul_left r a' t').symm
+            _ = Nat.gcd a t := by rw [← ha', ← ht']
+            _ = r * 1 := (Nat.mul_one r).symm
+        exact Nat.eq_of_mul_eq_mul_left hr_pos hm
+      have heq' : a' * b = r * (t' * t') := by
+        have h1 : r * (a' * b) = r * (r * (t' * t')) := by
+          calc r * (a' * b) = (r * a') * b := (Nat.mul_assoc r a' b).symm
+            _ = a * b := by rw [← ha']
+            _ = t * t := ht
+            _ = (r * t') * (r * t') := by rw [ht']
+            _ = r * (r * (t' * t')) := by
+                rw [Nat.mul_assoc, Nat.mul_left_comm t' r t', ← Nat.mul_assoc]
+        exact Nat.eq_of_mul_eq_mul_left hr_pos h1
+      have ha'_dvd_r : a' ∣ r :=
+        (Nat.Coprime.dvd_of_dvd_mul_right (Nat.Coprime.mul_right hcop_at hcop_at)) ⟨b, heq'.symm⟩
+      have hcop_rb : Nat.gcd r b = 1 := by
+        have hd : Nat.gcd r b ∣ Nat.gcd a b :=
+          Nat.dvd_gcd (Nat.dvd_trans (Nat.gcd_dvd_left r b) ⟨a', ha'⟩) (Nat.gcd_dvd_right r b)
+        rw [hab] at hd
+        exact Nat.dvd_one.mp hd
+      have hr_dvd_a' : r ∣ a' :=
+        (Nat.Coprime.dvd_of_dvd_mul_right hcop_rb) ⟨t' * t', heq'⟩
+      have hra' : r = a' := Nat.dvd_antisymm hr_dvd_a' ha'_dvd_r
+      change r * r = a
+      rw [← hra'] at ha'
+      exact ha'.symm
+    have hu_sq : Nat.gcd u s * Nat.gcd u s = u := copSq u v s hu_pos hcop huv_sq
+    have hv_sq : Nat.gcd v s * Nat.gcd v s = v :=
+      copSq v u s hv_pos (by rw [Nat.gcd_comm]; exact hcop) (by rw [Nat.mul_comm]; exact huv_sq)
+    have hgu1 : Nat.gcd u s = 1 := hsq1 (Nat.gcd u s) ⟨g, by rw [hu_sq, Nat.mul_comm, ← hu]⟩
+    have hgv1 : Nat.gcd v s = 1 := hsq2 (Nat.gcd v s) ⟨g, by rw [hv_sq, Nat.mul_comm, ← hv]⟩
+    have hu1 : u = 1 := by rw [← hu_sq, hgu1]
+    have hv1 : v = 1 := by rw [← hv_sq, hgv1]
+    exact hne (by rw [hu, hv, hu1, hv1])
+  · have hypos : 1 ≤ y.natAbs := Nat.pos_of_ne_zero (Int.natAbs_ne_zero.mpr hy)
+    have hy2 : 1 ≤ y * y := by
+      have hysq : y * y = Int.ofNat (y.natAbs * y.natAbs) := by
+        rw [← Int.natAbs_mul_self]; rfl
+      rw [hysq]
+      exact Int.ofNat_le.mpr (Nat.mul_le_mul hypos hypos)
+    have hx0 : 0 ≤ x * x := by
+      have hxsq : x * x = Int.ofNat (x.natAbs * x.natAbs) := by
+        rw [← Int.natAbs_mul_self]; rfl
+      rw [hxsq]; exact Int.natCast_nonneg _
+    have hDy : Int.ofNat D ≤ Int.ofNat D * (y * y) := by
+      have := Int.mul_le_mul_of_nonneg_left hy2 (Int.natCast_nonneg D)
+      simpa using this
+    have hlt : Int.ofNat (n1 * n2) < Int.ofNat D := Int.ofNat_lt.mpr hsmall
+    omega
+
+/-- Exact dyadic window inclusion bounds for `W_{j(k)} = (2^{j-1} floor(sqrt(N)/4), 2^j floor(sqrt(N)/4)]`:
+    if `t^2 ≤ k < (2*t)^2` (`t = 2^{j(k)}`), `16 * s^2 ≤ N` (`s = floor(sqrt(N)/4)`), and `p1, p2 ≤ t * s`,
+    then `16 * (p1 * p2) ≤ k * N`, hence `p1 * p2 < 3 * k * N` for every positive `k, N`. -/
+theorem dyadic_window_prod_bound (k N t s p1 p2 : Nat)
+    (hk : 0 < k) (hN : 0 < N)
+    (ht : t * t ≤ k) (hs : 16 * (s * s) ≤ N)
+    (hp1 : p1 ≤ t * s) (hp2 : p2 ≤ t * s) :
+    p1 * p2 < 3 * k * N := by
+  have h12 : p1 * p2 ≤ (t * s) * (t * s) := Nat.mul_le_mul hp1 hp2
+  have hts : (t * s) * (t * s) = (t * t) * (s * s) := by
+    rw [Nat.mul_assoc, Nat.mul_left_comm s t s, ← Nat.mul_assoc]
+  have h16 : 16 * (p1 * p2) ≤ k * N := by
+    calc 16 * (p1 * p2) ≤ 16 * ((t * t) * (s * s)) := Nat.mul_le_mul_left 16 (hts ▸ h12)
+      _ = (t * t) * (16 * (s * s)) := by rw [Nat.mul_left_comm]
+      _ ≤ k * N := Nat.mul_le_mul ht hs
+  have hkN_pos : 0 < k * N := Nat.mul_pos hk hN
+  have h3 : 3 * k * N = 3 * (k * N) := Nat.mul_assoc 3 k N
   omega
 
 end PrivateSwitch

@@ -1,25 +1,25 @@
-# Unconditional Las Vegas integer factorization in expected time L_N[1/3, 6.29]: Landau–Page twisted-class one-norm reduction, split high/low multilevel descent, and exact rational schedules
+# Unconditional Las Vegas integer factorization in expected time L_N[1/3, 7.25]: Landau–Page twisted-class one-norm reduction, split high/low uniform-box descent, and exact rational schedules
 
-Preprint X · **Early working draft 1.0** · 19 December 2026
+Preprint X · **Working draft 1.1** · 22 December 2026
 
 Project curator · [arturkorb3 (Artur Korb)](https://github.com/arturkorb3) · AI-assisted mathematics · Not peer reviewed
 
 [Read the paper](unconditional-descent.pdf) · [Single-file Typst source](paper.typ) · [Check report](lean-report.txt)
 
-> **Early working draft:** This manuscript has not yet undergone iterative external review or full audit of its analytic arguments; no priority claim is made.
+> **Working draft 1.1:** This manuscript is an unrefereed working draft; no priority claim is made.
 
-Reduces the leading constant of **completely unconditional** (zero RH, zero GRH, zero heuristic smoothness assumptions, zero LPP on intermediate scales $Y_0, Y_1$) Las Vegas integer factorization on the third scale $L_N[1/3, c]$ by more than **55 %** relative to Brox's `U14.1` ($14.1$). Combines (i) a self-contained, effective **Landau–Page matching + Schur–Gershgorin twisted-class one-norm engine** in $\mathcal O_k = \mathbb Z[\sqrt{-3 k N}]$ ($k \le \lceil (\ln N)^{10} \rceil$) with even $k_0 = 2r$ principal-genus Cauchy–Schwarz pairing that de-GRHs `OneNorm`'s class-group reduction and halves the broad-band shape loss from $\frac{2}{3}\kappa c$ to $\frac{1}{3}\kappa c$, with (ii) **split high/low single-scale multilevel descent** ($v_{\mathrm{hi}} = 401/200$, $a_{\mathrm{hi}}$ vs. rate-zero low-level recursive subcalls of size $N^{o(1)}$ on $a_{\mathrm{lo}}$). Establishes classical unconditional exact rational schedules **$L_N[1/3, 6.29]$** (discrete Gaussian box with strict `OneNorm` Lemma B.3 lattice mesh $> 2.2$ + conservative `28c` probe + streamed Hensel, $-55.4\%$), **$L_N[1/3, 7.29]$** (pure `U14.1` elementary uniform integer windows with zero B.3 dependency + `28c` + streamed, $-48.3\%$), and **$L_N[1/3, 8.72]$** (pure `U14.1` uniform windows + `28c` + non-streamed `U14.1` frame-copy charges, $-38.2\%$); a separate extension contingent on Cureton–Thorner's Dedekind zero-free preprint (`2610.00200v2`) reaches **$L_N[1/3, 5.32]$** ($-62.3\%$).
+Establishes two **pure uniform-box** unconditional (zero RH, zero GRH, zero discrete-Gaussian `(B.1)` / Lemma B.3 / B.6 assumptions, zero LPP at intermediate scales $Y_0, Y_1$) Las Vegas integer-factorization schedules strictly inside the analytic framework of Brox's `U14.1` written proof ($14.1$): **$L_N[1/3, 7.25]$** (`-48.6%` vs. `14.1`, using deterministic streamed stack sorting and Hensel binary lifting) and **$L_N[1/3, 8.70]$** (`-38.3%`, staying completely inside Brox's non-streamed `U14.1` frame-copy and cubic LLL square-root machine model with zero imports from `OneNorm`). Combines (i) a self-contained, effective **Landau–Page matching + Schur–Gershgorin twisted-class one-norm engine** in $\mathcal O_k = \mathbb Z[\sqrt{-3 k N}]$ ($k \le \lceil (\ln N)^{10} \rceil$, $\gcd(k, 6N)=1$, twist density $3/\pi^2$) with $\operatorname{poly}(\ln N)$-time Kalai factored-integer sampling, two-draw pointwise $L_\infty$-uniformity, zero-sum dyadic-offset broad-band pairing (cancelling $(\ln Y_0)^{k_0}$ identically), strict ideal-to-class injectivity, exact cancellation of the genus-group order $K_{kN}$ valid for every $B$-rough composite $N$, and an injective comparison-experiment private switch valid for every $\omega(N) \ge 2$, with (ii) **split high/low pure uniform-box descent** ($v_{\mathrm{hi}} = 401/200$, small $a_{\mathrm{hi}}$, and rate-zero low-level recursive subcalls of size $N^{o(1)}$).
 
-## Lean verification · Edition 1.0
+## Lean verification · Edition 1.1
 
 [Lean package](../packages/Preprint-X-Lean-1.0.zip) · [Theorem statements](statements.txt) · [Audit](lean-report.txt) · [Manifest](proofs.json) · [Proof export](proof.ndjson.gz)
 
-Four standalone Lean 4.37.0 (`import Std` only, no Mathlib) modules certify 24 declarations, replayed by `leanchecker`, `leanchecker-paranoid`, `con-ron`, `con-leche`, and `nanoda_bin`:
+Four standalone Lean 4.37.0 (`import Std` only, no Mathlib) modules certify 28 finite declarations, replayed by `leanchecker`, `leanchecker-paranoid`, `con-ron`, `con-leche`, and `nanoda_bin` (imported analytic number theory lemmas and the end-to-end Turing-machine model remain outside Lean):
 
 - `TwistedMatching.lean` (4 checks): Coprime square factorization, squarefree product uniqueness, Landau–Page conflict degree $\le 1$, and greedy independent set of size $\ge |V|/2$.
-- `SchurSpectral.lean` (7 checks): Integer AM–GM, double-sum swap, discrete Schur–Gershgorin symmetric Gram quadratic-form bound, finite Markov counting bound, principal-genus Cauchy–Schwarz pairing, capped $L^2$ deviation, and two-draw pointwise $L_\infty$ convolution bound.
-- `PrivateSwitch.lean` (8 checks): Exact $\mathbb Z[\sqrt{-3 k u v}]$ ideal identities $U^2 = (g)$, sign flip/preservation mod $u, v$, unweighted & weighted $(1 - \Delta)/2$ involution-pairing split bounds, and distinct split-prime ideal classes ($x^2 + 3 k N y^2 \neq p_1 p_2$).
-- `UnconditionalSchedule.lean` (5 checks): Exact rational verification of all 20 inequalities (including `4 R_0 < 1`, `4 R_1 < v_hi/kappa`, strict `OneNorm` B.3 mesh $> 11/5$ on Gaussian schedules, and cube margins) for `6.29`, `7.29`, `8.72`, and `5.32`, plus comparison against `14.1`.
+- `SchurSpectral.lean` (9 checks): Integer AM–GM, double-sum swap, discrete Schur–Gershgorin symmetric Gram quadratic-form bound, finite Markov counting bound, principal-genus Cauchy–Schwarz pairing, capped $L^2$ deviation, two-draw pointwise $L_\infty$ convolution bound, exact $K_{kN}$ genus-factor cancellation, and $(r!)^2 \binom{2r}{r} = (2r)!$.
+- `PrivateSwitch.lean` (10 checks): Exact $\mathbb Z[\sqrt{-3 k u v}]$ ideal identities $U^2 = (g)$, sign flip/preservation mod $u, v$, unweighted & weighted $(1 - \Delta)/2$ pairing bounds, distinct split-prime ideal classes, squarefree ideal-to-class injectivity $\Phi : \mathcal B_0 \hookrightarrow \mathrm{Pic}(\mathcal O_k)$, and dyadic window product bound $16 p_1 p_2 \le k N < 3 k N$.
+- `UnconditionalSchedule.lean` (5 checks): Exact rational verification of all 22 pure uniform-box inequalities and Brox § 6 direct costs for Schedule A (`7.25 = 29/4`, margin $> 3/200$) and Schedule B (`8.70 = 87/10`, margin $> 1/50$), plus comparison against `14.1`.
 
 ## Evidence and reproduction
 

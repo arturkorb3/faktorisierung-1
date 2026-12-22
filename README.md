@@ -1,12 +1,12 @@
 # Integer factorization
 
-Ten independent preprints · Working drafts · 21 December 2026
+Ten independent preprints · Working drafts · 22 December 2026
 
 Project curator · [arturkorb3 (Artur Korb)](https://github.com/arturkorb3) · AI-assisted mathematics. These drafts have not undergone peer review. No priority claim is made. Each paper contains its own definitions, arguments, qualifications and bibliography. The Lean supplement proves Theorem 1 of Paper III and selected finite algebraic, combinatorial and threshold results across all ten papers. It does not certify every claim in these manuscripts.
 
 [Read on GitHub Pages](https://arturkorb3.github.io/faktorisierung-1/) · [Peer feedback (Discussions)](https://github.com/arturkorb3/faktorisierung-1/discussions) · [Download all ten preprints](https://arturkorb3.github.io/faktorisierung-1/packages/Semiprimen-Preprints.zip) · [Lean supplement 1.6](https://arturkorb3.github.io/faktorisierung-1/packages/Lean-Preprints-1.6.zip) · [SHA-256 checksums](SHA256SUMS)
 
-Each package can be extracted and used by itself. The ten manuscripts cover 144 pages. The 50 Lean modules use only the standard library (`Std`). The 273 axiom checks include supporting lemmas.
+Each package can be extracted and used by itself. The ten manuscripts cover 148 pages. The 50 Lean modules use only the standard library (`Std`). The 277 axiom checks include supporting lemmas.
 
 ## I · [Deterministic integer factorization in two-thirds time and one-third space](https://arturkorb3.github.io/faktorisierung-1/01-time-space/)
 
@@ -116,23 +116,23 @@ Theorems 1–2 assume RH, Dirichlet GRH, Cureton–Thorner's Dedekind zero-free 
 
 **Still open in Lean.** RH/GRH, Cureton–Thorner's zero-free region, Brown's `OneNorm` analytic lemmas, Chernoff/Markov bounds, and full machine transition accounting remain outside the checked proof.
 
-## X · [Unconditional Las Vegas integer factorization in expected time L_N[1/3, 6.29]: Landau–Page twisted-class one-norm reduction, split high/low multilevel descent, and exact rational schedules](https://arturkorb3.github.io/faktorisierung-1/10-unconditional-descent/) *(Early working draft)*
+## X · [Unconditional Las Vegas integer factorization in expected time L_N[1/3, 7.25]: Landau–Page twisted-class one-norm reduction, split high/low uniform-box descent, and exact rational schedules](https://arturkorb3.github.io/faktorisierung-1/10-unconditional-descent/) *(Working draft v1.1)*
 
-**Early working draft (not yet revised against full external review).** Slashes the unconditional (zero RH, zero GRH) expected Las Vegas factoring exponent from Brox's `14.1` down to `L_N[1/3, 6.29]` (`−55.4%` with discrete-Gaussian sampling enforcing `OneNorm`'s strict Lemma B.3 lattice mesh `> 2.2`), `7.29` (`−48.3%` with pure `U14.1` elementary uniform windows and zero B.3 dependency), and `8.72` (`−38.2%` even under `U14.1`'s non-streamed frame-copy charges), plus a separate extension at `5.32` contingent on Cureton–Thorner (`2610.00200v2`). Introduces an effective Landau–Page matching + Schur–Gershgorin Gram-matrix bound over random squarefree twists `ℤ[√(−3kN)]` with even `k_0 = 2r` principal-genus Cauchy–Schwarz pairing, coupled with a split high/low single-scale multilevel descent.
+Establishes two pure uniform-box unconditional (zero RH, zero GRH, zero discrete-Gaussian `(B.1)` / Lemma B.3 / B.6 assumptions) expected Las Vegas factoring bounds strictly inside Brox's `U14.1` analytic framework (`14.1`): `L_N[1/3, 7.25]` (`−48.6%`, using deterministic streamed stack sorting and Hensel binary lifting) and `L_N[1/3, 8.70]` (`−38.3%`, staying completely inside Brox's non-streamed frame-copy and cubic LLL square-root machine model with zero imports from `OneNorm`). Combines an effective Landau–Page matching + Schur–Gershgorin Gram-matrix engine in `ℤ[√(−3kN)]` (`3/π²` twist density, `poly(ln N)`-time Kalai factored sampling, two-draw pointwise `L∞` uniformity, zero-sum dyadic-offset broad-band pairing cancelling `(ln Y_0)^{k_0}`, strict ideal-to-class injectivity, exact `K_{kN}` cancellation valid for all `B`-rough composite `N`, and an injective comparison-experiment switch for all `ω(N) ≥ 2`) with split high/low uniform-box descent (`v_hi = 401/200` and rate-zero low-level recursive subcalls of size `N^{o(1)}`).
 
-Classical unconditional schedules (`6.29`, `7.29`, `8.72`) use zero RH, zero GRH, and zero Siegel ineffectiveness; the `5.32` extension is separated explicitly as contingent on Cureton–Thorner.
+Both schedules (`7.25`, `8.70`) use zero RH, zero GRH, and zero Siegel ineffectiveness.
 
-[PDF](https://arturkorb3.github.io/faktorisierung-1/10-unconditional-descent/unconditional-descent.pdf) · [Package](https://arturkorb3.github.io/faktorisierung-1/packages/Preprint-X.zip) · [Guide and reproduction](10-unconditional-descent/README.md) · [Typst](10-unconditional-descent/paper.typ) · [Lean 1.0](https://arturkorb3.github.io/faktorisierung-1/packages/Preprint-X-Lean-1.0.zip) · [Statements](10-unconditional-descent/statements.txt) · [Audit](10-unconditional-descent/lean-report.txt)
+[PDF](https://arturkorb3.github.io/faktorisierung-1/10-unconditional-descent/unconditional-descent.pdf) · [Package](https://arturkorb3.github.io/faktorisierung-1/packages/Preprint-X.zip) · [Guide and reproduction](10-unconditional-descent/README.md) · [Typst](10-unconditional-descent/paper.typ) · [Lean 1.1](https://arturkorb3.github.io/faktorisierung-1/packages/Preprint-X-Lean-1.0.zip) · [Statements](10-unconditional-descent/statements.txt) · [Audit](10-unconditional-descent/lean-report.txt)
 
-**Checked in Lean.** Four modules (24 axiom checks) certify Landau–Page conflict degree `≤ 1` and greedy independent set `≥ |V|/2`, discrete Schur–Gershgorin symmetric Gram bounds, Markov counting, principal-genus Cauchy–Schwarz pairing, capped `L²` deviation & two-draw pointwise `L∞` convolution, exact `ℤ[√(−3kuv)]` ideal identities `U² = (g)`, distinct split-prime ideal classes, unweighted & weighted `(1 − Δ)/2` private-switch pairing, and all 20 exact rational inequalities (including `4R_0 < 1`, strict B.3 mesh `> 11/5` on Gaussian schedules, and cube recursion margins) for `6.29`, `7.29`, `8.72`, and `5.32`.
+**Checked in Lean.** Four modules (28 axiom checks) certify Landau–Page conflict degree `≤ 1` and greedy independent set `≥ |V|/2`, discrete Schur–Gershgorin symmetric Gram bounds, Markov counting, principal-genus Cauchy–Schwarz pairing, capped `L²` deviation & two-draw pointwise `L∞` convolution, exact `K_{kN}` genus-factor cancellation, `(r!)² C(2r, r) = (2r)!`, exact `ℤ[√(−3kuv)]` ideal identities `U² = (g)`, distinct split-prime classes, squarefree ideal-to-class injectivity `Φ : B_0 ↪ Pic(O_k)`, dyadic window product bound `16 p_1 p_2 ≤ kN < 3kN`, unweighted & weighted `(1 − Δ)/2` pairing, and all 22 pure uniform-box rational inequalities & Brox § 6 direct costs (with strict margins `> 3/200` and `> 1/50`) for `7.25` and `8.70`.
 
-**Still open in Lean.** Analytic character-sum bounds (Page, Davenport, Rosser–Iwaniec), `KeyBreak`/`U14.1` smoothness and lattice-sampling theorems, and bit-cost accounting remain outside the checked proof.
+**Still open in Lean.** Analytic character-sum bounds (Page, Davenport, Rosser–Iwaniec), Kalai's descending-chain analysis, `KeyBreak`/`U14.1` smooth-in-AP and concentration lemmas, deterministic streamed Hensel appendices (Schedule A only), and the end-to-end Turing-machine model remain outside the checked proof.
 
 ## Verification
 
 [Coverage by theorem](LEAN.md) · [Analytic inputs and GRH (German)](GRH.md)
 
-The PDFs and single-file Typst sources are versions 1.0–1.4 (with VII and X marked as early working drafts; I, V, VI, and VIII are also archived on Hexagon Math). The Lean 1.6 supplement covers all ten preprints (I–IV retain Lean 1.2 byte-for-byte; V–X add 24 standalone Lean 1.0 modules). Each package includes the statements and their assumptions, source, proof export, a check report and a hash list.
+The PDFs and single-file Typst sources are versions 1.0–1.4 (with VII marked as an early working draft; I, V, VI, and VIII are also archived on Hexagon Math). The Lean 1.6 supplement covers all ten preprints (I–IV retain Lean 1.2 byte-for-byte; V–X add 24 standalone Lean modules). Each package includes the statements and their assumptions, source, proof export, a check report and a hash list.
 
 With Python 3.10+ and the full Lean 4.37.0 toolchain installed, run the following in a paper folder.
 
