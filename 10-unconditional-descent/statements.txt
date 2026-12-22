@@ -33,13 +33,29 @@ PrivateSwitch.distinct_sqfree_norm_classes (n1 n2 D : Nat) (x y : Int) (hn1 : 0 
   (hsmall : n1 * n2 < D) : x * x + Int.ofNat D * (y * y) ≠ Int.ofNat (n1 * n2)
 PrivateSwitch.dyadic_window_prod_bound (k N t s p1 p2 : Nat) (hk : 0 < k) (hN : 0 < N) (ht : t * t ≤ k)
   (hs : 16 * (s * s) ≤ N) (hp1 : p1 ≤ t * s) (hp2 : p2 ≤ t * s) : p1 * p2 < 3 * k * N
+PrivateSwitch.dyadic_window_lower_bound (k N t s : Nat) (ht : k < 4 * (t * t)) (hs : N < 16 * ((s + 1) * (s + 1)))
+  (hs16 : 16 ≤ s) : k * N < 9 * t * s * (9 * t * s)
+PrivateSwitch.small_norm_strictly_reduced (a c r2 k N : Nat) (ha : 0 < a) (hk : 0 < k) (hsmall : 64 * (a * a) ≤ N)
+  (hdisc : a * c = r2 + 3 * k * N) : a < c
 PrivateSwitch.weighted_half_success_from_pairing (lo hi W_ok W_fail : Nat) (hpair : lo * W_fail ≤ hi * W_ok) :
   lo * (W_ok + W_fail) ≤ (lo + hi) * W_ok
 UnconditionalSchedule.headline_uniform_725_verified :
-  UnconditionalSchedule.checkPureUniformSchedule { n := 29, d := 4 } { n := 121, d := 100 } { n := 129, d := 500 }
-      { n := 16, d := 5 } { n := 401, d := 200 } { n := 7, d := 1 } { n := 101, d := 2 } { n := 101, d := 100 } false =
+  UnconditionalSchedule.checkPureUniformSchedule { n := 29, d := 4 } { n := 1, d := 100 } { n := 121, d := 100 }
+      { n := 129, d := 500 } { n := 16, d := 5 } { n := 401, d := 200 } { n := 7, d := 1 } { n := 101, d := 2 }
+      { n := 222, d := 1 } { n := 101, d := 100 } false =
     true
 UnconditionalSchedule.conservative_uniform_870_verified :
-  UnconditionalSchedule.checkPureUniformSchedule { n := 87, d := 10 } { n := 127, d := 100 } { n := 77, d := 250 }
-      { n := 49, d := 10 } { n := 401, d := 200 } { n := 36, d := 5 } { n := 65, d := 2 } { n := 101, d := 100 } true =
+  UnconditionalSchedule.checkPureUniformSchedule { n := 87, d := 10 } { n := 1, d := 50 } { n := 127, d := 100 }
+      { n := 77, d := 250 } { n := 49, d := 10 } { n := 401, d := 200 } { n := 36, d := 5 } { n := 65, d := 2 }
+      { n := 121, d := 1 } { n := 101, d := 100 } true =
+    true
+UnconditionalSchedule.headline_725_true_slack_gt_00104 :
+  UnconditionalSchedule.checkPureUniformSchedule { n := 29, d := 4 } { n := 13, d := 1250 } { n := 121, d := 100 }
+      { n := 129, d := 500 } { n := 16, d := 5 } { n := 401, d := 200 } { n := 7, d := 1 } { n := 101, d := 2 }
+      { n := 222, d := 1 } { n := 101, d := 100 } false =
+    true
+UnconditionalSchedule.conservative_870_true_slack_gt_00217 :
+  UnconditionalSchedule.checkPureUniformSchedule { n := 87, d := 10 } { n := 217, d := 10000 } { n := 127, d := 100 }
+      { n := 77, d := 250 } { n := 49, d := 10 } { n := 401, d := 200 } { n := 36, d := 5 } { n := 65, d := 2 }
+      { n := 121, d := 1 } { n := 101, d := 100 } true =
     true

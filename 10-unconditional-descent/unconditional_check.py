@@ -21,8 +21,8 @@ import math
 
 
 def verify_pure_uniform_schedule(
-    label: str, C: Fraction, A: Fraction, c: Fraction, kappa: Fraction,
-    v_hi: Fraction, a_hi: Fraction, a_lo: Fraction, s_ex: Fraction,
+    label: str, C: Fraction, delta: Fraction, A: Fraction, c: Fraction, kappa: Fraction,
+    v_hi: Fraction, a_hi: Fraction, a_lo: Fraction, h_star: Fraction, s_ex: Fraction,
     conservative_copy: bool,
 ) -> None:
     assert v_hi > 2 and kappa > v_hi and a_hi > v_hi and kappa > 2
@@ -35,8 +35,8 @@ def verify_pure_uniform_schedule(
     sep = (5 * v_hi + 1) * R1
     assert sep < 1
     eta_m = (3 + v_hi / kappa + 2 * v_hi / (kappa * a_hi)) / (c ** 3)
-    lo_gap = (a_lo - v_bot) * A / c - eta_m
-    assert lo_gap > 0
+    lo_lhs = (a_lo - v_bot) * A / c
+    assert eta_m < h_star < lo_lhs
     p_hi = a_hi * c / 3
     p_lo = a_lo * c / 3
     mean_gap = (2 * v_bot - 1) * A - (p_lo + r_star)
@@ -46,10 +46,10 @@ def verify_pure_uniform_schedule(
     vA_lo = s + p_lo
     vraw_hi = vA_hi + r_star
     vraw_lo = vA_lo + r_star
-    cube_coord = (1 - s / C) ** 3 - Fraction(1, 2)
+    C_eff = C - delta
     theta_guard = v_hi / (2 * kappa) + Fraction(1, 10000)
-    cube_alg = (1 - vA_hi / C) ** 3 - theta_guard
-    assert cube_coord > 0 and cube_alg > 0
+    assert C_eff > s and ((C_eff - s) / C) ** 3 > Fraction(1, 2)
+    assert C_eff > vA_hi and ((C_eff - vA_hi) / C) ** 3 > theta_guard
     probe = 28 * c
     char_ev = A + 2 * c
     if conservative_copy:
@@ -57,6 +57,7 @@ def verify_pure_uniform_schedule(
             "3A": 3 * A,
             "vraw_lo+2A": vraw_lo + 2 * A,
             "vraw_hi+2A": vraw_hi + 2 * A,
+            "vraw_lo+A": vraw_lo + A,
             "vraw_lo+2c/3": vraw_lo + 2 * c / 3,
             "28c": probe,
             "A+2c": char_ev,
@@ -65,6 +66,8 @@ def verify_pure_uniform_schedule(
     else:
         d_items = {
             "2A": 2 * A,
+            "s+A": s + A,
+            "s+2c/3": s + 2 * c / 3,
             "vraw_lo": vraw_lo,
             "vraw_hi": vraw_hi,
             "28c": probe,
@@ -72,15 +75,16 @@ def verify_pure_uniform_schedule(
             "vA_lo": vA_lo,
         }
     dmax = max(d_items.values())
-    assert dmax < C
-    C_coord = float(s) / (1.0 - 0.5 ** (1.0 / 3.0))
-    C_alg = float(vA_hi) / (1.0 - float(theta_guard) ** (1.0 / 3.0))
-    min_C_margin = float(C) - max(C_coord, C_alg, float(dmax))
+    assert dmax < C_eff
+    coord_rate = float(s) + (0.5 ** (1.0 / 3.0)) * float(C)
+    alg_rate = float(vA_hi) + (float(theta_guard) ** (1.0 / 3.0)) * float(C)
+    true_max = max(coord_rate, alg_rate, float(vA_lo), float(dmax))
+    true_slack = float(C) - true_max
+    assert true_slack > float(delta)
     save = 100.0 * (14.1 - float(C)) / 14.1
-    print(f"   [{label}] C = {float(C):.2f} (-{save:4.1f}% vs 14.1), min C margin = +{min_C_margin:.5f}:")
-    print(f"     4R0={float(4*R0):.3f}<1, sep={float(sep):.4f}<1, lo_gap={float(lo_gap):.4f}>0, mean_gap={float(mean_gap):.4f}>0, sieve_gap={float(2*s_ex*A - r_star):.4f}>0")
-    print(f"     s={float(s):.4f}, vA_hi={float(vA_hi):.4f}, vA_lo={float(vA_lo):.4f}, dir_max={float(dmax):.5f}<C")
-    print(f"     cube_coord={float(cube_coord):+.6f}>0, cube_alg={float(cube_alg):+.6f}>0")
+    print(f"   [{label}] C = {float(C):.2f} (-{save:4.1f}% vs 14.1), true additive slack = +{true_slack:.6f} (> {float(delta):.4f}):")
+    print(f"     eta_m={float(eta_m):.4f} < h_*={float(h_star):.1f} < lo_lhs={float(lo_lhs):.4f}, sep={float(sep):.4f}<1, mean_gap={float(mean_gap):.4f}>0, sieve_gap={float(2*s_ex*A - r_star):.4f}>0")
+    print(f"     coord={coord_rate:.6f}, alg_hi={alg_rate:.6f}, vA_lo={float(vA_lo):.6f}, dir_max={float(dmax):.6f} (s+A={float(s+A):.4f})")
 
 
 def legendre(a: int, p: int) -> int:
@@ -203,15 +207,15 @@ def check_twisted_engine() -> None:
 if __name__ == "__main__":
     print("1. Exact rational Pure U14.1 Uniform-Box unconditional schedules (Theorem 2, zero RH/GRH/B.1/B.3):")
     verify_pure_uniform_schedule(
-        "Schedule A (Headline): Pure U14.1 Uniform + 28c + streamed Hensel",
-        Fraction(29, 4), Fraction(121, 100), Fraction(129, 500), Fraction(16, 5),
-        Fraction(401, 200), Fraction(7, 1), Fraction(101, 2), Fraction(101, 100),
+        "Schedule A (Headline): Pure U14.1 Uniform + 28c + Bernstein batch + streamed Hensel",
+        Fraction(29, 4), Fraction(13, 1250), Fraction(121, 100), Fraction(129, 500), Fraction(16, 5),
+        Fraction(401, 200), Fraction(7, 1), Fraction(101, 2), Fraction(222, 1), Fraction(101, 100),
         conservative_copy=False,
     )
     verify_pure_uniform_schedule(
         "Schedule B (Pure Brox-only): Pure U14.1 Uniform + 28c + copy/LLL",
-        Fraction(87, 10), Fraction(127, 100), Fraction(77, 250), Fraction(49, 10),
-        Fraction(401, 200), Fraction(36, 5), Fraction(65, 2), Fraction(101, 100),
+        Fraction(87, 10), Fraction(217, 10000), Fraction(127, 100), Fraction(77, 250), Fraction(49, 10),
+        Fraction(401, 200), Fraction(36, 5), Fraction(65, 2), Fraction(121, 1), Fraction(101, 100),
         conservative_copy=True,
     )
     check_twisted_engine()

@@ -346,8 +346,8 @@ theorem distinct_sqfree_norm_classes (n1 n2 D : Nat) (x y : Int)
     have hlt : Int.ofNat (n1 * n2) < Int.ofNat D := Int.ofNat_lt.mpr hsmall
     omega
 
-/-- Exact dyadic window inclusion bounds for `W_{j(k)} = (2^{j-1} floor(sqrt(N)/4), 2^j floor(sqrt(N)/4)]`:
-    if `t^2 ≤ k < (2*t)^2` (`t = 2^{j(k)}`), `16 * s^2 ≤ N` (`s = floor(sqrt(N)/4)`), and `p1, p2 ≤ t * s`,
+/-- Exact dyadic window upper bound for `W_{j(k)} = (2^{j-1} floor(sqrt(N)/4), 2^j floor(sqrt(N)/4)]`:
+    if `t^2 ≤ k` (`t = 2^{j(k)}`), `16 * s^2 ≤ N` (`s = floor(sqrt(N)/4)`), and `p1, p2 ≤ t * s`,
     then `16 * (p1 * p2) ≤ k * N`, hence `p1 * p2 < 3 * k * N` for every positive `k, N`. -/
 theorem dyadic_window_prod_bound (k N t s p1 p2 : Nat)
     (hk : 0 < k) (hN : 0 < N)
@@ -364,5 +364,61 @@ theorem dyadic_window_prod_bound (k N t s p1 p2 : Nat)
   have hkN_pos : 0 < k * N := Nat.mul_pos hk hN
   have h3 : 3 * k * N = 3 * (k * N) := Nat.mul_assoc 3 k N
   omega
+
+/-- Exact dyadic window lower bound for `N ≥ 4096` (`s = floor(sqrt(N)/4) ≥ 16`):
+    if `k < 4 * t^2`, `N < 16 * (s + 1)^2`, and `16 ≤ s`, then `k * N < (9 * t * s)^2`,
+    so `t * s / 2 > sqrt(k * N) / 18 ≥ floor(sqrt(k * N) / 18)`.
+    Hence `W_{j(k)} ⊆ (floor(L_k / 18), floor(L_k / 4)]` for every `N ≥ 4096` and `k ≥ 1`. -/
+theorem dyadic_window_lower_bound (k N t s : Nat)
+    (ht : k < 4 * (t * t)) (hs : N < 16 * ((s + 1) * (s + 1))) (hs16 : 16 ≤ s) :
+    k * N < (9 * t * s) * (9 * t * s) := by
+  have hpos : 0 < 16 * ((s + 1) * (s + 1)) :=
+    Nat.mul_pos (by omega) (Nat.mul_pos (Nat.succ_pos s) (Nat.succ_pos s))
+  have hkN : k * N < (4 * (t * t)) * (16 * ((s + 1) * (s + 1))) :=
+    Nat.lt_of_le_of_lt
+      (Nat.mul_le_mul_left k (Nat.le_of_lt hs))
+      (Nat.mul_lt_mul_of_pos_right ht hpos)
+  have hs_sq : 64 * ((s + 1) * (s + 1)) ≤ 81 * (s * s) := by
+    have h1 : (s + 1) * (s + 1) = s * s + 2 * s + 1 := by
+      rw [Nat.add_mul, Nat.mul_add, Nat.mul_add]; omega
+    have h2 : 16 * s ≤ s * s := Nat.mul_le_mul_right s hs16
+    rw [h1]; omega
+  have hrhs : (4 * (t * t)) * (16 * ((s + 1) * (s + 1))) ≤ (9 * t * s) * (9 * t * s) := by
+    have hL : (4 * (t * t)) * (16 * ((s + 1) * (s + 1))) =
+        (t * t) * (64 * ((s + 1) * (s + 1))) := by
+      calc (4 * (t * t)) * (16 * ((s + 1) * (s + 1)))
+          = 4 * ((t * t) * (16 * ((s + 1) * (s + 1)))) := Nat.mul_assoc _ _ _
+        _ = 4 * (16 * ((t * t) * ((s + 1) * (s + 1)))) := by rw [Nat.mul_left_comm (t * t) 16]
+        _ = (4 * 16) * ((t * t) * ((s + 1) * (s + 1))) := (Nat.mul_assoc 4 16 _).symm
+        _ = (t * t) * (64 * ((s + 1) * (s + 1))) := by rw [Nat.mul_left_comm (4 * 16) (t * t)]
+    have hR : (9 * t * s) * (9 * t * s) = (t * t) * (81 * (s * s)) := by
+      calc (9 * t * s) * (9 * t * s)
+          = (9 * (t * s)) * (9 * (t * s)) := by rw [Nat.mul_assoc 9 t s]
+        _ = 9 * ((t * s) * (9 * (t * s))) := Nat.mul_assoc 9 (t * s) _
+        _ = 9 * (9 * ((t * s) * (t * s))) := by rw [Nat.mul_left_comm (t * s) 9 (t * s)]
+        _ = (9 * 9) * ((t * s) * (t * s)) := (Nat.mul_assoc 9 9 _).symm
+        _ = 81 * ((t * t) * (s * s)) := by
+            rw [Nat.mul_assoc t s (t * s), Nat.mul_left_comm s t s, ← Nat.mul_assoc t t]
+        _ = (t * t) * (81 * (s * s)) := by rw [Nat.mul_left_comm 81 (t * t) (s * s)]
+    rw [hL, hR]
+    exact Nat.mul_le_mul_left (t * t) hs_sq
+  exact Nat.lt_of_lt_of_le hkN hrhs
+
+/-- Strict reduction inequality for small-norm ideals:
+    if `0 < a`, `0 < k`, `64 * a * a ≤ N` (i.e. `a ≤ floor(sqrt(N)/8)`), and `a * c = r2 + 3 * k * N`,
+    then `a < c` strictly. Together with centered `|2*r| ≤ a` (strict for odd `a`), every ideal
+    `I ∈ B_0` maps directly to the unique canonical reduced form `(a, 2*r, c)` of its class `[I]`. -/
+theorem small_norm_strictly_reduced (a c r2 k N : Nat)
+    (ha : 0 < a) (hk : 0 < k) (hsmall : 64 * (a * a) ≤ N) (hdisc : a * c = r2 + 3 * k * N) :
+    a < c := by
+  have h1 : 3 * N ≤ 3 * k * N := by
+    have : 1 * (3 * N) ≤ k * (3 * N) := Nat.mul_le_mul_right (3 * N) hk
+    rw [Nat.one_mul, Nat.mul_left_comm k 3 N, ← Nat.mul_assoc 3 k N] at this
+    exact this
+  have h2 : a * a < a * c := by
+    have h64 : a * a ≤ 64 * (a * a) := by omega
+    have haa : 0 < a * a := Nat.mul_pos ha ha
+    omega
+  exact Nat.lt_of_mul_lt_mul_left h2
 
 end PrivateSwitch

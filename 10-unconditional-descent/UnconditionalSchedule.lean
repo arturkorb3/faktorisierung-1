@@ -40,20 +40,24 @@ def Q.norm (x : Q) : Q :=
   if g == 0 then x else ⟨x.n / g, x.d / g⟩
 
 /-- Exact integer checker for a pure `U14.1` Uniform-Box unconditional single-scale
-    Twisted-Class schedule with parameters `(C, A, c, kap, v_hi, a_hi, a_lo, s_ex)`
+    Twisted-Class schedule with parameters `(C, delta, A, c, kap, v_hi, a_hi, a_lo, h_star, s_ex)`
     and machine-model flag `conservativeCopy` (true = Brox § 6 non-streamed frame-copy
-    & cubic LLL; false = deterministic streamed stack & Hensel lifting):
+    & cubic LLL; false = multitape Bernstein batch smoothness in blocks of size `B` +
+    deterministic streamed stack & Hensel lifting):
     1. `v_hi > 2`, `kap > v_hi`, `a_hi > v_hi`, `4*R_0 = 2/kap < 1`, `4*R_1 < v_hi/kap`;
     2. `s_ex >= 101/100` (Rosser–Iwaniec bottom guard `B^{1.005 - s_ex} -> 0`) and `2*s_ex*A > r_star`;
     3. Separated-fraction guard `(5*v_hi + 1)*R_1 < 1`;
-    4. Pure uniform-box field height `eta_m = (3 + v_hi/kap + 2*v_hi/(kap*a_hi)) / c^3`
-       and low-level contraction `(a_lo - v_bot)*A/c > eta_m`;
+    4. Strict deterministic upper field-height constant `h_star`:
+       `eta_m = (3 + v_hi/kap + 2*v_hi/(kap*a_hi)) / c^3 < h_star < (a_lo - v_bot)*A/c`;
     5. Bottom large-mean bound `(2*v_bot - 1)*A > a_lo*c/3 + r_star`;
-    6. Coordinate cube margin `(1 - s/C)^3 > 1/2` where `s = A + kap*c/3`;
-    7. High-level algebraic cube margin `(1 - v_{A,hi}/C)^3 > v_hi/(2*kap) + 1/10000`;
-    8. All direct costs strictly `< C`: `28*c`, `A + 2*c`, `la` (`3*A` or `2*A`),
-       `v_{A,lo}`, `v_{raw,hi}` (or `+ 2*A`), `v_{raw,lo}` (or `+ 2*A` and `+ 2*c/3`). -/
-def checkPureUniformSchedule (C A c kap v_hi a_hi a_lo s_ex : Q)
+    6. True additive rate slack `delta > 0` on ALL recursive and direct terms (`C_eff := C - delta`):
+       - Coordinate recursion: `s + 2^(-1/3)*C < C - delta`, i.e. `((C - delta - s)/C)^3 > 1/2`;
+       - High-level algebraic recursion: `v_{A,hi} + theta_guard^(1/3)*C < C - delta`,
+         i.e. `((C - delta - v_{A,hi})/C)^3 > theta_guard`;
+       - All direct & low-level costs strictly `< C - delta`:
+         `28*c`, `A + 2*c`, `la` (`3*A` or `2*A`), `v_{A,lo}`, `s + A`, `s + 2*c/3`,
+         `v_{raw,hi}` (or `+ 2*A`), `v_{raw,lo}` (or `+ 2*A`, `+ A`, `+ 2*c/3`). -/
+def checkPureUniformSchedule (C delta A c kap v_hi a_hi a_lo h_star s_ex : Q)
     (conservativeCopy : Bool) : Bool :=
   let q1 := Q.ofNat 1
   let q2 := Q.ofNat 2
@@ -78,15 +82,19 @@ def checkPureUniformSchedule (C A c kap v_hi a_hi a_lo s_ex : Q)
   let vA_lo   := Q.norm (Q.add s p_lo)
   let vraw_hi := Q.norm (Q.add vA_hi r_star)
   let vraw_lo := Q.norm (Q.add vA_lo r_star)
-  let one_minus_s  := Q.norm (Q.sub q1 (Q.div s C))
-  let one_minus_vA := Q.norm (Q.sub q1 (Q.div vA_hi C))
-  let theta_guard  := Q.norm (Q.add (Q.div v_hi (Q.mul q2 kap)) ⟨1, 10000⟩)
+  let C_eff   := Q.norm (Q.sub C delta)
+  let frac_s  := Q.norm (Q.div (Q.sub C_eff s) C)
+  let frac_vA := Q.norm (Q.div (Q.sub C_eff vA_hi) C)
+  let theta_guard := Q.norm (Q.add (Q.div v_hi (Q.mul q2 kap)) ⟨1, 10000⟩)
   let probe   := Q.norm (Q.mul q28 c)
   let char_ev := Q.norm (Q.add A (Q.mul q2 c))
+  let batch_B := Q.norm (Q.add s A)
+  let batch_S := Q.norm (Q.add s (Q.div (Q.mul q2 c) q3))
   let la      := if conservativeCopy then Q.norm (Q.mul q3 A) else Q.norm (Q.mul q2 A)
   let copy_lo := if conservativeCopy then Q.norm (Q.add vraw_lo (Q.mul q2 A)) else vraw_lo
   let copy_hi := if conservativeCopy then Q.norm (Q.add vraw_hi (Q.mul q2 A)) else vraw_hi
   let scan_lo := if conservativeCopy then Q.norm (Q.add vraw_lo (Q.div (Q.mul q2 c) q3)) else vraw_lo
+  let scan_B  := if conservativeCopy then Q.norm (Q.add vraw_lo A) else vraw_lo
   Q.lt q2 v_hi
   && Q.lt v_hi kap
   && Q.lt v_hi a_hi
@@ -96,53 +104,60 @@ def checkPureUniformSchedule (C A c kap v_hi a_hi a_lo s_ex : Q)
   && Q.lt r_star (Q.mul q2 (Q.mul s_ex A))
   && Q.lt sep q1
   && Q.lt v_bot a_lo
-  && Q.lt eta_m lo_lhs
+  && Q.lt eta_m h_star
+  && Q.lt h_star lo_lhs
   && Q.lt mean_rhs mean_lhs
-  && Q.lt s C
-  && Q.lt vA_hi C
-  && Q.lt vA_lo C
-  && Q.lt ⟨1, 2⟩ (Q.pow3 one_minus_s)
-  && Q.lt theta_guard (Q.pow3 one_minus_vA)
-  && Q.lt probe C
-  && Q.lt char_ev C
-  && Q.lt la C
-  && Q.lt copy_hi C
-  && Q.lt copy_lo C
-  && Q.lt scan_lo C
+  && Q.lt delta C
+  && Q.lt s C_eff
+  && Q.lt vA_hi C_eff
+  && Q.lt vA_lo C_eff
+  && Q.lt ⟨1, 2⟩ (Q.pow3 frac_s)
+  && Q.lt theta_guard (Q.pow3 frac_vA)
+  && Q.lt probe C_eff
+  && Q.lt char_ev C_eff
+  && Q.lt batch_B C_eff
+  && Q.lt batch_S C_eff
+  && Q.lt la C_eff
+  && Q.lt copy_hi C_eff
+  && Q.lt copy_lo C_eff
+  && Q.lt scan_lo C_eff
+  && Q.lt scan_B C_eff
 
-/-- Headline unconditional Pure `U14.1` Uniform-Box schedule (`C = 29 / 4 = 7.25`, `-48.6%` vs. `14.1`):
-    pure uniform integer windows (zero RH, zero GRH, zero `(B.1)`, zero Lemma B.3/B.6)
-    + conservative `28c` probe + deterministic streamed stack/Hensel lifting (`OneNorm` App. E–F). -/
+/-- Schedule A (`C = 29 / 4 = 7.25`, `-48.6%` vs. `14.1`) with strict deterministic height
+    upper constant `h_* = 222` (`eta_m < 222 < lo_lhs`) and exact certified true additive
+    rate slack `delta = 1 / 100` across ALL recursive and direct costs (including multitape
+    Bernstein batch smoothness `s + A` and deterministic streamed stack/Hensel lifting). -/
 theorem headline_uniform_725_verified :
     checkPureUniformSchedule
-      ⟨29, 4⟩ ⟨121, 100⟩ ⟨129, 500⟩ ⟨16, 5⟩
-      ⟨401, 200⟩ ⟨7, 1⟩ ⟨101, 2⟩ ⟨101, 100⟩
+      ⟨29, 4⟩ ⟨1, 100⟩ ⟨121, 100⟩ ⟨129, 500⟩ ⟨16, 5⟩
+      ⟨401, 200⟩ ⟨7, 1⟩ ⟨101, 2⟩ ⟨222, 1⟩ ⟨101, 100⟩
       false = true := by
   decide
 
-/-- Pure Brox-only non-streamed Uniform-Box schedule (`C = 87 / 10 = 8.70`, `-38.3%` vs. `14.1`):
-    pure `U14.1` uniform windows + `28c` probe + exact non-streamed Brox § 6 frame-copy
-    and cubic LLL square-root charges (zero imports from Brown `OneNorm`). -/
+/-- Schedule B (`C = 87 / 10 = 8.70`, `-38.3%` vs. `14.1`) with strict deterministic height
+    upper constant `h_* = 121` (`eta_m < 121 < lo_lhs`) and exact certified true additive
+    rate slack `delta = 1 / 50` across ALL recursive and Brox § 6 non-streamed direct costs
+    (`3*A`, `v_raw + 2*A`, `v_raw + A`, `v_raw + 2*c/3`, `28*c`, `A + 2*c`; zero `OneNorm` imports). -/
 theorem conservative_uniform_870_verified :
     checkPureUniformSchedule
-      ⟨87, 10⟩ ⟨127, 100⟩ ⟨77, 250⟩ ⟨49, 10⟩
-      ⟨401, 200⟩ ⟨36, 5⟩ ⟨65, 2⟩ ⟨101, 100⟩
+      ⟨87, 10⟩ ⟨1, 50⟩ ⟨127, 100⟩ ⟨77, 250⟩ ⟨49, 10⟩
+      ⟨401, 200⟩ ⟨36, 5⟩ ⟨65, 2⟩ ⟨121, 1⟩ ⟨101, 100⟩
       true = true := by
   decide
 
-/-- Both pure `U14.1` uniform-box schedules retain strict safety reserves `≥ 0.019` on `C`
-    (verified by checking that even `C - 3/200` and `C - 1/50` still clear every single guard!). -/
-theorem headline_725_margin_gt_three_twohundredths :
+/-- Tighter certified true additive rate slacks (`delta = 26 / 2500 = 0.0104` for `7.25` and
+    `delta = 217 / 10000 = 0.0217` for `8.70`) matching the exact recursive & direct maxima. -/
+theorem headline_725_true_slack_gt_00104 :
     checkPureUniformSchedule
-      ⟨1447, 200⟩ ⟨121, 100⟩ ⟨129, 500⟩ ⟨16, 5⟩
-      ⟨401, 200⟩ ⟨7, 1⟩ ⟨101, 2⟩ ⟨101, 100⟩
+      ⟨29, 4⟩ ⟨13, 1250⟩ ⟨121, 100⟩ ⟨129, 500⟩ ⟨16, 5⟩
+      ⟨401, 200⟩ ⟨7, 1⟩ ⟨101, 2⟩ ⟨222, 1⟩ ⟨101, 100⟩
       false = true := by
   decide
 
-theorem conservative_870_margin_gt_one_fiftieth :
+theorem conservative_870_true_slack_gt_00217 :
     checkPureUniformSchedule
-      ⟨868, 100⟩ ⟨127, 100⟩ ⟨77, 250⟩ ⟨49, 10⟩
-      ⟨401, 200⟩ ⟨36, 5⟩ ⟨65, 2⟩ ⟨101, 100⟩
+      ⟨87, 10⟩ ⟨217, 10000⟩ ⟨127, 100⟩ ⟨77, 250⟩ ⟨49, 10⟩
+      ⟨401, 200⟩ ⟨36, 5⟩ ⟨65, 2⟩ ⟨121, 1⟩ ⟨101, 100⟩
       true = true := by
   decide
 

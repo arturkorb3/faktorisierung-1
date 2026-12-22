@@ -27,17 +27,19 @@ PASS UnconditionalSchedule.lean
 'PrivateSwitch.distinct_split_prime_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PrivateSwitch.distinct_sqfree_norm_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PrivateSwitch.dyadic_window_prod_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrivateSwitch.dyadic_window_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrivateSwitch.small_norm_strictly_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
 'UnconditionalSchedule.headline_uniform_725_verified' does not depend on any axioms
 'UnconditionalSchedule.conservative_uniform_870_verified' does not depend on any axioms
-'UnconditionalSchedule.headline_725_margin_gt_three_twohundredths' does not depend on any axioms
-'UnconditionalSchedule.conservative_870_margin_gt_one_fiftieth' does not depend on any axioms
+'UnconditionalSchedule.headline_725_true_slack_gt_00104' does not depend on any axioms
+'UnconditionalSchedule.conservative_870_true_slack_gt_00217' does not depend on any axioms
 'UnconditionalSchedule.both_schedules_cut_brox_141_sharply' does not depend on any axioms
-PASS axiom checks for 28 declarations
-Lean export: 7027120 bytes, SHA-256 6204d0912fa33153f91955185387a591413c7a52d0a55651bc8a440817d77c8b
+PASS axiom checks for 30 declarations
+Lean export: 7285560 bytes, SHA-256 429cea3043afb3c677cee9fadb9c62435fb95147c98dd99a397548ecccc08c6f
 PASS leanchecker (proof.ndjson) | Lean default kernel accepts the solution
 PASS leanchecker-paranoid (proof.ndjson) | Lean default kernel accepts the solution
-PASS con-ron (proof.ndjson) | con-ron: accepted 1740 declarations (--verified)
-PASS con-leche (proof.ndjson) | con-leche: accepted 1740 declarations (--verified)
+PASS con-ron (proof.ndjson) | con-ron: accepted 1769 declarations (--verified)
+PASS con-leche (proof.ndjson) | con-leche: accepted 1769 declarations (--verified)
 PASS nanoda_bin (proof.ndjson) | exit 0
 PASS unconditional_check.py (reproducible rational & finite checks)
 PASS isolated manuscript build with typst 0.15.1 (9dfd3a08)

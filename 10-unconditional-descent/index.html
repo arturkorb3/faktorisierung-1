@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Unconditional Las Vegas integer factorization in expected time L_N[1/3, 7.25]: Landau-Page twisted-class one-norm reduction, split high/low uniform-box descent, and exact rational schedules</title>
-<meta name="description" content="Unconditional (zero RH, zero GRH, pure U14.1 uniform-box) Las Vegas integer factorization in expected time L_N[1/3, 7.25] (-48.6% vs. 14.1, streamed Hensel) and 8.70 (-38.3%, pure Brox § 6 non-streamed copy/LLL), with 28 Std-only Lean 4.37.0 checks.">
+<meta name="description" content="Unconditional (zero RH, zero GRH, zero unit-cost RAM, pure U14.1 uniform-box) Las Vegas integer factorization in expected time L_N[1/3, 7.25] (-48.6% vs. 14.1, Bernstein batch smoothness + streamed Hensel) and 8.70 (-38.3%, pure Brox § 6 non-streamed copy/LLL), with 30 Std-only Lean 4.37.0 checks.">
 <link rel="canonical" href="https://arturkorb3.github.io/faktorisierung-1/10-unconditional-descent/">
 <link rel="sitemap" type="application/xml" href="https://arturkorb3.github.io/faktorisierung-1/sitemap.xml">
 <meta property="og:type" content="article">
@@ -34,10 +34,10 @@
     "alternateName": "arturkorb3",
     "url": "https://github.com/arturkorb3"
   },
-  "version": "1.1",
+  "version": "1.2",
   "inLanguage": "en",
   "datePublished": "2026-12-22",
-  "numberOfPages": 12,
+  "numberOfPages": 14,
   "encodingFormat": "application/pdf",
   "associatedMedia": {
     "@type": "MediaObject",
@@ -50,28 +50,28 @@
 </head>
 <body class="paper">
 <header>
-<div><a href="../">← All preprints</a><span>Preprint X · Working draft v1.1 · 12 pages</span></div>
+<div><a href="../">← All preprints</a><span>Preprint X · Working draft v1.2 · 14 pages</span></div>
 <h1>Unconditional Las Vegas integer factorization in expected time L<sub>N</sub>[1/3, 7.25]: Landau–Page twisted-class one-norm reduction and split high/low uniform-box descent</h1>
-<p class="byline">Project curator · <a href="https://github.com/arturkorb3">arturkorb3 (Artur Korb)</a> · <span class="early">Working draft 1.1</span></p>
+<p class="byline">Project curator · <a href="https://github.com/arturkorb3">arturkorb3 (Artur Korb)</a> · <span class="early">Working draft</span></p>
 <time datetime="2026-12-22">22 December 2026</time>
 <nav aria-label="Read and download">
-<a class="pdf" href="unconditional-descent.pdf?v=1.1.0">Read PDF</a>
+<a class="pdf" href="unconditional-descent.pdf?v=1.2.0">Read PDF</a>
 <a href="../packages/Preprint-X.zip" download>Full package ↓</a>
 <a href="paper.typ" download>Typst source</a>
-<a href="#checks">Lean 1.1</a>
+<a href="#checks">Lean 1.2</a>
 </nav>
 </header>
 <main>
-<p class="early-note"><strong>Working draft 1.1.</strong> This manuscript is an unrefereed working draft; no priority claim is made.</p>
+<p class="early-note"><strong>Working draft.</strong> This manuscript is an unrefereed working draft; no priority claim is made.</p>
 <section>
 <h2>Abstract</h2>
-<p class="abstract">Without assuming RH, Dirichlet GRH, discrete-Gaussian smooth-in-AP hypotheses, or any conjectural smoothness law, we establish two unconditional Las Vegas integer-factorization schedules strictly inside the pure uniform-box analytic framework of Brox's U14.1 written proof (14.1): L<sub>N</sub>[1/3, 7.25] (−48.6%, using deterministic streamed stack sorting and Hensel binary lifting) and L<sub>N</sub>[1/3, 8.70] (−38.3%, staying completely inside Brox's non-streamed frame-copy and cubic LLL square-root machine model with zero OneNorm imports). Combining an effective Landau–Page matching + Schur–Gershgorin twisted-class one-norm engine in ℤ[√(−3kN)] (with poly(ln N)-time Kalai factored sampling, two-draw pointwise L<sub>∞</sub> uniformity, zero-sum dyadic-offset broad-band pairing cancelling (ln Y<sub>0</sub>)<sup>k<sub>0</sub></sup>, strict ideal-to-class injectivity, exact K<sub>kN</sub> cancellation valid for all B-rough composite N, and an injective comparison-experiment switch for all ω(N) ≥ 2) with split high/low uniform-box descent (v<sub>hi</sub> = 401/200 and rate-zero low-level recursive subcalls of size N<sup>o(1)</sup>) yields 28 Std-only Lean 4.37.0 finite checks.</p>
-<p class="terms">Integer factorization · Unconditional L[1/3] · Landau–Page · Schur–Gershgorin · Twisted class group · Uniform-box descent · Lean 4</p>
+<p class="abstract">Without assuming RH, Dirichlet GRH, discrete-Gaussian smooth-in-AP hypotheses, or any conjectural smoothness law, we establish two unconditional Las Vegas integer-factorization schedules strictly inside the pure uniform-box analytic framework of Brox's U14.1 written proof (14.1): L<sub>N</sub>[1/3, 7.25] (−48.6%, using multitape Bernstein product/remainder-tree batch smoothness in blocks of size B plus deterministic streamed stack sorting and Hensel binary lifting) and L<sub>N</sub>[1/3, 8.70] (−38.3%, staying completely inside Brox's non-streamed frame-copy and cubic LLL square-root multitape model with zero OneNorm imports). Combining an effective Landau–Page matching + Schur–Gershgorin twisted-class one-norm engine in ℤ[√(−3kN)] (with poly(ln N)-time Kalai factored sampling, two-draw pointwise L<sub>∞</sub> uniformity, good-prime zero-sum dyadic-offset pairing cancelling (ln Y<sub>0</sub>)<sup>k<sub>0</sub></sup> up to exp(o(H)), strict ideal-to-class injectivity onto unique canonical reduced forms, exact K<sub>kN</sub> cancellation valid for all B-rough composite N, and a fully specified comparison-experiment switch with coprime representatives for all ω(N) ≥ 2) with split high/low uniform-box descent (strict deterministic h<sub>*</sub> &gt; η<sub>m</sub>, true additive rate slacks δ<sub>C</sub> &gt; 0.0104 and 0.0217) yields 30 Std-only Lean 4.37.0 finite checks.</p>
+<p class="terms">Integer factorization · Unconditional L[1/3] · Landau–Page · Schur–Gershgorin · Bernstein batch smoothness · Twisted class group · Uniform-box descent · Lean 4</p>
 </section>
 <section id="checks">
-<p class="label">Lean supplement 1.1 · 4 modules · 28 axiom checks</p>
-<h2>Twisted matching, Schur–Gershgorin, genus cancellation, ideal injectivity, private switch &amp; pure uniform schedules</h2>
-<p>Four standalone Lean 4.37.0 (<code>Std</code>-only) modules certify 28 finite declarations replayed by <code>leanchecker</code>, <code>leanchecker-paranoid</code>, <code>con-ron</code>, <code>con-leche</code>, and <code>nanoda_bin</code>, complemented by <code>unconditional_check.py</code>. Imported analytic number theory lemmas and the end-to-end Turing-machine model remain outside Lean.</p>
+<p class="label">Lean supplement 1.2 · 4 modules · 30 axiom checks</p>
+<h2>Twisted matching, Schur–Gershgorin, genus cancellation, ideal injectivity, strict reduction, private switch &amp; pure uniform schedules</h2>
+<p>Four standalone Lean 4.37.0 (<code>Std</code>-only) modules certify 30 finite declarations replayed by <code>leanchecker</code>, <code>leanchecker-paranoid</code>, <code>con-ron</code>, <code>con-leche</code>, and <code>nanoda_bin</code>, complemented by <code>unconditional_check.py</code>. Imported analytic number theory lemmas, Bernstein/Kalai subroutines, and the end-to-end Turing-machine model remain outside Lean.</p>
 <nav aria-label="Verification files"><a class="pdf" href="../packages/Preprint-X-Lean-1.0.zip" download>Lean proofs ↓</a>
 <a href="statements.txt">Exact statements</a><a href="lean-report.txt">Audit log</a>
 <a href="proof.ndjson.gz" download>Proof export</a></nav>
@@ -88,7 +88,7 @@
 </section>
 <section>
 <h2>Reference</h2>
-<p class="citation"><cite>Unconditional Las Vegas integer factorization in expected time L_N[1/3, 7.25]: Landau-Page twisted-class one-norm reduction, split high/low uniform-box descent, and exact rational schedules</cite>. Faktorisierung 1, preprint X, working draft v1.1, 22 December 2026. Project curator · Artur Korb. <a href="https://arturkorb3.github.io/faktorisierung-1/10-unconditional-descent/">https://arturkorb3.github.io/faktorisierung-1/10-unconditional-descent/</a></p>
+<p class="citation"><cite>Unconditional Las Vegas integer factorization in expected time L_N[1/3, 7.25]: Landau-Page twisted-class one-norm reduction, split high/low uniform-box descent, and exact rational schedules</cite>. Faktorisierung 1, preprint X, working draft v1.2, 22 December 2026. Project curator · Artur Korb. <a href="https://arturkorb3.github.io/faktorisierung-1/10-unconditional-descent/">https://arturkorb3.github.io/faktorisierung-1/10-unconditional-descent/</a></p>
 </section>
 </main>
 <footer><div><p>Manuscript · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>

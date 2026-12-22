@@ -1,7 +1,7 @@
 {
   "title": "Unconditional Las Vegas integer factorization in expected time L_N[1/3, 7.25]: Landau-Page twisted-class one-norm reduction, split high/low uniform-box descent, and exact rational schedules",
   "reference": "https://arturkorb3.github.io/faktorisierung-1/10-unconditional-descent/unconditional-descent.pdf",
-  "pdf_sha256": "85ab035533f17afdb734cf00e13ccd4478e7268764cacb5a52aff6dea308a50e",
+  "pdf_sha256": "f20d507b9560353587f4af6781d5ecdbc88529a37e1c4b1d347dacde018e09e9",
   "modules": [
     "TwistedMatching",
     "SchurSpectral",
@@ -32,10 +32,12 @@
     "PrivateSwitch.distinct_split_prime_classes",
     "PrivateSwitch.distinct_sqfree_norm_classes",
     "PrivateSwitch.dyadic_window_prod_bound",
+    "PrivateSwitch.dyadic_window_lower_bound",
+    "PrivateSwitch.small_norm_strictly_reduced",
     "UnconditionalSchedule.headline_uniform_725_verified",
     "UnconditionalSchedule.conservative_uniform_870_verified",
-    "UnconditionalSchedule.headline_725_margin_gt_three_twohundredths",
-    "UnconditionalSchedule.conservative_870_margin_gt_one_fiftieth",
+    "UnconditionalSchedule.headline_725_true_slack_gt_00104",
+    "UnconditionalSchedule.conservative_870_true_slack_gt_00217",
     "UnconditionalSchedule.both_schedules_cut_brox_141_sharply"
   ],
   "focus": [
@@ -50,8 +52,12 @@
     "PrivateSwitch.ideal_gen1_sq",
     "PrivateSwitch.distinct_sqfree_norm_classes",
     "PrivateSwitch.dyadic_window_prod_bound",
+    "PrivateSwitch.dyadic_window_lower_bound",
+    "PrivateSwitch.small_norm_strictly_reduced",
     "PrivateSwitch.weighted_half_success_from_pairing",
     "UnconditionalSchedule.headline_uniform_725_verified",
-    "UnconditionalSchedule.conservative_uniform_870_verified"
+    "UnconditionalSchedule.conservative_uniform_870_verified",
+    "UnconditionalSchedule.headline_725_true_slack_gt_00104",
+    "UnconditionalSchedule.conservative_870_true_slack_gt_00217"
   ]
 }

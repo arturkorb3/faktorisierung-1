@@ -1,12 +1,10 @@
 1. Exact rational Pure U14.1 Uniform-Box unconditional schedules (Theorem 2, zero RH/GRH/B.1/B.3):
-   [Schedule A (Headline): Pure U14.1 Uniform + 28c + streamed Hensel] C = 7.25 (-48.6% vs 14.1), min C margin = +0.01953:
-     4R0=0.625<1, sep=0.4934<1, lo_gap=1.1285>0, mean_gap=0.3289>0, sieve_gap=1.0419>0
-     s=1.4852, vA_hi=2.0872, vA_lo=5.8282, dir_max=7.23047<C
-     cube_coord=+0.002735>0, cube_alg=+0.047731>0
-   [Schedule B (Pure Brox-only): Pure U14.1 Uniform + 28c + copy/LLL] C = 8.70 (-38.3% vs 14.1), min C margin = +0.02375:
-     4R0=0.408<1, sep=0.3133<1, lo_gap=1.0278>0, mean_gap=2.0122>0, sieve_gap=1.5389>0
-     s=1.7731, vA_hi=2.5123, vA_lo=5.1097, dir_max=8.67625<C
-     cube_coord=+0.004737>0, cube_alg=+0.155088>0
+   [Schedule A (Headline): Pure U14.1 Uniform + 28c + Bernstein batch + streamed Hensel] C = 7.25 (-48.6% vs 14.1), true additive slack = +0.010471 (> 0.0104):
+     eta_m=221.5959 < h_*=222.0 < lo_lhs=222.7244, sep=0.4934<1, mean_gap=0.3289>0, sieve_gap=1.0419>0
+     coord=7.239529, alg_hi=7.011702, vA_lo=5.828200, dir_max=7.230469 (s+A=2.6952)
+   [Schedule B (Pure Brox-only): Pure U14.1 Uniform + 28c + copy/LLL] C = 8.70 (-38.3% vs 14.1), true additive slack = +0.021739 (> 0.0217):
+     eta_m=120.5706 < h_*=121.0 < lo_lhs=121.5984, sep=0.3133<1, mean_gap=2.0122>0, sieve_gap=1.5389>0
+     coord=8.678261, alg_hi=7.639536, vA_lo=5.109733, dir_max=8.676246 (s+A=3.0431)
 2. Twisted-Class One-Norm finite audit (Theorem 1):
    Twist density (gcd(k,6)=1, sqfree <= 20000): 0.30385 vs 3/pi^2 = 0.30396
    |K_0|=58, max conflict deg=1 (<=1), |K_indep|=51 (>=|K_0|/2)
