@@ -1,6 +1,6 @@
 # Unconditional Las Vegas integer factorization in expected time L_N[1/3, 7.25]: Landau–Page twisted-class one-norm reduction, split high/low uniform-box descent, and exact rational schedules
 
-Preprint X · **Working draft 1.3** · 22 December 2026
+Preprint X · **Working draft 1.4** · 22 December 2026
 
 Project curator · [arturkorb3 (Artur Korb)](https://github.com/arturkorb3) · AI-assisted mathematics · Not peer reviewed
 

@@ -6,7 +6,7 @@ Project curator · [arturkorb3 (Artur Korb)](https://github.com/arturkorb3) · A
 
 [Read on GitHub Pages](https://arturkorb3.github.io/faktorisierung-1/) · [Peer feedback (Discussions)](https://github.com/arturkorb3/faktorisierung-1/discussions) · [Download all ten preprints](https://arturkorb3.github.io/faktorisierung-1/packages/Semiprimen-Preprints.zip) · [Lean supplement 1.6](https://arturkorb3.github.io/faktorisierung-1/packages/Lean-Preprints-1.6.zip) · [SHA-256 checksums](SHA256SUMS)
 
-Each package can be extracted and used by itself. The ten manuscripts cover 152 pages. The 50 Lean modules use only the standard library (`Std`). The 279 axiom checks include supporting lemmas.
+Each package can be extracted and used by itself. The ten manuscripts cover 153 pages. The 50 Lean modules use only the standard library (`Std`). The 279 axiom checks include supporting lemmas.
 
 ## I · [Deterministic integer factorization in two-thirds time and one-third space](https://arturkorb3.github.io/faktorisierung-1/01-time-space/)
 
@@ -116,7 +116,7 @@ Theorems 1–2 assume RH, Dirichlet GRH, Cureton–Thorner's Dedekind zero-free 
 
 **Still open in Lean.** RH/GRH, Cureton–Thorner's zero-free region, Brown's `OneNorm` analytic lemmas, Chernoff/Markov bounds, and full machine transition accounting remain outside the checked proof.
 
-## X · [Unconditional Las Vegas integer factorization in expected time L_N[1/3, 7.25]: Landau–Page twisted-class one-norm reduction, split high/low uniform-box descent, and exact rational schedules](https://arturkorb3.github.io/faktorisierung-1/10-unconditional-descent/) *(Working draft v1.3)*
+## X · [Unconditional Las Vegas integer factorization in expected time L_N[1/3, 7.25]: Landau–Page twisted-class one-norm reduction, split high/low uniform-box descent, and exact rational schedules](https://arturkorb3.github.io/faktorisierung-1/10-unconditional-descent/) *(Working draft v1.4)*
 
 Establishes two pure uniform-box unconditional (zero RH, zero GRH, zero unit-cost RAM, zero discrete-Gaussian `(B.1)` / Lemma B.3 / B.6 assumptions) expected Las Vegas factoring bounds strictly inside Brox's `U14.1` analytic framework (`14.1`): `L_N[1/3, 7.25]` (`−48.6%`, using multitape Bernstein (2004) product/remainder-tree batch smoothness in blocks of size `B` plus deterministic streamed stack sorting and Hensel binary lifting, `h_* = 222`, true additive slack `δ_C = 0.01047`) and `L_N[1/3, 8.70]` (`−38.3%`, staying completely inside Brox's non-streamed frame-copy and cubic LLL square-root multitape model with zero imports from `OneNorm`, `h_* = 121`, true additive slack `δ_C = 0.02174`). Combines an effective Landau–Page matching + Schur–Gershgorin Gram-matrix engine in `ℤ[√(−3kN)]` (`3/π²` twist density, `poly(ln N)`-time Kalai factored sampling, two-draw pointwise `L∞` uniformity, good-prime zero-sum dyadic-offset pairing cancelling `(ln Y_0)^{k_0}` up to `exp(o(H))`, strict ideal-to-class injectivity onto unique canonical reduced forms, exact `K_{kN}` cancellation valid for all `B`-rough composite `N`, and a fully specified comparison-experiment switch with coprime representatives for all `ω(N) ≥ 2`) with split high/low uniform-box descent.
 
